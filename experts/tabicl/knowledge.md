@@ -168,6 +168,21 @@ _Seeded from project research; deepen with `seek_knowledge`._
     `report/sections/06_results.md`, `08_limitations.md`, `report.tex/md` still describes the OLD
     non-monotone "dip" and is now STALE — flagged for the report owner.
 
+- **HC pre-screen onboarded (2026-06-25 seek_knowledge, NEW objective from `i-want-to-envision-silly-kay.md`):**
+  JPmHC orthogonal Hyper-Connections (arXiv 2602.18308) replace the single residual stream with `n` streams
+  mixed by an `n×n` matrix (cost O(n²), independent of width d), constrained orthogonal via a Cayley transform
+  of a skew param (Stiefel, near-I init). The CPU Phase-1 spectrum pre-screen maps the mixer `A = A_q ⊗ I_p`
+  (q=n streams, p=d) onto the local `resnet-spectrum` library: **call the unified `compute_spectrum(A_q,
+  sigma_sq, L, x_grid)` passing the n×n twist `A_q` directly** — it auto-dispatches to the Kronecker solver
+  (`compute_spectrum_kronecker` L=1 / `compute_spectrum_kronecker_ov` L>1), which decomposes the q⊗p structure
+  (q×q solve, p-free); **never form `np.kron(A_q,I_p)`** (that forces the scalar O((np)³) path). Readouts κ, m₀,
+  Var[log s] off `SpectralResult.sv_density`, validated by `monte_carlo_multilayer(...,p=64)` L1<0.1 (use
+  **linear MC** for a clean per-cell check; ReLU MC needs `sigma_sq=psi(q)`, `q_variance_list=lr.q`). **Honest
+  caveat:** TabICL is zero-init/ReZero (`layers.py:354-360` zeros out_proj+linear2) ⇒ init Jacobian = identity
+  ⇒ orthogonal **cannot** beat identity at toy depth (row L=2/ICL L=4) ⇒ likely **Gate-A null**; the decisive
+  signal is the `L∈{8,12}` extrapolation + the idempotent uniform-bistochastic foil degrading (`(J/n)²=J/n`,
+  m₀≈(n−1)/n for all L). See `entries/jpmhc-hyperconnections-resnet-spectrum--2026-06-25.md`.
+
 ## Scope coverage (2026-06-23, PM coverage analysis)
 - **Code in scope:** `tabicl_train/` (train_small.py + SmallTrainer + config.md/README + run_node1.sh —
   small-model training, S9 size sweep), `serve/tabicl_predict.py` (ckpt→sklearn predict bridge; the
@@ -245,3 +260,4 @@ _Seeded from project research; deepen with `seek_knowledge`._
 | 2026-06-23 | v1 mix_scm vs v2 nanoprior at small scale — keep mix_scm for the S9 sweep; switching cost | `entries/nanoprior-vs-mixscm-small-scale--2026-06-23.md` | medium |
 | 2026-06-23 | Row-embedding aggregation under n_estimators>1 (n_estimators=1 canonical / avg / model_) + preprocessing | `entries/row-embedding-aggregation-nestimators--2026-06-23.md` | high |
 | 2026-06-23 | TabICLUnsupervised as exploratory anomaly/data-quality/imputation signal (NOT a retrieval revival) | `entries/tabicl-unsupervised-reranking-signal--2026-06-23.md` | medium |
+| 2026-06-25 | JPmHC orthogonal hyper-connections → resnet-spectrum CPU pre-screen (compute_spectrum on n×n twist A_q; Gate-A null at zero-init toy depth) | `entries/jpmhc-hyperconnections-resnet-spectrum--2026-06-25.md` | medium |

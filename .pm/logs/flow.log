@@ -9,3 +9,15 @@
 [2026-06-25] PLAN.BOARD | deferred_drained=0 proposals=1 reviews=3 | trigger=/project-manager plan (run3, HC plan-file)
 [2026-06-25] PLAN.SELECT | objectives_changed=1 stage_items=4 bold=yes | trigger=/project-manager plan (run3)
 [2026-06-25] PLAN.RECORD | plan_items=5 changes_logged=2 | trigger=/project-manager plan (run3)
+[2026-06-25] SEEK.SCOPE | agent=tabicl-expert topic=jpmhc-hyperconnections-resnet-spectrum | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.SEARCH | sources=8 kept=8 | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.APPEND | agent=tabicl-expert added=1 file=experts/tabicl/entries/jpmhc-hyperconnections-resnet-spectrum--2026-06-25.md confidence=medium | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.SCOPE | agent=evaluation-expert topic=channel-isolated-retrieval-lift-eval | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.SEARCH | sources=7 kept=7 | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.APPEND | agent=evaluation-expert added=1 file=experts/evaluation/entries/channel-isolated-retrieval-lift-eval--2026-06-25.md confidence=high | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.SCOPE | agent=evaluation-expert topic=paired-panel-stats-mcnemar-reward-bias | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.SEARCH | sources=7 kept=7 | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.APPEND | agent=evaluation-expert added=1 file=experts/evaluation/entries/paired-panel-stats-mcnemar-reward-bias--2026-06-25.md confidence=high | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.SCOPE | agent=chat-agent-expert topic=local-answerer-panel-format-extraction | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.SEARCH | sources=13 kept=13 | trigger=/project-manager seek-knowledge
+[2026-06-25] SEEK.APPEND | agent=chat-agent-expert added=1 file=experts/chat-agent/entries/local-answerer-panel-format-extraction--2026-06-25.md confidence=high | trigger=/project-manager seek-knowledge

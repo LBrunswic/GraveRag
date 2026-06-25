@@ -122,7 +122,35 @@ backup — the full-script re-run also picked up an independently-grown `eval/re
   "after-fit == after-predict AND after-fit constant across all runs". Flagged it is NOT a byte comparison.
   Substance unchanged: 216/216 (spread) + 540/540 (size) runs `weights_unchanged`.
 
+## Seek-knowledge 2026-06-25 — channel-isolated retrieval-lift eval + paired-panel/reward-bias methodology
+Two new design entries (no new runs; methodology to unblock O12/S20 and O13/S19):
+- **Channel-isolated, LLM-free retrieval-lift A/B (O12/S20).** Measure the TabICL *retrieval* channel as
+  `iv_hybrid_tabicl`(ON) vs `iii_hybrid`(OFF) in `eval/run_eval.py` — parse-once, vary only `use_tabicl`,
+  DV = per-query nDCG@k/P@k (recall@k only on small-|GT|), **no chatbot in the loop**. **Cannot** use the
+  mined QA sets: `eval/qa/mine.py` forces the row's verbatim unique key into every question → FTS resolves
+  it trivially → recall is **null-by-construction**. Use a **key-free, paraphrased, multi-row** query set
+  (`RANKING_QUERY_IDS` template; |GT|≥2 same-table). Stats: paired **bootstrap** CI + **randomization**
+  (sign-flip) p (Smucker 2007: randomization/bootstrap ≈ t-test), win/loss/tie + a pre-registered
+  **win-rate MDE** (two-sided sign test, α=.05, power .80: detectable win-rate ≥0.87 @n=12, ≥0.71 @n=42).
+  **Pre-register the O4 null** — flat/slightly-negative ON−OFF is the honest expected result, not a
+  surprise; a null at n=12 only rules out a ~10/12 sweep (report MDE, never "no effect").
+- **Paired panel stats + reward extraction-bias audit (O13/S19).** Gap-fill over s10-3: **McNemar's test**
+  for paired **binary** correctness (`answer_correct`) — discordant cells only, b~Binom(b+c,0.5), **exact**
+  binomial when discordant<25 else continuity-corrected χ² (Dietterich 1998). McNemar=binary,
+  **Wilcoxon=continuous** reward; **block by dataset** (per-dataset McNemar + Cochran–Mantel–Haenszel, or
+  per-dataset accuracy + Wilcoxon-over-datasets → Friedman+Wilcoxon-Holm for ≥3, cite s10-3). **Audit
+  `eval/qa/reward.py` first:** its bool cue-regexes + first-number-in-prose heuristic are phrasing-tuned and
+  `CORRECT_BAR≈0.999` makes an **extraction miss indistinguishable from a wrong answer**; the real lever is
+  the **typed-field fill-rate** (extractor prefers `value_*`, falls back to brittle regex). Hold gold fixed,
+  vary surface form, measure per-model FN-rate + fill-rate; sensitivity-check the ranking against a widened
+  extractor **before** any "best answerer" claim.
+
 ## Open questions
+- **NEW (O12/S20):** grow the key-free `RANKING_QUERY_IDS` set toward ~25–30 *discriminating* queries to
+  pull the win-rate MDE down to ~0.7 (below that only sweeps are detectable). Channel-isolated entry has the
+  design.
+- **NEW (O13/S19):** run the `reward.py` extraction-bias audit (typed-field fill-rate + FN-rate grid per
+  local model) and confirm extractor-invariance of the answerer ranking before publishing a "best answerer".
 - S8 aggregation: simple mean-of-balanced-accuracy vs TabArena normalized score — likely report **both**
   (raw spread + normalized table). [Partly resolved S10.3: report de-mixed binary/multiclass + adjusted
   balanced accuracy as the cross-task aggregate; normalized-score table still optional.]
@@ -143,3 +171,5 @@ backup — the full-script re-run also picked up an independently-grown `eval/re
 | 2026-06-23 | Eval methodology for tabular FMs & retrieval (metrics, significance, TabArena/TALENT, spread, bootstrap CIs) | entries/tabular-fm-eval-methodology--2026-06-23.md | high |
 | 2026-06-23 | Model-size scaling at tiny scale + reproducible MLflow logging schema | entries/scaling-analysis-small-scale-mlflow--2026-06-23.md | medium |
 | 2026-06-23 | S10.3 statistical backbone — applied S5/S8/S9 CIs + paired significance results & methodology decisions | entries/s10-3-significance-backbone--2026-06-23.md | high |
+| 2026-06-25 | Channel-isolated, LLM-free retrieval-lift A/B (recall@k/nDCG@k ON−OFF); key-free multi-row queries break the anchor-leak circularity; paired bootstrap + randomization + win-rate MDE; pre-register the O4 null | entries/channel-isolated-retrieval-lift-eval--2026-06-25.md | high |
+| 2026-06-25 | Paired panel stats: McNemar (exact/χ²) for binary correctness vs Wilcoxon for continuous reward, block-by-dataset + CMH; reward.py extraction-bias audit (fill-rate + FN-rate grid) before any "best answerer" claim | entries/paired-panel-stats-mcnemar-reward-bias--2026-06-25.md | high |

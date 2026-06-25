@@ -54,7 +54,25 @@ insufficient-context branch. (Over-citation + latency signals; superseded/extend
   cap (kills the degenerate ~180 s table generation + the resulting stuck-ollama-runner); `strict=False`
   HTTP parse; `sanitize_text` (always on). Suite 13/13 green.
 
+**Local answerer panel (`format=`-compatible) + cross-model extraction** (entry 2026-06-25):
+- **Measure the QA reward across a panel, not one model.** ≥3 `format=`-compatible instruct families
+  **already on node1** — `llama3:8b` (default), `qwen2.5:7b`, `gemma2:9b`; optional pulls `llama3.1:8b`/
+  `qwen2.5:3b`. All strong JSON/structured-output followers, but StructuredRAG's valid-JSON≠correct-values
+  caveat applies to every member ⇒ all still need Pydantic + semantic validation.
+- **Hard exclusion: no reasoning/think-style models** (`deepseek-r1:*`): `<think>…</think>` preamble breaks
+  strict `format=`; the `response_format` workaround suppresses the reasoning. Exclude any model that prepends
+  free-form reasoning before the structured object.
+- **Cross-model output style = measurement-validity risk for `reward.py`** (separators/units/date-format/
+  casing/hedging) → uneven extraction of the same gold. Lever: grade the **typed value slot**; the bias
+  quantification is the **evaluation-expert's reward extraction-bias audit** (coordinate, don't duplicate).
+- **Sequential VRAM scheduling on node1:** one model resident at a time, short `OLLAMA_KEEP_ALIVE` +
+  `OLLAMA_MAX_LOADED_MODELS=1`, never co-schedule the 19 GB 32B judge with training. Zero new code: override
+  via `ChatReq.model` / `score.py --model` / `TABCL_CHAT_MODEL`; sweep `--backend genlocal`.
+
 ## Open questions
+- **Run the panel sweep** (`llama3:8b` / `qwen2.5:7b` / `gemma2:9b`) over `dataset_tiered.jsonl`, compare
+  per-`answer_type` + per-tier; pick the answerer(s) of record. Pair with the evaluation-expert's
+  extraction-bias audit before trusting per-model deltas.
 - **Lift citation precision / source-F1 on the FIXED model** (the answer fix exposed it; value-grounding
   doesn't work). Try: cite-the-row-with-the-copied-value as a *generation* constraint, or a learned/
   reranker-score citation cutoff. With evaluation-expert.
@@ -72,3 +90,4 @@ insufficient-context branch. (Over-citation + latency signals; superseded/extend
 | 2026-06-23 | Grounded chat, cite-by-index, numeric anti-hallucination, Ollama 8B structured output | [entries/grounded-chat-and-citations--2026-06-23.md](entries/grounded-chat-and-citations--2026-06-23.md) | High (principles) / Med (exact rates) |
 | 2026-06-23 | node1 end-to-end `/retrieve`+`/chat` verification (live 8B, over-citation + latency findings) | [entries/node1-chat-api-verification--2026-06-23.md](entries/node1-chat-api-verification--2026-06-23.md) | High (empirical, live server) |
 | 2026-06-24 | S13 QA eval (150 items, 3 runs) + the empty-`answer_text`-required fix; post-filter net-negative; tables fail | [entries/s13-qa-eval-and-answer-text-fix--2026-06-24.md](entries/s13-qa-eval-and-answer-text-fix--2026-06-24.md) | High (empirical, 150-item eval) |
+| 2026-06-25 | Local answerer panel: ≥3 `format=`-compatible models (llama3:8b/qwen2.5:7b/gemma2:9b), reasoning-model exclusion, cross-model extraction bias, node1 sequential VRAM scheduling | [entries/local-answerer-panel-format-extraction--2026-06-25.md](entries/local-answerer-panel-format-extraction--2026-06-25.md) | High (model cards + installed-on-node1 verified) |
