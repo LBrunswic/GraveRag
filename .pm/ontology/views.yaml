@@ -19,7 +19,7 @@ views:
       - [rag-chat, corpus-ontology]
       - [eval, mlops]
       - [synthetic-corpus, real-corpus]
-      - [tabicl-train, tabicl-repro]
+      - [tabicl-train, tabicl-repro, dag-prior]
       - [citation-contract, canon-contract]
       - [repro-benchmark, rag-eval, qa-reward-eval]
       - [laptop-gpu, node1-gpu, conda-env, ollama]

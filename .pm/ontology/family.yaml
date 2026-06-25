@@ -36,6 +36,11 @@ family:
     kind: vertex-owner
     mandatory: true
 
+  # --- knowledge expert (added 2026-06-25): the synthetic-prior DAG/SCM theory ---
+  - id: dag-expert
+    kind: vertex-owner
+    mandatory: false
+
   # --- edge-auditors (new; KB-light, SEEK on demand) ---
   - id: coverage-auditor
     kind: edge-auditor

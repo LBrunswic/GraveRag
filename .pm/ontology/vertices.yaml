@@ -32,6 +32,19 @@ vertices:
       Honest reporting: a failing check means "not done"; report gaps rather than over-claim
       (e.g. the retracted "8.09M dip"). Mirrors charter/intent.md immutability.
 
+  - id: dag-prior
+    kind: scope
+    owner: dag-expert
+    delegation: monitored
+    description: >
+      The DAG/SCM theory the TabICLv2-family synthetic prior samples from (rationale of arXiv 2602.11139:
+      the prior draws a random structural causal model — a DAG with random mechanisms — propagates noise,
+      and reads node values off as table columns, so the data distribution is a distribution over DAGs
+      embedded into tables). Competency: DAG parameterizations, iterative/ancestral construction,
+      probability distributions over DAGs, Z^2/lattice embeddings, and the DAG->table embedding
+      (columns=nodes, rows=samples). A knowledge scope grounding tabicl-train; the prior code itself
+      (external/tabicl/.../prior/, external/nanotabicl/prior.py) is upstream/read-only, not owned here.
+
   # --- tangible code domains (folders / files) ---
   - id: rag
     kind: folder

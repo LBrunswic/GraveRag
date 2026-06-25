@@ -124,6 +124,22 @@ agents:
     model: inherit
     status: active
 
+  # ---------------- knowledge expert (added 2026-06-25) ----------------
+  - id: dag-expert
+    title: "DAG / Synthetic-Prior Expert"
+    scope: >
+      The DAG/SCM theory behind the TabICLv2-family synthetic prior: DAG parameterizations,
+      iterative/ancestral construction, probability distributions over DAGs, Z^2/lattice embeddings,
+      and the DAG->table embedding (columns=nodes, rows=samples). Grounds tabicl-train's prior; advises,
+      does not own or edit the prior code (external/tabicl/.../prior/, external/nanotabicl/prior.py).
+    owns:
+      vertices: [dag-prior]
+      edges: []
+    kb: agents/dag-expert/kb
+    tools: [Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
   # ---------------- edge-auditors (new; KB-light) ----------------
   - id: coverage-auditor
     title: "Coverage Auditor"
