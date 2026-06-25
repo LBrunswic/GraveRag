@@ -1,2 +1,11 @@
 # flow.log — append-only ceremony log; one parseable line per phase. Never rewrite past lines.
 # Line shape: [<date>] PHASE | <token>=<val> … | trigger=<t>      (see each ceremony's log_line)
+[2026-06-25] PLAN.BOARD | deferred_drained=0 proposals=1 reviews=5 | trigger=/project-manager plan
+[2026-06-25] PLAN.SELECT | objectives_changed=3 stage_items=4 bold=yes | trigger=/project-manager plan
+[2026-06-25] PLAN.RECORD | plan_items=4 changes_logged=3 | trigger=/project-manager plan
+[2026-06-25] PLAN.BOARD | deferred_drained=0 proposals=1 reviews=5 | trigger=/project-manager plan (run2, user Phase 3)
+[2026-06-25] PLAN.SELECT | objectives_changed=3 stage_items=8 bold=yes | trigger=/project-manager plan (run2)
+[2026-06-25] PLAN.RECORD | plan_items=8 changes_logged=4 | trigger=/project-manager plan (run2)
+[2026-06-25] PLAN.BOARD | deferred_drained=0 proposals=1 reviews=3 | trigger=/project-manager plan (run3, HC plan-file)
+[2026-06-25] PLAN.SELECT | objectives_changed=1 stage_items=4 bold=yes | trigger=/project-manager plan (run3)
+[2026-06-25] PLAN.RECORD | plan_items=5 changes_logged=2 | trigger=/project-manager plan (run3)

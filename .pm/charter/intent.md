@@ -84,3 +84,41 @@ intent; they do not replace it.
 | Chatbot default LLM | **`llama3:8b`** (`TABCL_CHAT_MODEL`), `llama3.2:3b` as a per-request override. Manage 16 GB VRAM co-residency; heavy QA scoring on `node1`. |
 | QA answer types | **Extraction + lists/tables** — values copied **verbatim** from retrieved rows (number/date/list/table/bool). **No** server-side aggregates this phase. |
 | Locality | Unchanged: **fully local/offline**, **no training on the laptop**. |
+
+## Phase 3 — new objectives (2026-06-25)
+
+After the dataset-expansion + agentic QA-mining work (5 new openly-licensed real families + 485
+corpus-verified mined QA items), the user opened a third extension. These extend the intent; they do not
+replace it.
+
+1. **Extend the query-answer datasets** leveraging the new datasets — grow each mined per-dataset QA set
+   with more items (the same corpus-verified mining method).
+2. **Extend the models benchmarked against the QA datasets** — benchmark **both** a panel of local chat
+   answerer LLMs and our own trained TabICL-family models against the QA datasets.
+3. **A long training of differently-sized models, benchmarking QA accuracy across model size and training
+   checkpoints** — train a size sweep with periodic checkpoints and measure QA accuracy as a function of
+   model size and checkpoint.
+
+### Decisions locked with the user (2026-06-25, Phase 3)
+
+| Topic | Decision |
+|---|---|
+| Which models | **Both** axes — (a) a chat-LLM answerer panel (local Ollama models compared on the QA datasets) **and** (b) a trained TabICL-family **size × checkpoint** study. The two axes are orthogonal. |
+| QA dataset extension | **More items, same style** — scale up the existing single-row-lookup + free-text mining; no new question modalities this pass. |
+| Compute / locality | Unchanged: the long training + benchmarking run on **node1**; **fully local/offline**, no training on the laptop. |
+
+## Phase 3 addendum — TabICL architecture research: Hyper-Connections (2026-06-25)
+
+The user added a TabICL foundation-model **architecture-research** objective (spec:
+`~/.claude/plans/i-want-to-envision-silly-kay.md`): raise representational capacity **per FLOP** by
+replacing TabICL's single residual stream with **n parallel orthogonal-mixed streams** (Hyper-Connections,
+JPmHC / arXiv 2602.18308), screened before training by the local `resnet-spectrum` dynamical-isometry
+library. This extends the intent (a better TabICL model); it does not replace it.
+
+### Decisions locked with the user (2026-06-25, Phase 3 addendum)
+
+| Topic | Decision |
+|---|---|
+| Objective | A **better model at fixed compute** — headline = **quality-per-FLOP** vs the from-scratch baseline on the OpenML-CC18 repro suite; an orthogonal-vs-bistochastic mixer contrast is the dynamical-isometry mechanism check. |
+| Scale | **Tiny model first**; scale up (deeper/wider) **only if** the CPU pre-screen + tiny ablation warrant it. |
+| Readout / scope | Keep the **row-embedding width unchanged** (HC collapses its streams before the CLS readout) → **zero downstream / RAG / LanceDB change**; clean `hc_enabled` off/on A/B. **From-scratch only** (`tabicl_train/`; the released checkpoint cannot be retrofitted). |
