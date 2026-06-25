@@ -1,0 +1,68 @@
+{
+  "n": 97,
+  "weights": {
+    "answer": 0.6,
+    "source_f1": 0.4
+  },
+  "mean_combined_reward": 0.6919801021774051,
+  "combined_reward_ci95": [
+    0.639889879359998,
+    0.7459827004641986
+  ],
+  "mean_answer_score": 0.5484891737321014,
+  "mean_source_precision": 0.9398625429553266,
+  "mean_source_recall": 0.9278350515463918,
+  "mean_source_f1": 0.9072164948453608,
+  "grounded_correct_rate": 0.4639175257731959,
+  "answer_correct_rate": 0.4948453608247423,
+  "insufficient_context_rate": 0.041237113402061855,
+  "by_answer_type": {
+    "bool": {
+      "n": 21,
+      "mean_answer_score": 0.9047619047619048,
+      "answer_correct_rate": 0.9047619047619048,
+      "mean_source_f1": 0.9523809523809523,
+      "mean_combined_reward": 0.9238095238095237,
+      "grounded_correct_rate": 0.8571428571428571
+    },
+    "text": {
+      "n": 76,
+      "mean_answer_score": 0.4500453927896557,
+      "answer_correct_rate": 0.3815789473684211,
+      "mean_source_f1": 0.8947368421052632,
+      "mean_combined_reward": 0.6279219725158987,
+      "grounded_correct_rate": 0.35526315789473684
+    }
+  },
+  "by_family": {
+    "deal_point": {
+      "n": 97,
+      "mean_answer_score": 0.5484891737321014,
+      "answer_correct_rate": 0.4948453608247423,
+      "mean_source_f1": 0.9072164948453608,
+      "mean_combined_reward": 0.6919801021774051,
+      "grounded_correct_rate": 0.4639175257731959
+    }
+  },
+  "by_difficulty": {
+    "medium": {
+      "n": 97,
+      "mean_answer_score": 0.5484891737321014,
+      "answer_correct_rate": 0.4948453608247423,
+      "mean_source_f1": 0.9072164948453608,
+      "mean_combined_reward": 0.6919801021774051,
+      "grounded_correct_rate": 0.4639175257731959
+    }
+  },
+  "config": {
+    "model": "llama3:latest",
+    "device": "cuda",
+    "k": 8,
+    "use_reranker": true,
+    "use_tabicl": false,
+    "dataset": "eval/qa/datasets/deal_point.jsonl",
+    "corpus_hash": "321f6e7cce6b9303",
+    "backend": "agent(max_iters=3)",
+    "mitigation": "none"
+  }
+}

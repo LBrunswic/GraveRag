@@ -1,0 +1,68 @@
+{
+  "n": 97,
+  "weights": {
+    "answer": 0.6,
+    "source_f1": 0.4
+  },
+  "mean_combined_reward": 0.61310681954585,
+  "combined_reward_ci95": [
+    0.5497471395675546,
+    0.6751583107853382
+  ],
+  "mean_answer_score": 0.5247083876737821,
+  "mean_source_precision": 0.8917525773195877,
+  "mean_source_recall": 0.7628865979381443,
+  "mean_source_f1": 0.7457044673539518,
+  "grounded_correct_rate": 0.38144329896907214,
+  "answer_correct_rate": 0.4639175257731959,
+  "insufficient_context_rate": 0.15463917525773196,
+  "by_answer_type": {
+    "bool": {
+      "n": 21,
+      "mean_answer_score": 0.8571428571428571,
+      "answer_correct_rate": 0.8571428571428571,
+      "mean_source_f1": 0.8571428571428571,
+      "mean_combined_reward": 0.8571428571428571,
+      "grounded_correct_rate": 0.7142857142857143
+    },
+    "text": {
+      "n": 76,
+      "mean_answer_score": 0.43285149479416934,
+      "answer_correct_rate": 0.35526315789473684,
+      "mean_source_f1": 0.7149122807017544,
+      "mean_combined_reward": 0.5456758091572034,
+      "grounded_correct_rate": 0.2894736842105263
+    }
+  },
+  "by_family": {
+    "deal_point": {
+      "n": 97,
+      "mean_answer_score": 0.5247083876737821,
+      "answer_correct_rate": 0.4639175257731959,
+      "mean_source_f1": 0.7457044673539518,
+      "mean_combined_reward": 0.61310681954585,
+      "grounded_correct_rate": 0.38144329896907214
+    }
+  },
+  "by_difficulty": {
+    "medium": {
+      "n": 97,
+      "mean_answer_score": 0.5247083876737821,
+      "answer_correct_rate": 0.4639175257731959,
+      "mean_source_f1": 0.7457044673539518,
+      "mean_combined_reward": 0.61310681954585,
+      "grounded_correct_rate": 0.38144329896907214
+    }
+  },
+  "config": {
+    "model": "llama3:latest",
+    "device": "cuda",
+    "k": 8,
+    "use_reranker": true,
+    "use_tabicl": false,
+    "dataset": "eval/qa/datasets/deal_point.jsonl",
+    "corpus_hash": "321f6e7cce6b9303",
+    "backend": "genlocal",
+    "mitigation": "none"
+  }
+}

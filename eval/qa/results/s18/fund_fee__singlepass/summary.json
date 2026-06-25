@@ -1,0 +1,68 @@
+{
+  "n": 100,
+  "weights": {
+    "answer": 0.6,
+    "source_f1": 0.4
+  },
+  "mean_combined_reward": 0.506,
+  "combined_reward_ci95": [
+    0.4200000000000001,
+    0.5900000000000001
+  ],
+  "mean_answer_score": 0.53,
+  "mean_source_precision": 0.89,
+  "mean_source_recall": 0.47,
+  "mean_source_f1": 0.47,
+  "grounded_correct_rate": 0.41,
+  "answer_correct_rate": 0.53,
+  "insufficient_context_rate": 0.42,
+  "by_answer_type": {
+    "number": {
+      "n": 99,
+      "mean_answer_score": 0.5353535353535354,
+      "answer_correct_rate": 0.5353535353535354,
+      "mean_source_f1": 0.47474747474747475,
+      "mean_combined_reward": 0.5111111111111111,
+      "grounded_correct_rate": 0.41414141414141414
+    },
+    "text": {
+      "n": 1,
+      "mean_answer_score": 0.0,
+      "answer_correct_rate": 0.0,
+      "mean_source_f1": 0.0,
+      "mean_combined_reward": 0.0,
+      "grounded_correct_rate": 0.0
+    }
+  },
+  "by_family": {
+    "fund_fee": {
+      "n": 100,
+      "mean_answer_score": 0.53,
+      "answer_correct_rate": 0.53,
+      "mean_source_f1": 0.47,
+      "mean_combined_reward": 0.506,
+      "grounded_correct_rate": 0.41
+    }
+  },
+  "by_difficulty": {
+    "medium": {
+      "n": 100,
+      "mean_answer_score": 0.53,
+      "answer_correct_rate": 0.53,
+      "mean_source_f1": 0.47,
+      "mean_combined_reward": 0.506,
+      "grounded_correct_rate": 0.41
+    }
+  },
+  "config": {
+    "model": "llama3:latest",
+    "device": "cuda",
+    "k": 8,
+    "use_reranker": true,
+    "use_tabicl": false,
+    "dataset": "eval/qa/datasets/fund_fee.jsonl",
+    "corpus_hash": "321f6e7cce6b9303",
+    "backend": "genlocal",
+    "mitigation": "none"
+  }
+}

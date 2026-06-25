@@ -1,0 +1,60 @@
+{
+  "n": 100,
+  "weights": {
+    "answer": 0.6,
+    "source_f1": 0.4
+  },
+  "mean_combined_reward": 0.3663896107646064,
+  "combined_reward_ci95": [
+    0.29501671231754684,
+    0.4357421545685544
+  ],
+  "mean_answer_score": 0.33576046238545515,
+  "mean_source_precision": 0.9175,
+  "mean_source_recall": 0.45,
+  "mean_source_f1": 0.41233333333333333,
+  "grounded_correct_rate": 0.21,
+  "answer_correct_rate": 0.3,
+  "insufficient_context_rate": 0.52,
+  "by_answer_type": {
+    "text": {
+      "n": 100,
+      "mean_answer_score": 0.33576046238545515,
+      "answer_correct_rate": 0.3,
+      "mean_source_f1": 0.41233333333333333,
+      "mean_combined_reward": 0.3663896107646064,
+      "grounded_correct_rate": 0.21
+    }
+  },
+  "by_family": {
+    "legal_clause": {
+      "n": 100,
+      "mean_answer_score": 0.33576046238545515,
+      "answer_correct_rate": 0.3,
+      "mean_source_f1": 0.41233333333333333,
+      "mean_combined_reward": 0.3663896107646064,
+      "grounded_correct_rate": 0.21
+    }
+  },
+  "by_difficulty": {
+    "medium": {
+      "n": 100,
+      "mean_answer_score": 0.33576046238545515,
+      "answer_correct_rate": 0.3,
+      "mean_source_f1": 0.41233333333333333,
+      "mean_combined_reward": 0.3663896107646064,
+      "grounded_correct_rate": 0.21
+    }
+  },
+  "config": {
+    "model": "llama3:latest",
+    "device": "cuda",
+    "k": 8,
+    "use_reranker": true,
+    "use_tabicl": false,
+    "dataset": "eval/qa/datasets/legal_clause.jsonl",
+    "corpus_hash": "321f6e7cce6b9303",
+    "backend": "genlocal",
+    "mitigation": "none"
+  }
+}

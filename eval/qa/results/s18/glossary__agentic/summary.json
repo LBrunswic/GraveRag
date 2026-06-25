@@ -1,0 +1,60 @@
+{
+  "n": 88,
+  "weights": {
+    "answer": 0.6,
+    "source_f1": 0.4
+  },
+  "mean_combined_reward": 0.5886780639002158,
+  "combined_reward_ci95": [
+    0.5037003578992931,
+    0.668590674809529
+  ],
+  "mean_answer_score": 0.5530998034700567,
+  "mean_source_precision": 0.8049242424242423,
+  "mean_source_recall": 0.6590909090909091,
+  "mean_source_f1": 0.6420454545454546,
+  "grounded_correct_rate": 0.45454545454545453,
+  "answer_correct_rate": 0.5113636363636364,
+  "insufficient_context_rate": 0.17045454545454544,
+  "by_answer_type": {
+    "text": {
+      "n": 88,
+      "mean_answer_score": 0.5530998034700567,
+      "answer_correct_rate": 0.5113636363636364,
+      "mean_source_f1": 0.6420454545454546,
+      "mean_combined_reward": 0.5886780639002158,
+      "grounded_correct_rate": 0.45454545454545453
+    }
+  },
+  "by_family": {
+    "glossary": {
+      "n": 88,
+      "mean_answer_score": 0.5530998034700567,
+      "answer_correct_rate": 0.5113636363636364,
+      "mean_source_f1": 0.6420454545454546,
+      "mean_combined_reward": 0.5886780639002158,
+      "grounded_correct_rate": 0.45454545454545453
+    }
+  },
+  "by_difficulty": {
+    "medium": {
+      "n": 88,
+      "mean_answer_score": 0.5530998034700567,
+      "answer_correct_rate": 0.5113636363636364,
+      "mean_source_f1": 0.6420454545454546,
+      "mean_combined_reward": 0.5886780639002158,
+      "grounded_correct_rate": 0.45454545454545453
+    }
+  },
+  "config": {
+    "model": "llama3:latest",
+    "device": "cuda",
+    "k": 8,
+    "use_reranker": true,
+    "use_tabicl": false,
+    "dataset": "eval/qa/datasets/glossary.jsonl",
+    "corpus_hash": "321f6e7cce6b9303",
+    "backend": "agent(max_iters=3)",
+    "mitigation": "none"
+  }
+}

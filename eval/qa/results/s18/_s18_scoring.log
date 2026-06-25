@@ -1,0 +1,435 @@
+==================================================================
+S18.2 mined real-data QA scoring  (2026-06-25T20:58:47+00:00)
+  host=node1  repo=/home/maxbrain/TabCL
+  endpoint=http://127.0.0.1:8000  model=llama3:latest  k=8  device=cuda  max_iters=3
+  datasets=[fund_fee entity legal_clause deal_point glossary]  limit=ALL  do_agentic=1
+  mlflow=http://127.0.0.1:5000 flag='--mlflow'
+==================================================================
+>>> PHASE singlepass START 2026-06-25T20:58:47+00:00
+>>> [singlepass] ds=fund_fee num_predict=512 run=qa-eval--llama3_8b--singlepass--fund_fee out=eval/qa/results/s18/fund_fee__singlepass 2026-06-25T20:58:47+00:00
+loaded 100 items from eval/qa/datasets/fund_fee.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: retrieve@http://127.0.0.1:8000 + generate LOCAL (fixed rag/chat)
+
+======================================================================
+QA-EVAL  n=100  model-agnostic aggregate
+  mean combined reward : 0.506  (95% CI [0.420, 0.590])
+  mean answer score    : 0.530
+  mean source F1       : 0.470  (P=0.890 R=0.470)
+  grounded-correct rate: 0.410
+  insufficient-ctx rate: 0.420
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    number          99  0.54  0.54   0.47  0.51  0.41
+    text             1  0.00  0.00   0.00  0.00  0.00
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    fund_fee       100  0.53  0.53   0.47  0.51  0.41
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium         100  0.53  0.53   0.47  0.51  0.41
+======================================================================
+
+wrote eval/qa/results/s18/fund_fee__singlepass/summary.json and eval/qa/results/s18/fund_fee__singlepass/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--singlepass--fund_fee' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=e4cb780492f2457b98f4528e2d48ac3a)
+🏃 View run qa-eval--llama3_8b--singlepass--fund_fee at: http://127.0.0.1:5000/#/experiments/6/runs/e4cb780492f2457b98f4528e2d48ac3a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--singlepass--fund_fee' to experiment 'tabcl-qa-eval'
+>>> [singlepass] ds=fund_fee rc=0 2026-06-25T21:03:20+00:00
+>>> [singlepass] ds=entity num_predict=512 run=qa-eval--llama3_8b--singlepass--entity out=eval/qa/results/s18/entity__singlepass 2026-06-25T21:03:20+00:00
+loaded 100 items from eval/qa/datasets/entity.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: retrieve@http://127.0.0.1:8000 + generate LOCAL (fixed rag/chat)
+[score] chat failed for qa-mine-entity-0053: HTTPError: HTTP Error 500: Internal Server Error
+
+======================================================================
+QA-EVAL  n=100  model-agnostic aggregate
+  mean combined reward : 0.535  (95% CI [0.441, 0.622])
+  mean answer score    : 0.498
+  mean source F1       : 0.590  (P=0.960 R=0.590)
+  grounded-correct rate: 0.470
+  insufficient-ctx rate: 0.370
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    date            24  0.67  0.67   0.71  0.68  0.67
+    number           1  1.00  1.00   0.00  0.60  0.00
+    text            75  0.44  0.44   0.56  0.49  0.41
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    entity         100  0.50  0.50   0.59  0.54  0.47
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium         100  0.50  0.50   0.59  0.54  0.47
+======================================================================
+
+wrote eval/qa/results/s18/entity__singlepass/summary.json and eval/qa/results/s18/entity__singlepass/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--singlepass--entity' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=624fd245399642bbad045e64c26dc059)
+🏃 View run qa-eval--llama3_8b--singlepass--entity at: http://127.0.0.1:5000/#/experiments/6/runs/624fd245399642bbad045e64c26dc059
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--singlepass--entity' to experiment 'tabcl-qa-eval'
+>>> [singlepass] ds=entity rc=0 2026-06-25T21:06:25+00:00
+>>> [singlepass] ds=legal_clause num_predict=1024 run=qa-eval--llama3_8b--singlepass--legal_clause out=eval/qa/results/s18/legal_clause__singlepass 2026-06-25T21:06:25+00:00
+loaded 100 items from eval/qa/datasets/legal_clause.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: retrieve@http://127.0.0.1:8000 + generate LOCAL (fixed rag/chat)
+[score] chat failed for qa-mine-legal_clause-0003: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0006: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0009: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0010: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0013: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0018: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0020: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0022: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0028: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0029: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0032: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0035: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0037: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0041: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0045: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0046: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0047: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0051: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0054: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0056: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0059: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0062: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0067: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0069: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0070: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0073: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0077: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0078: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0080: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0082: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0086: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0087: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0088: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0089: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0092: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0098: HTTPError: HTTP Error 500: Internal Server Error
+[score] chat failed for qa-mine-legal_clause-0099: HTTPError: HTTP Error 500: Internal Server Error
+
+======================================================================
+QA-EVAL  n=100  model-agnostic aggregate
+  mean combined reward : 0.366  (95% CI [0.295, 0.436])
+  mean answer score    : 0.336
+  mean source F1       : 0.412  (P=0.917 R=0.450)
+  grounded-correct rate: 0.210
+  insufficient-ctx rate: 0.520
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    text           100  0.34  0.30   0.41  0.37  0.21
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    legal_clause   100  0.34  0.30   0.41  0.37  0.21
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium         100  0.34  0.30   0.41  0.37  0.21
+======================================================================
+
+wrote eval/qa/results/s18/legal_clause__singlepass/summary.json and eval/qa/results/s18/legal_clause__singlepass/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--singlepass--legal_clause' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=d6eb542bcc7748a58087b25aba1c8149)
+🏃 View run qa-eval--llama3_8b--singlepass--legal_clause at: http://127.0.0.1:5000/#/experiments/6/runs/d6eb542bcc7748a58087b25aba1c8149
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--singlepass--legal_clause' to experiment 'tabcl-qa-eval'
+>>> [singlepass] ds=legal_clause rc=0 2026-06-25T21:09:16+00:00
+>>> [singlepass] ds=deal_point num_predict=1024 run=qa-eval--llama3_8b--singlepass--deal_point out=eval/qa/results/s18/deal_point__singlepass 2026-06-25T21:09:16+00:00
+loaded 97 items from eval/qa/datasets/deal_point.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: retrieve@http://127.0.0.1:8000 + generate LOCAL (fixed rag/chat)
+
+======================================================================
+QA-EVAL  n=97  model-agnostic aggregate
+  mean combined reward : 0.613  (95% CI [0.550, 0.675])
+  mean answer score    : 0.525
+  mean source F1       : 0.746  (P=0.892 R=0.763)
+  grounded-correct rate: 0.381
+  insufficient-ctx rate: 0.155
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    bool            21  0.86  0.86   0.86  0.86  0.71
+    text            76  0.43  0.36   0.71  0.55  0.29
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    deal_point      97  0.52  0.46   0.75  0.61  0.38
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium          97  0.52  0.46   0.75  0.61  0.38
+======================================================================
+
+wrote eval/qa/results/s18/deal_point__singlepass/summary.json and eval/qa/results/s18/deal_point__singlepass/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--singlepass--deal_point' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=a5c8b5fb156842a696ebf3367fd68bf5)
+🏃 View run qa-eval--llama3_8b--singlepass--deal_point at: http://127.0.0.1:5000/#/experiments/6/runs/a5c8b5fb156842a696ebf3367fd68bf5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--singlepass--deal_point' to experiment 'tabcl-qa-eval'
+>>> [singlepass] ds=deal_point rc=0 2026-06-25T21:13:25+00:00
+>>> [singlepass] ds=glossary num_predict=1024 run=qa-eval--llama3_8b--singlepass--glossary out=eval/qa/results/s18/glossary__singlepass 2026-06-25T21:13:25+00:00
+loaded 88 items from eval/qa/datasets/glossary.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: retrieve@http://127.0.0.1:8000 + generate LOCAL (fixed rag/chat)
+
+======================================================================
+QA-EVAL  n=88  model-agnostic aggregate
+  mean combined reward : 0.549  (95% CI [0.473, 0.629])
+  mean answer score    : 0.531
+  mean source F1       : 0.577  (P=0.815 R=0.602)
+  grounded-correct rate: 0.455
+  insufficient-ctx rate: 0.250
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    text            88  0.53  0.51   0.58  0.55  0.45
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    glossary        88  0.53  0.51   0.58  0.55  0.45
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium          88  0.53  0.51   0.58  0.55  0.45
+======================================================================
+
+wrote eval/qa/results/s18/glossary__singlepass/summary.json and eval/qa/results/s18/glossary__singlepass/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--singlepass--glossary' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=ffd27e3e8e0b463db967b9388192f0f6)
+🏃 View run qa-eval--llama3_8b--singlepass--glossary at: http://127.0.0.1:5000/#/experiments/6/runs/ffd27e3e8e0b463db967b9388192f0f6
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--singlepass--glossary' to experiment 'tabcl-qa-eval'
+>>> [singlepass] ds=glossary rc=0 2026-06-25T21:16:35+00:00
+>>> PHASE singlepass DONE 2026-06-25T21:16:35+00:00
+>>> PHASE agentic START 2026-06-25T21:16:35+00:00
+>>> [agentic] ds=fund_fee num_predict=512 run=qa-eval--llama3_8b--agentic--fund_fee out=eval/qa/results/s18/fund_fee__agentic 2026-06-25T21:16:35+00:00
+loaded 100 items from eval/qa/datasets/fund_fee.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: AGENT (iterative, max_iters=3, retrieve@http://127.0.0.1:8000, model=llama3:latest)
+[agent] retrieve failed for 'ALLSPRING FUNDS TRUST/0001081400-24-000601_S000007249_C000089269 (expense ratio - net expense ratio) > 0' (HTTPError: HTTP Error 500: Internal Server Error)
+
+======================================================================
+QA-EVAL  n=100  model-agnostic aggregate
+  mean combined reward : 0.650  (95% CI [0.570, 0.726])
+  mean answer score    : 0.690
+  mean source F1       : 0.590  (P=0.860 R=0.590)
+  grounded-correct rate: 0.510
+  insufficient-ctx rate: 0.270
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    number          99  0.69  0.69   0.60  0.65  0.52
+    text             1  1.00  1.00   0.00  0.60  0.00
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    fund_fee       100  0.69  0.69   0.59  0.65  0.51
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium         100  0.69  0.69   0.59  0.65  0.51
+======================================================================
+
+wrote eval/qa/results/s18/fund_fee__agentic/summary.json and eval/qa/results/s18/fund_fee__agentic/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--agentic--fund_fee' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=f0235a2344d14485b07dc4331837ed78)
+🏃 View run qa-eval--llama3_8b--agentic--fund_fee at: http://127.0.0.1:5000/#/experiments/6/runs/f0235a2344d14485b07dc4331837ed78
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--agentic--fund_fee' to experiment 'tabcl-qa-eval'
+>>> [agentic] ds=fund_fee rc=0 2026-06-25T21:37:41+00:00
+>>> [agentic] ds=entity num_predict=512 run=qa-eval--llama3_8b--agentic--entity out=eval/qa/results/s18/entity__agentic 2026-06-25T21:37:41+00:00
+loaded 100 items from eval/qa/datasets/entity.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: AGENT (iterative, max_iters=3, retrieve@http://127.0.0.1:8000, model=llama3:latest)
+[agent] retrieve failed for 'COBHAM FRANCE headquarters country' (HTTPError: HTTP Error 500: Internal Server Error)
+
+======================================================================
+QA-EVAL  n=100  model-agnostic aggregate
+  mean combined reward : 0.759  (95% CI [0.686, 0.826])
+  mean answer score    : 0.712
+  mean source F1       : 0.830  (P=0.920 R=0.830)
+  grounded-correct rate: 0.660
+  insufficient-ctx rate: 0.090
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    date            24  0.92  0.92   0.92  0.92  0.88
+    number           1  1.00  1.00   1.00  1.00  1.00
+    text            75  0.64  0.64   0.80  0.71  0.59
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    entity         100  0.71  0.71   0.83  0.76  0.66
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium         100  0.71  0.71   0.83  0.76  0.66
+======================================================================
+
+wrote eval/qa/results/s18/entity__agentic/summary.json and eval/qa/results/s18/entity__agentic/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--agentic--entity' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=db29bf6e2f1d4b1baa0b2271543f8a45)
+🏃 View run qa-eval--llama3_8b--agentic--entity at: http://127.0.0.1:5000/#/experiments/6/runs/db29bf6e2f1d4b1baa0b2271543f8a45
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--agentic--entity' to experiment 'tabcl-qa-eval'
+>>> [agentic] ds=entity rc=0 2026-06-25T21:54:12+00:00
+>>> [agentic] ds=legal_clause num_predict=1024 run=qa-eval--llama3_8b--agentic--legal_clause out=eval/qa/results/s18/legal_clause__agentic 2026-06-25T21:54:12+00:00
+loaded 100 items from eval/qa/datasets/legal_clause.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: AGENT (iterative, max_iters=3, retrieve@http://127.0.0.1:8000, model=llama3:latest)
+[agent] retrieve failed for 'jurisdiction LIMEENERGYCO_09_09_1999 EX-10 DISTRIBUTOR AGREEMENT Minimum Commitment' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governance LIMEENERGYCO_09_09_1999 EX-10 DISTRIBUTOR AGREEMENT Minimum Commitment' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'jurisdiction: AND MOELIS_CO_03_24_2014-EX-10.19-STRATEGIC ALLIANCE AGREEMENT AND Revenue/Profit Sharing' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'jurisdiction: AND (governing law OR laws) AND MOELIS_CO_03_24_2014-EX-10.19-STRATEGIC ALLIANCE AGREEMENT AND Revenue/Profit Sharing' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law: AND MOELIS_CO_03_24_2014-EX-10.19-STRATEGIC ALLIANCE AGREEMENT AND Revenue/Profit Sharing' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'contract ID AND Endorsement Agreement AND ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT AND Volume Restriction' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law Cap On Liability clause WHITESMOKE,INC_11_08_2011 EX-10.26 PROMOTION AND DISTRIBUTION AGREEMENT' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'scope non-exclusive license granted ENERGOUS DIALOG affiliate license-licensor clause ENERGOUSCORP_03_16_2017-EX-10.24 STRATEGIC ALLIANCE AGREEMENT' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814 EX1A-6 MAT CTRCT Distributor Agreement Volume Restriction' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814 EX1A-6 MAT CTRCT Distributor Agreement Volume Restriction Company responsibilities' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814 responsibilities under Distributor Agreement Volume Restriction' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'ReedsInc_20191113_10-Q_EX-10.4_11888303 EX-10.4 Development Agreement Uncapped Liability contract ID' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'contract ID Uncapped Liability ReedsInc_20191113_10-Q_EX-10.4' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'contract ID ReedsInc_20191113_10-Q_EX-10.4 Uncapped Liability' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'PerformanceSportsBrandsInc AND 20110909 AND S-1 EX-10.10 AND Endorsement Agreement AND Anti-Assignment' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'PerformanceSportsBrandsInc 20110909 S-1 EX-10.10 (Transfer OR Modify) AND Endorsement Agreement AND Anti-Assignment' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'PerformanceSportsBrandsInc 20110909 S-1 EX-10.10 (rights OR modify) AND Endorsement Agreement AND Anti-Assignment' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law Change Of Control clause VIRTUALSCOPICS,INC_11_12_2010 EX-10.1 STRATEGIC ALLIANCE AGREEMENT' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'ADAMSGOLFINC_03_21_2005-EX-10.17 ENDORSEMENT AGREEMENT AND television AND radio commercials AND photo shoots AND modeling AND promotional appearances AND Volume Restriction' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for "jurisdiction AND 'KALLOINC_11_03_2011' AND 'STRATEGIC ALLIANCE AGREEMENT' AND 'Cap On Liability'" (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'PapaJohnsInternationalInc AND 20190617 AND EX-10.1 AND Endorsement Agreement AND Renewal Term' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law Source Code Escrow CHANGEPOINTCORP_03_08_2000 EX-10.6 LICENSE AND HOSTING AGREEMENT' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'law Source Code Escrow CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law provision AND Immunomedics Inc. AND 08/07/2019-EX-10.1-Promotion Agreement AND Change Of Control' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law impact OR interpretation AND Immunomedics Inc. AND 08/07/2019-EX-10.1-Promotion Agreement AND Change Of Control' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law Change Of Control AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'law applicable Change Of Control AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law AND PapaJohnsInternationalInc AND 20190617 AND EX-10.1 AND Endorsement Agreement AND Renewal Term' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'KALLOINC_11_03_2011-EX-10.1 STRATEGIC ALLIANCE AGREEMENT Cap On Liability damages exempt liability' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for "jurisdiction AND 'KINGPHARMACEUTICALSINC' AND '08_09_2006' AND 'PROMOTION AGREEMENT' AND 'Non-Compete'" (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for "jurisdiction OR law AND 'KINGPHARMACEUTICALSINC' AND '08_09_2006' AND 'PROMOTION AGREEMENT' AND 'Non-Compete'" (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for "law applicable AND 'KINGPHARMACEUTICALSINC' AND '08_09_2006' AND 'PROMOTION AGREEMENT' AND 'Non-Compete'" (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'jurisdiction AND DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857 EX-10.2 Promotion Agreement Liquidated Damages' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'laws governing DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857 EX-10.2 Promotion Agreement Liquidated Damages' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'jurisdiction AND (governs OR applicable) DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857 EX-10.2 Promotion Agreement Liquidated Damages' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'ENTERTAINMENTGAMINGASIAINC_02_15_2005 EX 10.5 DISTRIBUTOR AGREEMENT Non-Compete' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law IMMUNOMEDICSINC_08_07_2019 EX-10.1 PROMOTION AGREEMENT Audit Rights' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'Change Of Control clause effective control company AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128 Supply Agreement' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'Change Of Control define control company AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128 Supply Agreement' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'Change Of Control clause control company AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128 Supply Agreement definition' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT AND Change Of Control' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'contract ID Change Of Control VIRTUALSCOPICS,INC' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT AND (contract id OR agreement id) Change Of Control' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'Vericel AND Product AND Conforming AND VERICELCORP_08_06_2019-EX-10.10-SUPPLY AGREEMENT AND Warranty Duration' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'Vericel OR Conforming Criteria VERICELCORP_08_06_2019-EX-10.10-SUPPLY AGREEMENT Warranty Duration' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'Vericel AND Product AND (Conforming OR Acceptable) VERICELCORP_08_06_2019-EX-10.10-SUPPLY AGREEMENT Warranty Duration' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'contract ID: AND LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT: AND Minimum Commitment' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'contract ID: AND LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT: AND (Minimum Commitment OR commitment clause)' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'CHT AND competitive transactions AND EhaveInc_20190515_20-F_EX-4.44_11678816_License Agreement_Reseller Agreement_Non-Compete' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'CHT AND Non-Compete AND EhaveInc_20190515_20-F_EX-4.44_11678816_License Agreement_Reseller Agreement' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law non-compete EhaveInc_20190515_20-F_EX-4.44_11678816_License Agreement Reseller Agreement' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'jurisdiction WORLDWIDESTRATEGIESINC_11_02_2005 EX-10 RESELLER AGREEMENT Anti-Assignment' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'Anti-Assignment jurisdiction WORLDWIDESTRATEGIESINC_11_02_2005 EX-10 RESELLER AGREEMENT' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'Under which jurisdiction does this Anti-Assignment clause fall within the WORLDWIDESTRATEGIESINC_11_02_2005-EX-10-RESELLER AGREEMENT / Anti-Assignment?' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT AND Minimum Commitment' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'provision independent certified public accounting firm examine books records IMMUNOMEDICSINC_08_07_2019 EX 10.1 PROMOTION AGREEMENT Audit Rights' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for "Audit Rights IMMUNOMEDICSINC_08_07_2019 EX 10.1 PROMOTION AGREEMENT 'examine books records'" (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law LIMEENERGYCO_09_09_1999 EX 10 DISTRIBUTOR AGREEMENT Renewal Term' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'governing law LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT Renewal Term law' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT Renewal Term' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'transfer of interest Franchised Business SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement Change Of Control' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'interest Franchised Business SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement Change Of Control' (HTTPError: HTTP Error 500: Internal Server Error)
+[agent] retrieve failed for 'Franchised Business transfer restrictions SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement Change Of Control' (HTTPError: HTTP Error 500: Internal Server Error)
+
+======================================================================
+QA-EVAL  n=100  model-agnostic aggregate
+  mean combined reward : 0.573  (95% CI [0.508, 0.640])
+  mean answer score    : 0.478
+  mean source F1       : 0.715  (P=0.839 R=0.780)
+  grounded-correct rate: 0.360
+  insufficient-ctx rate: 0.100
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    text           100  0.48  0.39   0.71  0.57  0.36
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    legal_clause   100  0.48  0.39   0.71  0.57  0.36
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium         100  0.48  0.39   0.71  0.57  0.36
+======================================================================
+
+wrote eval/qa/results/s18/legal_clause__agentic/summary.json and eval/qa/results/s18/legal_clause__agentic/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--agentic--legal_clause' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=6b314516ea9a46d6b583202cef6247ba)
+🏃 View run qa-eval--llama3_8b--agentic--legal_clause at: http://127.0.0.1:5000/#/experiments/6/runs/6b314516ea9a46d6b583202cef6247ba
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--agentic--legal_clause' to experiment 'tabcl-qa-eval'
+>>> [agentic] ds=legal_clause rc=0 2026-06-25T22:13:55+00:00
+>>> [agentic] ds=deal_point num_predict=1024 run=qa-eval--llama3_8b--agentic--deal_point out=eval/qa/results/s18/deal_point__agentic 2026-06-25T22:13:55+00:00
+loaded 97 items from eval/qa/datasets/deal_point.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: AGENT (iterative, max_iters=3, retrieve@http://127.0.0.1:8000, model=llama3:latest)
+
+======================================================================
+QA-EVAL  n=97  model-agnostic aggregate
+  mean combined reward : 0.692  (95% CI [0.640, 0.746])
+  mean answer score    : 0.548
+  mean source F1       : 0.907  (P=0.940 R=0.928)
+  grounded-correct rate: 0.464
+  insufficient-ctx rate: 0.041
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    bool            21  0.90  0.90   0.95  0.92  0.86
+    text            76  0.45  0.38   0.89  0.63  0.36
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    deal_point      97  0.55  0.49   0.91  0.69  0.46
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium          97  0.55  0.49   0.91  0.69  0.46
+======================================================================
+
+wrote eval/qa/results/s18/deal_point__agentic/summary.json and eval/qa/results/s18/deal_point__agentic/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--agentic--deal_point' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=c763a584f0df45f28da06f3fc46b54d6)
+🏃 View run qa-eval--llama3_8b--agentic--deal_point at: http://127.0.0.1:5000/#/experiments/6/runs/c763a584f0df45f28da06f3fc46b54d6
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--agentic--deal_point' to experiment 'tabcl-qa-eval'
+>>> [agentic] ds=deal_point rc=0 2026-06-25T22:29:32+00:00
+>>> [agentic] ds=glossary num_predict=1024 run=qa-eval--llama3_8b--agentic--glossary out=eval/qa/results/s18/glossary__agentic 2026-06-25T22:29:32+00:00
+loaded 88 items from eval/qa/datasets/glossary.jsonl  (corpus_hash=321f6e7cce6b9303)
+backend: AGENT (iterative, max_iters=3, retrieve@http://127.0.0.1:8000, model=llama3:latest)
+
+======================================================================
+QA-EVAL  n=88  model-agnostic aggregate
+  mean combined reward : 0.589  (95% CI [0.504, 0.669])
+  mean answer score    : 0.553
+  mean source F1       : 0.642  (P=0.805 R=0.659)
+  grounded-correct rate: 0.455
+  insufficient-ctx rate: 0.170
+
+  by_answer_type:
+    key              n   ans   acc  srcF1  comb  grnd
+    text            88  0.55  0.51   0.64  0.59  0.45
+
+  by_family:
+    key              n   ans   acc  srcF1  comb  grnd
+    glossary        88  0.55  0.51   0.64  0.59  0.45
+
+  by_difficulty:
+    key              n   ans   acc  srcF1  comb  grnd
+    medium          88  0.55  0.51   0.64  0.59  0.45
+======================================================================
+
+wrote eval/qa/results/s18/glossary__agentic/summary.json and eval/qa/results/s18/glossary__agentic/predictions.jsonl
+[tracking] MLflow run 'qa-eval--llama3_8b--agentic--glossary' -> http://127.0.0.1:5000 (experiment='tabcl-qa-eval', run_id=a819bedd1b214535a62c3edd7fdab144)
+🏃 View run qa-eval--llama3_8b--agentic--glossary at: http://127.0.0.1:5000/#/experiments/6/runs/a819bedd1b214535a62c3edd7fdab144
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/6
+[qa-mlflow] logged run 'qa-eval--llama3_8b--agentic--glossary' to experiment 'tabcl-qa-eval'
+>>> [agentic] ds=glossary rc=0 2026-06-25T22:45:51+00:00
+>>> PHASE agentic DONE 2026-06-25T22:45:51+00:00
+==================================================================
+>>> ALL DONE 2026-06-25T22:45:51+00:00
+==================================================================

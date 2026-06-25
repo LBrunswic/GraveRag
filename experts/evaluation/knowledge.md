@@ -145,6 +145,34 @@ Two new design entries (no new runs; methodology to unblock O12/S20 and O13/S19)
   vary surface form, measure per-model FN-rate + fill-rate; sensitivity-check the ranking against a widened
   extractor **before** any "best answerer" claim.
 
+## S18 applied results (mined real-data QA scored baseline, 2026-06-25)
+Scored all 5 mined real-data QA sets (485 items: fund_fee 100, entity 100, legal_clause 100,
+deal_point 97, glossary 88) with the programmatic typed reward on node1 (llama3:8b, gen-local over
+the rebuilt 9 953-row index, TabICL OFF, reranker ON; `TABCL_CHAT_NUM_PREDICT=1024` for the 3
+long-text sets). **10 FINISHED MLflow runs** in `tabcl-qa-eval`:
+`qa-eval--llama3_8b--{singlepass,agentic}--{ds}`, corpus_hash `321f6e7cce6b9303`. Write-up appended
+to `eval/qa/datasets/REPORT.md` (## Scored baseline (S18)); driver `eval/qa/run_s18_scoring.sh`,
+analysis `eval/qa/s18_report_stats.py`.
+- **Headline split by answer family** (pooled, n≥15 so none suppressed): single-pass combined
+  number/date 0.545 (n=124) · short-categorical 0.545 (n=153) · long-free-text 0.469 (n=208).
+  **Long-free-text exact-match is 0.11 vs soft token-F1 0.40** — exact-match is low by design;
+  soft F1 is the fair read for paragraphs. Agentic lifts all three (long-free-text 0.554).
+- **"Low source-F1 = over-citation" is WRONG here — corrected from the data.** Source **precision
+  is high (0.82–0.96)**, **recall is the binding metric (0.45–0.76)**. By `eval/metrics.prf1` a
+  no-citation item scores `(P=1.0, R=0.0)`, so high mean precision is **inflated by refusals**; the
+  F1 gap is a **recall/under-citation (refusal)** shortfall. Among *citing* items P≈R≈F1 (0.75–0.94,
+  multi-cite ≤21%) → essentially no over-citation. Always decompose no-cite-rate vs among-citing P/R
+  before calling low F1 "over-citation".
+- **Agentic uniformly > single-pass on combined reward** (e.g. entity 0.54→0.76, legal_clause
+  0.37→0.57), almost entirely by cutting the insufficient-context refusal rate (legal_clause
+  0.52→0.10) → recall up. Real legal/financial free-text (legal_clause floor 0.37) scores below the
+  synthetic set, as expected — honest, not a regression.
+- **Methodology locked for this corpus:** per-dataset bootstrap CIs on answer/recall/F1/combined
+  (10k resamples, reconciles with score.py's 2k `combined_reward_ci95`); family split by gold token
+  count (number/date verbatim-exact · short-cat ≤4 tok · long-free ≥5 tok); **no cross-corpus
+  significance vs the 150-item synthetic set** (unpaired + confounded). Anchor-leak makes retrieval
+  trivial → O11 scoped to "gold non-circular", NOT retrieval realism (use O12/S20 for lift).
+
 ## Open questions
 - **NEW (O12/S20):** grow the key-free `RANKING_QUERY_IDS` set toward ~25–30 *discriminating* queries to
   pull the win-rate MDE down to ~0.7 (below that only sweeps are detectable). Channel-isolated entry has the
