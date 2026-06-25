@@ -1,0 +1,90 @@
+# cadence.yaml — the main loop: EVALUATE → PLAN → EXECUTE → COMMIT (BLUEPRINT.md §4.2)
+# Schema: schema/ceremony.schema.md. The skill reads this file and executes the phases verbatim.
+
+schema_version: 1
+
+ceremony:
+  id: cadence
+  title: "Evaluate–Plan–Execute–Commit cadence"
+  entrypoint: "/project-manager cadence"
+  cycle: [EVALUATE, PLAN, EXECUTE, COMMIT]
+  inputs:  ["charter/intent.md", "charter/plan.md", "ontology/", "registers/", "commits/<last>/"]
+  outputs: ["charter/plan.md", "new git commit", "commits/<sha>/"]
+  invokes: [qa, plan, seek-knowledge]
+  log:
+    append_only: true
+    file: ".pm/logs/flow.log"
+    one_line_per_phase: true
+
+phases:
+  - id: 1
+    name: EVALUATE
+    actor: master
+    parallel: true
+    objectives:
+      - "assess current state against intent and the business case"
+      - "run programmatic + semantic QA via the qa sub-ceremony; surface deviation flags"
+      - "re-check continued business justification"
+    inputs:  ["charter/intent.md", "charter/business-case.md", "ontology/", "logs/flow.log", "commits/<last>/"]
+    invokes: qa
+    outputs: ["commits/<sha>/evaluation.md", "commits/<sha>/qa-report.md"]
+    dispatch:
+      - role: edge-auditor
+        per: "each edge with a QA-relevant check"
+        protocol: "protocols/AGENT_AUDITOR.md"
+        prompt_includes: ["edge id", "both endpoint locations", "owner AGENT.md", "kb dir", "date"]
+        returns: ["Finding", "Deviation", "optional SEEK"]
+    records: ["Finding", "Deviation"]
+    log_line: "[<date>] EVALUATE | qa=<pass>/<fail> deviations=<n> deep=<n> justified=<yes|no> | trigger=<t>"
+
+  - id: 2
+    name: PLAN
+    actor: master
+    parallel: false
+    objectives:
+      - "drain .pm/deferred.md with the user; fold answers into charter/intent.md"
+      - "update the long-running objectives (deep correction, or record work done-but-unrecorded)"
+      - "select the granular next-stage plan (the disturbance — may break consistency on purpose)"
+    inputs:  ["commits/<sha>/evaluation.md", "charter/intent.md", "charter/plan.md", "deferred.md"]
+    invokes: plan
+    outputs: ["charter/plan.md", "registers/change.md", "deferred.md"]
+    dispatch:
+      - role: vertex-owner
+        per: "each owner whose domain the plan touches (assessment-only review of the proposal)"
+        protocol: "protocols/AGENT_OWNER.md"
+        prompt_includes: ["mode=REVIEW", "the proposed plan", "vertex id", "AGENT.md", "kb dir"]
+        returns: ["Review", "recommendation"]
+    records: ["PlanUpdate"]
+    log_line: "[<date>] PLAN | objectives_changed=<n> items=<n> deferred_drained=<n> bold=<yes|no> | trigger=<t>"
+
+  - id: 3
+    name: EXECUTE
+    actor: master
+    parallel: true
+    objectives:
+      - "dispatch the owning agents to do the selected next-stage work, parallel where independent"
+      - "ground each owner in its kb first; run seek-knowledge before work if a gap is hit"
+    inputs:  ["charter/plan.md", "ontology/family.yaml", "agents/registry.yaml"]
+    invokes: seek-knowledge
+    outputs: ["<modified project artifacts>", "agents/<id>/kb/ (if seek-knowledge ran)"]
+    dispatch:
+      - role: vertex-owner
+        per: "each unblocked plan work-item, by its owning vertex"
+        protocol: "protocols/AGENT_OWNER.md"
+        prompt_includes: ["mode=EXECUTE", "the work-item + acceptance check", "vertex id/path", "AGENT.md", "kb dir"]
+        returns: ["Execute report", "verify PASS|FAIL", "artifacts", "optional SEEK/DEFER"]
+    records: ["ExecuteReport"]
+    log_line: "[<date>] EXECUTE | items=<n> done=<n> blocked=<n> sought=<n> | artifacts=<paths> | trigger=<t>"
+
+  - id: 4
+    name: COMMIT
+    actor: master
+    parallel: false
+    objectives:
+      - "make the heartbeat git commit recording this stage"
+      - "if the stage was evaluated/reported, create commits/<sha>/ and write evaluation + qa-report + ceremony log into it"
+      - "update the registers (quality, risk, issue, change) and the plan changelog"
+    inputs:  ["<modified project artifacts>", "commits/<sha>/evaluation.md", "commits/<sha>/qa-report.md"]
+    outputs: ["new git commit", "commits/<sha>/cadence-log.md", "registers/", "charter/plan.md"]
+    records: ["CommitRecord"]
+    log_line: "[<date>] COMMIT | sha=<short-sha> files=<n> stage=<title> evaluated=<yes|no> | trigger=<t>"

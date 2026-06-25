@@ -1,0 +1,2 @@
+# flow.log — append-only ceremony log; one parseable line per phase. Never rewrite past lines.
+# Line shape: [<date>] PHASE | <token>=<val> … | trigger=<t>      (see each ceremony's log_line)

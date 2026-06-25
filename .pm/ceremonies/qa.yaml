@@ -1,0 +1,74 @@
+# qa.yaml — quality assurance: PROGRAMMATIC → SEMANTIC → REPORT (BLUEPRINT.md §4.2; GOAL §9)
+# Invoked by the cadence EVALUATE phase. Programmatic QA = tests/backends/env; semantic QA = the
+# ontology-consistency audit (the /ontology --iterate analogue). Produces deviation flags for PLAN.
+
+schema_version: 1
+
+ceremony:
+  id: qa
+  title: "Quality Assurance — programmatic + semantic"
+  entrypoint: "/project-manager qa"
+  cycle: [PROGRAMMATIC, SEMANTIC, REPORT]
+  inputs:  ["ontology/", "agents/registry.yaml", "charter/plan.md"]
+  outputs: ["commits/<sha>/qa-report.md", "registers/quality.md", "registers/issue.md"]
+  log:
+    append_only: true
+    file: ".pm/logs/flow.log"
+    one_line_per_phase: true
+
+phases:
+  - id: 1
+    name: PROGRAMMATIC
+    actor: master
+    parallel: true
+    objectives:
+      - "run unit + integration tests"
+      - "probe computational-backend availability and virtual-env / environment status"
+      - "run experiment-vertex commands and compute-resource probes (read-only)"
+    inputs:  ["ontology/vertices.yaml"]
+    outputs: ["ProgrammaticResults"]
+    dispatch:
+      - role: vertex-owner
+        per: "each experiment / compute-resource / code-quality vertex"
+        protocol: "protocols/AGENT_OWNER.md"
+        prompt_includes: ["mode=REVIEW", "vertex id + its command/probe/metric", "AGENT.md", "kb dir"]
+        returns: ["Review with PASS|FAIL evidence"]
+    records: ["ProgrammaticResult"]
+    log_line: "[<date>] QA.PROGRAMMATIC | tests=<pass>/<fail> backends=<up>/<down> venv=<ok|broken> | trigger=<t>"
+
+  - id: 2
+    name: SEMANTIC
+    actor: master
+    parallel: true
+    objectives:
+      - "audit ontology consistency: every edge check holds; intent/plan/code are coherent"
+      - "flag DEEP unplanned deviations (the costly, worthwhile signal — GOAL §10)"
+      - "dispatch AI QA from the prompt suite via the embodying protocol (PATH-passing)"
+    inputs:  ["ontology/edges.yaml", "ontology/vertices.yaml", "charter/intent.md"]
+    outputs: ["SemanticFindings"]
+    dispatch:
+      - role: edge-auditor
+        per: "each edge"
+        protocol: "protocols/AGENT_AUDITOR.md"
+        prompt_includes: ["edge id", "both endpoint locations", "owner AGENT.md", "kb dir", "date"]
+        returns: ["Finding", "SUMMARY", "optional SEEK"]
+      - role: embodying-meta-agent
+        per: "each QA prompt-suite file (PATH only — not inlined)"
+        protocol: "protocols/AGENT_EMBODY.md"
+        prompt_includes: ["PATH to one prompt-suite file", "declaration paths", "registry path", "date"]
+        returns: ["QA finding", "SUMMARY"]
+    records: ["Finding", "Deviation"]
+    log_line: "[<date>] QA.SEMANTIC | edges=<c>/<i>/<a> deep=<n> score=<violation> | trigger=<t>"
+
+  - id: 3
+    name: REPORT
+    actor: master
+    parallel: false
+    objectives:
+      - "compile programmatic + semantic results into commits/<sha>/qa-report.md"
+      - "write quality-register rows; raise unplanned deviations into the issue register"
+      - "emit the deviation flags consumed by the cadence PLAN phase"
+    inputs:  ["ProgrammaticResults", "SemanticFindings"]
+    outputs: ["commits/<sha>/qa-report.md", "registers/quality.md", "registers/issue.md", "deviation-flags"]
+    records: ["QAReport"]
+    log_line: "[<date>] QA.REPORT | pass=<n> fail=<n> deviations=<n> deep=<n> verdict=<clean|drift|deep> | trigger=<t>"

@@ -1,0 +1,87 @@
+# edges.yaml — relations that must hold between vertices (schema/ontology.schema.md §2)
+#
+# relation ∈ dependency|consistency|compute|... · symmetric:false ⇒ one check, one direction.
+# `owner` MUST be an edge-auditor in family.yaml. `id` doubles as the flow-log token.
+# Migrated per ~/project-manager/MIGRATION-TabCL.md §2.2.
+
+edges:
+  - id: E1
+    source: rag
+    target: intent
+    relation: consistency
+    symmetric: false
+    owner: coverage-auditor
+    checks:
+      - "rag/ realizes the intent it traces to; no orphan code outside the intent"
+
+  - id: E2
+    source: serve
+    target: rag
+    relation: dependency
+    symmetric: false
+    owner: coverage-auditor
+    checks:
+      - "serve/ imports/needs rag/; the serving app depends on the RAG core"
+
+  - id: E3
+    source: web
+    target: serve
+    relation: dependency
+    symmetric: false
+    owner: coverage-auditor
+    checks:
+      - "web/ talks only to serve/ endpoints; no direct RAG access from the UI"
+
+  - id: E4
+    source: citation-contract
+    target: rag-chat
+    relation: consistency
+    symmetric: false
+    owner: contract-auditor
+    checks:
+      - "rag/chat/ satisfies the citation contract: every cited index exists in the retrieved set"
+
+  - id: E5
+    source: canon-contract
+    target: rag
+    relation: consistency
+    symmetric: false
+    owner: contract-auditor
+    checks:
+      - "rag/ satisfies the canonicalization contract: 100% header→field mapping, 0 unmapped"
+
+  - id: E6
+    source: repro-benchmark
+    target: tabicl-repro
+    relation: consistency
+    symmetric: false
+    owner: compute-auditor
+    checks:
+      - "the benchmark experiment matches the code in tabicl_repro/ (same weights, same subset)"
+
+  - id: E7
+    source: repro-benchmark
+    target: node1-gpu
+    relation: compute
+    symmetric: false
+    owner: compute-auditor
+    checks:
+      - "the benchmark command actually runs on node1-gpu (the heavy-compute resource)"
+
+  - id: E8
+    source: qa-reward-eval
+    target: ollama
+    relation: compute
+    symmetric: false
+    owner: compute-auditor
+    checks:
+      - "the QA-reward eval actually invokes the local Ollama LLM resource"
+
+  - id: E9
+    source: serve
+    target: offline-scope
+    relation: consistency
+    symmetric: false
+    owner: contract-auditor
+    checks:
+      - "serve/ makes no external network calls; it stays within the offline scope"

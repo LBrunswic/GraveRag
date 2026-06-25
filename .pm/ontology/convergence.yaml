@@ -1,0 +1,23 @@
+# convergence.yaml — maintenance tuning + the quality axis (schema/ontology.schema.md §5)
+#
+# Used ONLY by the `maintenance` ceremony (the convergence loop) and read by the cadence's EVALUATE
+# (semantic QA) to score drift. PLAN never reads this — planning is a disturbance, not a convergence
+# process (GOAL §10). Defaults are ported verbatim from the ontology engine; every value except
+# max_iterations is a PROVISIONAL placeholder to be tuned from the flow log.
+
+convergence:
+  aggregator: sum_i_plus_a          # per-cycle violation score = Σ(inconsistent + ambiguous) over edges
+  stop_when: "score == 0"           # converged predicate (necessary, NOT sufficient — see quality)
+
+  stall:
+    window: 4                       # least-squares slope of score over the last `window` cycles
+    slope_threshold: -3             # slope >= -3 ⇒ stall
+
+  oscillation_window: 5             # cycles scanned for edges that flip state (diagnostic only)
+
+  # NON-NEGOTIABLE SAFETY BOUND: never loop past this — stop and defer to PLAN instead.
+  max_iterations: 10
+
+  # SECOND success axis: done = (score == 0) AND (quality >= target). Master-applied.
+  quality:
+    target: 8                       # composite 0–10 (ideal-gap coverage + a grounded rubric)

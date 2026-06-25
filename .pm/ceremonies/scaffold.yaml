@@ -1,0 +1,101 @@
+# scaffold.yaml — bootstrap a .pm/ for a project (BLUEPRINT.md §4.1; PRINCE2 Starting-Up/Initiating)
+# ELICIT → CHARTER → ONTOLOGY → REGISTRY → CEREMONIES → HOOKS → VALIDATE.
+# Run once, in conversation with the user, in an empty (un-managed) project. Guard: requires .pm absent.
+
+schema_version: 1
+
+ceremony:
+  id: scaffold
+  title: "Scaffold a project under project-manager"
+  entrypoint: "/project-manager scaffold"
+  cycle: [ELICIT, CHARTER, ONTOLOGY, REGISTRY, CEREMONIES, HOOKS, VALIDATE]
+  inputs:  ["<the project on disk>", "<the user in conversation>"]
+  outputs: [".pm/", ".claude/settings.json (merged hooks)"]
+  log:
+    append_only: true
+    file: ".pm/logs/flow.log"
+    one_line_per_phase: true
+
+phases:
+  - id: 1
+    name: ELICIT
+    actor: master
+    parallel: false
+    objectives:
+      - "draw out intent: what is built, what good means, locked decisions, constraints"
+      - "identify candidate domains (vertices), key relations (edges), and the authoritative ordering"
+    inputs:  ["<project on disk>", "<user>"]
+    outputs: ["charter/intent.md (entry 1, baseline)"]
+    records: ["IntentBaseline"]
+    log_line: "[<date>] SCAFFOLD.ELICIT | domains=<n> relations=<n> | trigger=<t>"
+
+  - id: 2
+    name: CHARTER
+    actor: master
+    parallel: false
+    objectives:
+      - "write business-case.md (reasons, benefits, scope, success criteria) from the intent"
+      - "seed plan.md with the long-running objectives"
+    inputs:  ["charter/intent.md"]
+    outputs: ["charter/business-case.md", "charter/plan.md"]
+    records: ["Charter"]
+    log_line: "[<date>] SCAFFOLD.CHARTER | objectives=<n> | trigger=<t>"
+
+  - id: 3
+    name: ONTOLOGY
+    actor: master
+    parallel: false
+    objectives:
+      - "generate ontology/{vertices,edges,family,views,convergence}.yaml from templates"
+      - "set each vertex kind + delegation; trace every vertex/edge to an intent entry"
+    inputs:  ["charter/intent.md", "<project tree>"]
+    outputs: ["ontology/vertices.yaml", "ontology/edges.yaml", "ontology/family.yaml", "ontology/views.yaml", "ontology/convergence.yaml"]
+    records: ["Ontology"]
+    log_line: "[<date>] SCAFFOLD.ONTOLOGY | vertices=<n> edges=<n> | trigger=<t>"
+
+  - id: 4
+    name: REGISTRY
+    actor: master
+    parallel: false
+    objectives:
+      - "create one agent per owner in family.yaml: AGENT.md + kb/INDEX.md + empty kb/entries/"
+      - "write agents/registry.yaml; assert ownership coverage (no orphans, no unowned)"
+    inputs:  ["ontology/family.yaml"]
+    outputs: ["agents/registry.yaml", "agents/<id>/AGENT.md", "agents/<id>/kb/INDEX.md"]
+    records: ["Registry"]
+    log_line: "[<date>] SCAFFOLD.REGISTRY | agents=<n> coverage=<ok|gaps> | trigger=<t>"
+
+  - id: 5
+    name: CEREMONIES
+    actor: master
+    parallel: false
+    objectives:
+      - "copy the ceremony library into .pm/ceremonies/ (cadence, qa, plan, seek-knowledge, maintenance, close)"
+    inputs:  ["<templates/.pm/ceremonies/>"]
+    outputs: ["ceremonies/"]
+    records: ["Ceremonies"]
+    log_line: "[<date>] SCAFFOLD.CEREMONIES | ceremonies=<n> | trigger=<t>"
+
+  - id: 6
+    name: HOOKS
+    actor: master
+    parallel: false
+    objectives:
+      - "install .pm/hooks/{observe,qa-nudge}.sh (chmod +x)"
+      - "merge the project-local hooks into the project's .claude/settings.json (NOT global)"
+    inputs:  ["<templates/.pm/hooks/>", "<templates/project-dot-claude/settings.json>"]
+    outputs: [".pm/hooks/observe.sh", ".pm/hooks/qa-nudge.sh", ".claude/settings.json"]
+    records: ["Hooks"]
+    log_line: "[<date>] SCAFFOLD.HOOKS | hooks=<n> settings=merged | trigger=<t>"
+
+  - id: 7
+    name: VALIDATE
+    actor: master
+    parallel: false
+    objectives:
+      - "validate the ontology graph (owners resolve, kinds valid, coverage complete, views cover vertices)"
+      - "report what was created; suggest the first /project-manager cadence"
+    inputs:  ["ontology/", "agents/registry.yaml"]
+    outputs: ["validation report"]
+    records: ["Validation"]
+    log_line: "[<date>] SCAFFOLD.VALIDATE | result=<clean|warn|fail> | trigger=<t>"

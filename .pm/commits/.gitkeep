@@ -1,0 +1,2 @@
+# commit folders are created here as commits/<short-sha>/ when a commit is evaluated or reported on
+# (BLUEPRINT.md §5). Each holds evaluation.md + qa-report.md + <ceremony>-log.md.

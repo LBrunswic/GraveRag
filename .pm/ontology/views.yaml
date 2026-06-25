@@ -1,0 +1,27 @@
+# views.yaml — arbitration lenses over the graph (schema/ontology.schema.md §4)
+#
+# Highest rank first; each rank is a LIST (ties allowed). When both endpoints of an edge reject a
+# change, the LOWER-priority vertex yields. `priority` covers every vertex so planning can perturb
+# derived state while the human's logged intent stays sovereign. business-case/plan are charter
+# artifacts (not vertices) included to express their authority above derived domains.
+
+views:
+  - id: intent-first
+    description: >
+      Intent > business-case > plan > governing scopes/stances > derived code domains.
+      Planning may perturb derived state; logged intent overrides planning.
+    priority:
+      - [intent]
+      - [business-case]
+      - [plan]
+      - [offline-scope, honesty-stance]
+      - [rag, serve, web]
+      - [rag-chat, corpus-ontology]
+      - [eval, mlops]
+      - [synthetic-corpus, real-corpus]
+      - [tabicl-train, tabicl-repro]
+      - [citation-contract, canon-contract]
+      - [repro-benchmark, rag-eval, qa-reward-eval]
+      - [laptop-gpu, node1-gpu, conda-env, ollama]
+
+default_view: intent-first

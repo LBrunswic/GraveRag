@@ -1,0 +1,64 @@
+# plan.yaml — the planning DISTURBANCE: BOARD → SELECT → RECORD (BLUEPRINT.md §4.3; GOAL §10)
+#
+# Planning is the engine of evolution: a deliberate, consistency-BREAKING disturbance that advances the
+# intent. It is DISTINCT from maintenance.yaml (which restores consistency). Plan raises tension on
+# purpose; a subsequent maintenance run works the rise off. Never fold the two together.
+
+schema_version: 1
+
+ceremony:
+  id: plan
+  title: "Planning disturbance"
+  entrypoint: "/project-manager plan"
+  cycle: [BOARD, SELECT, RECORD]
+  inputs:  ["charter/intent.md", "charter/plan.md", "commits/<last>/evaluation.md", "deferred.md"]
+  outputs: ["charter/plan.md", "registers/change.md", "deferred.md"]
+  log:
+    append_only: true
+    file: ".pm/logs/flow.log"
+    one_line_per_phase: true
+
+phases:
+  - id: 1
+    name: BOARD
+    actor: master
+    parallel: true
+    objectives:
+      - "drain .pm/deferred.md WITH the user; log answers as new charter/intent.md entries"
+      - "from the latest evaluation (STATUS), propose an updated intent-plan toward the ideal"
+      - "experts review the proposal (assessment-only) and return methodological recommendations"
+    inputs:  ["commits/<last>/evaluation.md", "charter/intent.md", "deferred.md"]
+    outputs: ["ProposedPlan", "intent.md (drained answers)"]
+    dispatch:
+      - role: vertex-owner
+        per: "each owner whose domain the proposal touches"
+        protocol: "protocols/AGENT_OWNER.md"
+        prompt_includes: ["mode=REVIEW", "the proposed plan", "vertex id", "AGENT.md", "kb dir"]
+        returns: ["Review", "recommendation (do not edit the plan)"]
+    records: ["Proposal", "Review"]
+    log_line: "[<date>] PLAN.BOARD | deferred_drained=<n> proposals=<n> reviews=<n> | trigger=<t>"
+
+  - id: 2
+    name: SELECT
+    actor: master
+    parallel: false
+    objectives:
+      - "validate from the viewpoint of intent fulfillment; incorporate accepted recommendations"
+      - "select which advances are done this stage (the SPRINT/stage plan) — deliberately raising tension"
+      - "size the stage so its verification gate is checkable within one cadence"
+    inputs:  ["ProposedPlan", "Reviews"]
+    outputs: ["StagePlan"]
+    records: ["StagePlan"]
+    log_line: "[<date>] PLAN.SELECT | objectives_changed=<n> stage_items=<n> bold=<yes|no> | trigger=<t>"
+
+  - id: 3
+    name: RECORD
+    actor: master
+    parallel: false
+    objectives:
+      - "write the long-running objectives + the granular next-stage detail into charter/plan.md"
+      - "log baseline changes into registers/change.md; update the plan changelog"
+    inputs:  ["StagePlan"]
+    outputs: ["charter/plan.md", "registers/change.md"]
+    records: ["PlanUpdate"]
+    log_line: "[<date>] PLAN.RECORD | plan_items=<n> changes_logged=<n> | trigger=<t>"

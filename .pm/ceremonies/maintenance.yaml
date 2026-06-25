@@ -1,0 +1,99 @@
+# maintenance.yaml — ontology convergence (the STABILITY organ; vendored `ontology run`).
+# RESOLVE → REVIEW → SETTLE → APPLY → RECOMPUTE_DECIDE, looped until converged/stall/floor/cap.
+#
+# This is PURE MAINTENANCE (BLUEPRINT.md §4.3; GOAL §10): it descends the violation score toward a
+# consistent fixed point. It is the OPPOSITE sign to plan.yaml (which raises tension). It NEVER plans.
+# Costly/slow — run occasionally, or when EVALUATE's semantic QA flags drift. Reads convergence.yaml;
+# obeys max_iterations as a hard safety bound; defers human-gated residue to .pm/deferred.md.
+
+schema_version: 1
+
+ceremony:
+  id: maintenance
+  title: "Ontology maintenance — convergence"
+  entrypoint: "/project-manager maintenance"
+  cycle: [RESOLVE, REVIEW, SETTLE, APPLY, RECOMPUTE_DECIDE]
+  loop_back_to: REVIEW
+  inputs:  ["ontology/", "ontology/convergence.yaml"]
+  outputs: ["<repaired vertices>", "logs/flow.log", "deferred.md"]
+  log:
+    append_only: true
+    file: ".pm/logs/flow.log"
+    one_line_per_phase: true
+
+phases:
+  - id: 1
+    name: RESOLVE
+    actor: master
+    parallel: false
+    objectives:
+      - "validate the declared graph; fix the run frame (active view, resolved owners)"
+    inputs:  ["ontology/"]
+    outputs: ["validated graph", "active view"]
+    records: []
+    log_line: "[<date>] RESOLVE | vertices=<n> edges=<n> owners=resolved view=<id> | trigger=<t> | reset=yes"
+
+  - id: 2
+    name: REVIEW
+    actor: master
+    parallel: true
+    objectives:
+      - "each edge auditor re-measures its edge; each vertex owner self-assesses its vertex"
+      - "compute the per-cycle violation score = Σ(inconsistent + ambiguous)"
+    inputs:  ["ontology/edges.yaml", "ontology/vertices.yaml"]
+    outputs: ["Issues", "Reviews", "score"]
+    dispatch:
+      - role: edge-auditor
+        per: "each edge"
+        protocol: "protocols/AGENT_AUDITOR.md"
+        prompt_includes: ["edge id", "endpoints", "owner AGENT.md", "kb dir", "date"]
+        returns: ["Finding", "SUMMARY", "optional SEEK"]
+      - role: vertex-owner
+        per: "each vertex"
+        protocol: "protocols/AGENT_OWNER.md"
+        prompt_includes: ["mode=REVIEW", "vertex id", "AGENT.md", "kb dir"]
+        returns: ["Review"]
+    records: ["Issue", "Review"]
+    log_line: "[<date>] REVIEW | total=<C>c/<I>i/<A>a | score=<score> | trigger=<t> | reset=no"
+
+  - id: 3
+    name: SETTLE
+    actor: master
+    parallel: false
+    objectives:
+      - "arbitrate bids per the active view; produce one DIRECTIVE per changing vertex"
+      - "route human-only changes to deferred.md (no mid-run escalation)"
+    inputs:  ["Issues", "Reviews", "ontology/views.yaml"]
+    outputs: ["Settlement", "deferred.md"]
+    records: ["Settlement"]
+    log_line: "[<date>] SETTLE | changes=<n> deferred=<n> | trigger=<t> | reset=no"
+
+  - id: 4
+    name: APPLY
+    actor: vertex-owner
+    parallel: true
+    objectives:
+      - "each owner applies its DIRECTIVE to its OWN vertex and verifies"
+    inputs:  ["Settlement"]
+    outputs: ["<repaired vertices>"]
+    dispatch:
+      - role: vertex-owner
+        per: "each vertex with a DIRECTIVE"
+        protocol: "protocols/AGENT_OWNER.md"
+        prompt_includes: ["mode=APPLY", "the DIRECTIVE", "vertex id/path", "AGENT.md", "kb dir"]
+        returns: ["Apply report", "verify PASS|FAIL"]
+    records: ["Apply report"]
+    log_line: "[<date>] APPLY | applied=<n> done=<n> blocked=<n> | artifacts=<paths> | trigger=<t> | reset=no"
+
+  - id: 5
+    name: RECOMPUTE_DECIDE
+    actor: master
+    parallel: false
+    objectives:
+      - "re-run the edge audit; recompute the score + the quality composite"
+      - "decide: converged (score==0 AND quality>=target) | continue | stall | floor | escalate"
+      - "never loop past convergence.max_iterations; on cap, stop and defer to PLAN"
+    inputs:  ["ontology/", "ontology/convergence.yaml", "logs/flow.log"]
+    outputs: ["verdict", "deferred.md"]
+    records: ["Decision"]
+    log_line: "[<date>] RECOMPUTE | score=<n> quality=<comp> verdict=<converged|continue|stall|floor|escalate> | trigger=<t> | reset=no"

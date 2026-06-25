@@ -1,0 +1,62 @@
+# seek-knowledge.yaml — grow an agent's KB: SCOPE → SEARCH → APPEND (BLUEPRINT.md §3.3; GOAL §5)
+#
+# The ONLY way knowledge enters the system. An entry is a literature review with references and clear
+# take-aways (pseudo-code, best-practice, expectations, DO/DON'T). Invokable directly, or automatically
+# when an owner/auditor emits a SEEK line.
+
+schema_version: 1
+
+ceremony:
+  id: seek-knowledge
+  title: "Seek knowledge — sourced literature review"
+  entrypoint: "/project-manager seek-knowledge <agent-id> [topic]"
+  cycle: [SCOPE, SEARCH, APPEND]
+  inputs:  ["agents/<id>/AGENT.md", "agents/<id>/kb/", "charter/intent.md", "<topic>"]
+  outputs: ["agents/<id>/kb/entries/<slug>--<date>.md", "agents/<id>/kb/INDEX.md"]
+  log:
+    append_only: true
+    file: ".pm/logs/flow.log"
+    one_line_per_phase: true
+
+phases:
+  - id: 1
+    name: SCOPE
+    actor: master
+    parallel: false
+    objectives:
+      - "resolve the agent and its kb dir; state the exact question/gap in one sentence"
+      - "set the acceptance bar: relevance, source authority, recency, applicability"
+    inputs:  ["agents/registry.yaml", "<topic>"]
+    outputs: ["ScopedQuestion"]
+    records: ["Scope"]
+    log_line: "[<date>] SEEK.SCOPE | agent=<id> topic=<slug> | trigger=<t>"
+
+  - id: 2
+    name: SEARCH
+    actor: seek-agent
+    parallel: false
+    objectives:
+      - "read existing kb first (never duplicate); search authoritative sources (papers, books, docs)"
+      - "cross-check; keep only citable findings; drop anything without a source"
+    inputs:  ["agents/<id>/kb/INDEX.md", "ScopedQuestion"]
+    outputs: ["Findings"]
+    dispatch:
+      - role: <the agent itself>
+        per: "one seeker"
+        protocol: "protocols/AGENT_SEEK.md"
+        prompt_includes: ["agent id", "AGENT.md", "kb dir", "topic", "declaration paths", "intent.md", "date"]
+        returns: ["SOUGHT line", "appended entry"]
+    records: ["Finding"]
+    log_line: "[<date>] SEEK.SEARCH | sources=<n> kept=<n> | trigger=<t>"
+
+  - id: 3
+    name: APPEND
+    actor: seek-agent
+    parallel: false
+    objectives:
+      - "append one literature-review entry per finding (the six-section format); append-only"
+      - "update kb/INDEX.md navigation + summary"
+    inputs:  ["Findings"]
+    outputs: ["agents/<id>/kb/entries/<slug>--<date>.md", "agents/<id>/kb/INDEX.md"]
+    records: ["Entry"]
+    log_line: "[<date>] SEEK.APPEND | agent=<id> added=<n> file=<path> confidence=<level> | trigger=<t>"

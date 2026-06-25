@@ -1,0 +1,61 @@
+# close.yaml — PRINCE2 Closing a Project (BLUEPRINT.md §7).
+# VERIFY_PRODUCTS → HARVEST_LESSONS → FINAL_REPORT. Run when the success criteria are met (or the
+# business case is no longer justified). Confirms products, harvests lessons, writes the end report.
+
+schema_version: 1
+
+ceremony:
+  id: close
+  title: "Close the project"
+  entrypoint: "/project-manager close"
+  cycle: [VERIFY_PRODUCTS, HARVEST_LESSONS, FINAL_REPORT]
+  inputs:  ["charter/business-case.md", "charter/plan.md", "ontology/", "registers/", "commits/"]
+  outputs: ["commits/<sha>/final-report.md", "registers/lessons.md"]
+  log:
+    append_only: true
+    file: ".pm/logs/flow.log"
+    one_line_per_phase: true
+
+phases:
+  - id: 1
+    name: VERIFY_PRODUCTS
+    actor: master
+    parallel: true
+    objectives:
+      - "confirm each plan objective's verification gate passed; run a final full QA"
+      - "confirm the business case's success criteria are met (or record why closing early)"
+    inputs:  ["charter/plan.md", "charter/business-case.md", "ontology/"]
+    invokes: qa
+    outputs: ["AcceptanceRecord"]
+    dispatch:
+      - role: edge-auditor
+        per: "each edge"
+        protocol: "protocols/AGENT_AUDITOR.md"
+        prompt_includes: ["edge id", "endpoints", "owner AGENT.md", "kb dir", "date"]
+        returns: ["Finding", "SUMMARY"]
+    records: ["Acceptance"]
+    log_line: "[<date>] CLOSE.VERIFY | objectives_met=<n>/<total> qa=<pass>/<fail> | trigger=<t>"
+
+  - id: 2
+    name: HARVEST_LESSONS
+    actor: master
+    parallel: false
+    objectives:
+      - "consolidate registers/lessons.md; note process lessons for future projects"
+      - "note durable agent knowledge worth promoting to a shared kb"
+    inputs:  ["registers/", "logs/flow.log"]
+    outputs: ["registers/lessons.md"]
+    records: ["Lessons"]
+    log_line: "[<date>] CLOSE.LESSONS | lessons=<n> | trigger=<t>"
+
+  - id: 3
+    name: FINAL_REPORT
+    actor: master
+    parallel: false
+    objectives:
+      - "write commits/<sha>/final-report.md: outcomes vs intent, benefits realized, residue, follow-ons"
+      - "make the closing commit"
+    inputs:  ["AcceptanceRecord", "Lessons", "charter/"]
+    outputs: ["commits/<sha>/final-report.md", "new git commit"]
+    records: ["FinalReport"]
+    log_line: "[<date>] CLOSE.REPORT | sha=<short-sha> outcome=<met|partial|early> | trigger=<t>"

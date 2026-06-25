@@ -1,0 +1,48 @@
+# family.yaml — ownership: maps each vertex/edge to an agent (schema/ontology.schema.md §3)
+#
+# kind ∈ vertex-owner | edge-auditor | user-steward. Every owner referenced by a vertex/edge
+# resolves here; every id here is an agent in agents/registry.yaml.
+# Migrated per ~/project-manager/MIGRATION-TabCL.md §2.3.
+
+family:
+  # --- the user-steward (owns the human-only intent vertex) ---
+  - id: intent-steward
+    kind: user-steward
+    mandatory: true
+
+  # --- vertex-owners: the 8 TabCL experts ---
+  - id: tabicl-expert
+    kind: vertex-owner
+    mandatory: true
+  - id: tabular-rag-expert
+    kind: vertex-owner
+    mandatory: true
+  - id: finance-data-expert
+    kind: vertex-owner
+    mandatory: true
+  - id: mlops-serving-expert
+    kind: vertex-owner
+    mandatory: true
+  - id: evaluation-expert
+    kind: vertex-owner
+    mandatory: true
+  - id: data-curation-expert
+    kind: vertex-owner
+    mandatory: true
+  - id: frontend-webui-expert
+    kind: vertex-owner
+    mandatory: true
+  - id: chat-agent-expert
+    kind: vertex-owner
+    mandatory: true
+
+  # --- edge-auditors (new; KB-light, SEEK on demand) ---
+  - id: coverage-auditor
+    kind: edge-auditor
+    mandatory: true
+  - id: contract-auditor
+    kind: edge-auditor
+    mandatory: true
+  - id: compute-auditor
+    kind: edge-auditor
+    mandatory: true

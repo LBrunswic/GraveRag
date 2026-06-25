@@ -1,0 +1,182 @@
+# vertices.yaml — the domains of the TabCL project ontology (schema/ontology.schema.md §1)
+#
+# kind ∈ file|folder (TANGIBLE, need path) · scope|stance (INTANGIBLE, no path) ·
+#        code-quality|code-semantic|experiment|compute-resource (path optional).
+# Every `owner` resolves in family.yaml → agents/registry.yaml.
+# Migrated from ~/TabCL working tree per ~/project-manager/MIGRATION-TabCL.md §2.1.
+
+vertices:
+  # --- the human's voice (sovereign; human-only; owned by the user-steward) ---
+  - id: intent
+    kind: scope
+    owner: intent-steward
+    delegation: human-only
+    description: >
+      The sovereign intent (charter/intent.md): a SOTA local/offline RAG over tabular
+      (text+date+number) data, grounded in TabICLv2, delivered as a make-built demo.
+
+  # --- governing scopes / stances (intangible) ---
+  - id: offline-scope
+    kind: scope
+    owner: mlops-serving-expert
+    delegation: monitored
+    description: >
+      Fully-local/offline boundary: local embedder, local LLM (Ollama), on-host TabICLv2
+      weights, embedded vector store. No data leaves the machine after one warmup.
+
+  - id: honesty-stance
+    kind: stance
+    owner: evaluation-expert
+    delegation: monitored
+    description: >
+      Honest reporting: a failing check means "not done"; report gaps rather than over-claim
+      (e.g. the retracted "8.09M dip"). Mirrors charter/intent.md immutability.
+
+  # --- tangible code domains (folders / files) ---
+  - id: rag
+    kind: folder
+    path: rag/
+    owner: tabular-rag-expert
+    delegation: autonomous
+    description: "Hybrid tabular RAG core: structured filters + local text embeddings; ablatable TabICL row-embedding channel."
+
+  - id: rag-chat
+    kind: folder
+    path: rag/chat/
+    owner: chat-agent-expert
+    delegation: autonomous
+    description: "Grounded chatbot layer over the RAG: /retrieve building block and a cited /chat answer path."
+
+  - id: corpus-ontology
+    kind: file
+    path: rag/ontology.py
+    owner: finance-data-expert
+    delegation: autonomous
+    description: "Header→canonical-field mapping for the financial/legal corpus schema."
+
+  - id: serve
+    kind: folder
+    path: serve/
+    owner: mlops-serving-expert
+    delegation: autonomous
+    description: "FastAPI serving app (RAG API + chat), node1-hosted, localhost-bound, reached via SSH tunnel."
+
+  - id: web
+    kind: folder
+    path: web/
+    owner: frontend-webui-expert
+    delegation: autonomous
+    description: "Localhost demo webpage: free-text search across the spreadsheet corpus."
+
+  - id: eval
+    kind: folder
+    path: eval/
+    owner: evaluation-expert
+    delegation: autonomous
+    description: "Evaluation harnesses: RAG metrics, TabICL-channel A/B lift, the agentic QA reward."
+
+  - id: mlops
+    kind: folder
+    path: mlops/
+    owner: mlops-serving-expert
+    delegation: autonomous
+    description: "MLOps glue (also governs Makefile + environment.yml): build/serve targets, MLflow-on-node1 tracking."
+
+  - id: synthetic-corpus
+    kind: folder
+    path: data/synthetic/
+    owner: finance-data-expert
+    delegation: monitored
+    description: "Synthetic trading-floor corpus (also scripts/gen_synthetic_corpus.py): the primary demo dataset."
+
+  - id: real-corpus
+    kind: folder
+    path: data/real_sample/
+    owner: data-curation-expert
+    delegation: monitored
+    description: "Small real public sample (test-only, never train/finetune): the non-artificial spread benchmark source."
+
+  - id: tabicl-train
+    kind: folder
+    path: tabicl_train/
+    owner: tabicl-expert
+    delegation: autonomous
+    description: "Train our own small TabICLv2-family model from scratch on synthetic data (nanotabicl loop)."
+
+  - id: tabicl-repro
+    kind: folder
+    path: tabicl_repro/
+    owner: tabicl-expert
+    delegation: autonomous
+    description: "Reproduce the published TabICLv2 benchmark numbers with the released weights."
+
+  # --- code-semantic contracts (behavioral guarantees over a code region) ---
+  - id: citation-contract
+    kind: code-semantic
+    region: rag/chat/
+    contract: "answers cite by validated row index; fabricated citations are impossible"
+    owner: chat-agent-expert
+    delegation: autonomous
+    description: "The /chat answer path may only cite indices that exist in the retrieved set."
+
+  - id: canon-contract
+    kind: code-semantic
+    region: rag/
+    contract: "100% header→canonical-field mapping; 0 unmapped headers"
+    owner: finance-data-expert
+    delegation: autonomous
+    description: "Every ingested spreadsheet header maps to a canonical field; no silent drops."
+
+  # --- experiments (runnable checks with an expected result) ---
+  - id: repro-benchmark
+    kind: experiment
+    command: "python tabicl_repro/run_benchmark.py"
+    expected: "avg-rank <= 1.2 on the subset"
+    owner: tabicl-expert
+    delegation: monitored
+    description: "Released-weights reproduction benchmark on a compute-feasible subset."
+
+  - id: rag-eval
+    kind: experiment
+    command: "eval/ RAG harness"
+    expected: "retrieval metrics + TabICL-channel lift reported"
+    owner: evaluation-expert
+    delegation: monitored
+    description: "End-to-end RAG retrieval quality with the ablatable TabICL channel measured A/B."
+
+  - id: qa-reward-eval
+    kind: experiment
+    command: "the 150-item agentic QA eval"
+    expected: "programmatic reward computed (answer + citation), not hallucinated"
+    owner: chat-agent-expert
+    delegation: monitored
+    description: "Agentic QA dataset with a verifiable programmatic reward over answer and cited sources."
+
+  # --- computational resources (availability probes) ---
+  - id: laptop-gpu
+    kind: compute-resource
+    probe: "nvidia-smi"
+    owner: mlops-serving-expert
+    delegation: monitored
+    description: "RTX 4090 Laptop 16GB: orchestration + inference bursts only — no sustained training/serving (overheats)."
+
+  - id: node1-gpu
+    kind: compute-resource
+    probe: "ssh node1 nvidia-smi"
+    owner: mlops-serving-expert
+    delegation: monitored
+    description: "node1 RTX 4090 24GB: heavy compute host — training, size sweep, benchmark, serving, MLflow."
+
+  - id: conda-env
+    kind: compute-resource
+    probe: 'conda run -n tabcl python -c "import tabicl"'
+    owner: mlops-serving-expert
+    delegation: monitored
+    description: "The tabcl conda env (py3.11, torch+CUDA, tabicl 2.1.1) resolves on host."
+
+  - id: ollama
+    kind: compute-resource
+    probe: "curl -s localhost:11434/api/tags"
+    owner: chat-agent-expert
+    delegation: monitored
+    description: "Local Ollama LLM (llama3:8b default) for query parsing + grounded chat."

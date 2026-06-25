@@ -1,0 +1,20 @@
+{
+  "_comment": "Project-local project-manager hooks (BLUEPRINT.md §6). Fire only inside this project. observe.sh appends one JSON line per tool call to .pm/logs/observability.ndjson; qa-nudge.sh runs the .pm/hooks/qa.env probe in the background on Stop. The commit heartbeat is NOT a hook — it stays a ceremony step. $CLAUDE_PROJECT_DIR is the project root.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.pm/hooks/observe.sh\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.pm/hooks/qa-nudge.sh\"" }
+        ]
+      }
+    ]
+  }
+}

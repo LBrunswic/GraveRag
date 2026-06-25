@@ -1,0 +1,165 @@
+# registry.yaml — the accessible registry of all agents (schema/registry.schema.md §1)
+#
+# Every id matches a family.yaml role; vertex-owners populate owns.vertices, edge-auditors owns.edges.
+# The union of all `owns` covers every ontology element exactly once (validate.py rule 6).
+# Migrated per ~/project-manager/MIGRATION-TabCL.md §3.
+
+schema_version: 1
+agents:
+  - id: intent-steward
+    title: "Intent Steward"
+    scope: >
+      Owns the human-only `intent` vertex (charter/intent.md). Mediates intent changes with the user;
+      never auto-edits — proposed changes are deferred to .pm/deferred.md and drained at PLAN.
+    owns:
+      vertices: [intent]
+      edges: []
+    kb: agents/intent-steward/kb
+    tools: [Read, Glob, Grep]
+    model: inherit
+    status: active
+
+  # ---------------- vertex-owners (the 8 experts) ----------------
+  - id: tabicl-expert
+    title: "TabICL Expert"
+    scope: >
+      The TabICLv2 tabular foundation model and its family: benchmark reproduction with released
+      weights, training a small model from scratch on synthetic data, embedding extraction, serving.
+    owns:
+      vertices: [tabicl-train, tabicl-repro, repro-benchmark]
+      edges: []
+    kb: agents/tabicl-expert/kb
+    tools: [Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  - id: tabular-rag-expert
+    title: "Tabular RAG Expert"
+    scope: >
+      The hybrid tabular RAG core (rag/): structured filters + local text embeddings, the ablatable
+      TabICL row-embedding channel, indexing and retrieval.
+    owns:
+      vertices: [rag]
+      edges: []
+    kb: agents/tabular-rag-expert/kb
+    tools: [Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  - id: finance-data-expert
+    title: "Finance Data Expert"
+    scope: >
+      The financial/legal corpus: synthetic trading-floor data generation, the header→canonical-field
+      ontology (rag/ontology.py), and the canonicalization contract.
+    owns:
+      vertices: [synthetic-corpus, corpus-ontology, canon-contract]
+      edges: []
+    kb: agents/finance-data-expert/kb
+    tools: [Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  - id: mlops-serving-expert
+    title: "MLOps & Serving Expert"
+    scope: >
+      Serving (serve/), MLOps glue (mlops/, Makefile, environment.yml), the offline-scope boundary,
+      and the compute resources (laptop GPU, node1 GPU, conda env).
+    owns:
+      vertices: [serve, mlops, offline-scope, laptop-gpu, node1-gpu, conda-env]
+      edges: []
+    kb: agents/mlops-serving-expert/kb
+    tools: [Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  - id: evaluation-expert
+    title: "Evaluation Expert"
+    scope: >
+      Evaluation (eval/): RAG metrics and TabICL-channel lift (rag-eval), plus the honest-reporting
+      stance (a failing check is "not done").
+    owns:
+      vertices: [eval, rag-eval, honesty-stance]
+      edges: []
+    kb: agents/evaluation-expert/kb
+    tools: [Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  - id: data-curation-expert
+    title: "Data Curation Expert"
+    scope: >
+      The small real public sample (data/real_sample/), curated test-only for the spread benchmark —
+      never used for train/finetune.
+    owns:
+      vertices: [real-corpus]
+      edges: []
+    kb: agents/data-curation-expert/kb
+    tools: [Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  - id: frontend-webui-expert
+    title: "Frontend WebUI Expert"
+    scope: >
+      The localhost demo webpage (web/): free-text search across the spreadsheet corpus, talking only
+      to the serving endpoints.
+    owns:
+      vertices: [web]
+      edges: []
+    kb: agents/frontend-webui-expert/kb
+    tools: [Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  - id: chat-agent-expert
+    title: "Chat Agent Expert"
+    scope: >
+      The grounded chatbot layer (rag/chat/): the citation contract, the agentic QA reward eval, and
+      the local Ollama LLM resource.
+    owns:
+      vertices: [rag-chat, citation-contract, qa-reward-eval, ollama]
+      edges: []
+    kb: agents/chat-agent-expert/kb
+    tools: [Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  # ---------------- edge-auditors (new; KB-light) ----------------
+  - id: coverage-auditor
+    title: "Coverage Auditor"
+    scope: >
+      Assesses structural dependency/consistency edges of the pipeline: rag→intent, serve→rag,
+      web→serve. Confirms no orphan code and that the layering holds. Assesses, never edits.
+    owns:
+      vertices: []
+      edges: [E1, E2, E3]
+    kb: agents/coverage-auditor/kb
+    tools: [Read, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  - id: contract-auditor
+    title: "Contract Auditor"
+    scope: >
+      Assesses semantic-contract edges: citation-contract→rag-chat, canon-contract→rag,
+      serve→offline-scope. Verifies behavioral guarantees hold. Assesses, never edits.
+    owns:
+      vertices: []
+      edges: [E4, E5, E9]
+    kb: agents/contract-auditor/kb
+    tools: [Read, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
+
+  - id: compute-auditor
+    title: "Compute Auditor"
+    scope: >
+      Assesses experiment↔code and experiment↔resource edges: repro-benchmark→tabicl-repro,
+      repro-benchmark→node1-gpu, qa-reward-eval→ollama. Assesses, never edits.
+    owns:
+      vertices: []
+      edges: [E6, E7, E8]
+    kb: agents/compute-auditor/kb
+    tools: [Read, Bash, Glob, Grep, WebSearch, WebFetch]
+    model: inherit
+    status: active
