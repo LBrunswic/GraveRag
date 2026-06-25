@@ -1,0 +1,61 @@
+slang,meaning,register
+bps,Basis points; one basis point = 0.01% (one hundredth of a percent).,abbrev
+DV01,Dollar value of a 1bp move; P&L sensitivity of a position to a one basis-point yield change.,abbrev
+PV01,"Present value of a 1bp move; like DV01, the value change per basis point of rate.",abbrev
+MtM,Mark-to-market; valuing a position at current market prices.,abbrev
+IRS,Interest rate swap; exchange of fixed for floating interest payments.,abbrev
+OIS,Overnight index swap; a swap referencing a compounded overnight rate.,abbrev
+CDS,Credit default swap; protection that pays out if a reference entity defaults.,abbrev
+FRA,Forward rate agreement; an OTC contract fixing an interest rate for a future period.,abbrev
+NDF,"Non-deliverable forward; a cash-settled FX forward, common for restricted currencies.",abbrev
+CSA,Credit support annex; the ISDA collateral agreement governing margin between counterparties.,abbrev
+ISDA,International Swaps and Derivatives Association; also the master agreement governing OTC derivatives.,abbrev
+IM,Initial margin; collateral posted up front to cover potential future exposure.,abbrev
+VM,Variation margin; collateral exchanged to cover day-to-day mark-to-market moves.,abbrev
+MTA,Minimum transfer amount; the smallest collateral movement allowed under a CSA.,abbrev
+CVA,Credit valuation adjustment; the price of counterparty default risk on a derivative.,abbrev
+RFQ,Request for quote; asking one or more dealers to price a trade.,abbrev
+EFP,Exchange for physical; swapping a futures position for the equivalent cash position.,abbrev
+PnL,Profit and loss; the gain or loss on a position or book.,abbrev
+EOD,"End of day; the close-of-business cutoff for marks, P&L and risk.",abbrev
+GTC,Good-till-cancelled; an order that stays live until filled or pulled.,abbrev
+IOC,"Immediate-or-cancel; fill whatever is available now, cancel the rest.",abbrev
+FOK,Fill-or-kill; execute the whole order at once or cancel it entirely.,abbrev
+SOFR,Secured Overnight Financing Rate; the USD risk-free rate that replaced USD LIBOR.,abbrev
+T+1,Settlement on the trade date plus one business day.,abbrev
+axe,A dealer's strong interest to buy or sell a particular instrument.,desk
+the bid,The price at which the market (or a dealer) will buy.,desk
+the offer,The price at which the market (or a dealer) will sell; also 'the ask'.,desk
+lifting the offer,Buying aggressively at the dealer's offered price.,desk
+hit the bid,Selling aggressively at the prevailing bid price.,desk
+getting hit,"Having your bid taken by a seller, so you end up buying.",desk
+notional,The face or reference amount of a derivative used to compute its payments.,desk
+contango,A futures curve where forward prices sit above spot (upward sloping).,desk
+backwardation,A futures curve where forward prices sit below spot (downward sloping).,desk
+gamma,An option's rate of change of delta as the underlying moves.,desk
+delta,An option's price sensitivity to a move in the underlying.,desk
+vega,An option's price sensitivity to a change in implied volatility.,desk
+theta,An option's daily time decay.,desk
+the Street,The dealer community / interbank market collectively.,desk
+color,"Informal market intelligence on flows, levels or sentiment.",desk
+flatten,To reduce a position to zero so it carries no market risk; also 'square'.,desk
+haircut,A discount applied to the value of collateral to cover risk.,desk
+fat finger,A trade error caused by mistyping the price or size.,desk
+leg,"One side of a multi-part trade, e.g. the fixed leg or floating leg of a swap.",desk
+wash,An offsetting trade with no net market effect.,desk
+blow out,A sharp widening of spreads or a loss that forces an exit.,desk
+tight,A small bid-ask spread; a closely priced market.,desk
+wide,A large bid-ask spread.,desk
+working an order,Executing a large order gradually to limit market impact.,desk
+stonk,Deliberately misspelled 'stock'; meme term for equities.,retail
+tendies,Trading profits or gains (from 'chicken tenders').,retail
+diamond hands,Holding a position through volatility without selling.,retail
+paper hands,Selling out of a position too early or at the first sign of loss.,retail
+bagholder,Someone stuck holding a position that has lost most of its value.,retail
+HODL,'Hold on for dear life'; holding an asset regardless of price swings.,retail
+YOLO,"'You only live once'; an oversized, all-in speculative bet.",retail
+to the moon,Expectation that an asset's price will rise sharply.,retail
+FOMO,Fear of missing out; buying because a price is rising fast.,retail
+BTFD,'Buy the dip'; buying after a price drop.,retail
+FUD,"Fear, uncertainty and doubt spread about an asset.",retail
+ape in,Buying into a position heavily and impulsively.,retail

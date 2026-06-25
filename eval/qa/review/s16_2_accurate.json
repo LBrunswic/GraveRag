@@ -3,148 +3,66 @@
   "n_items": 150,
   "method": "Resolve each gold_source_uid -> (file,sheet,row_index) and re-open the workbook with python-calamine via the loader's header-row detector (structural only). Read the RAW cell for the target field (intent->field map; column identified via O.canonicalize_headers, a structural header->name mapping) WITHOUT any value canonicalization (no parse_number/parse_dates_column/normalize_currency). Type-aware compare to gold_answer: numbers respect tolerance + probe unit drift (x100 %, decimal/%, x10000 bps, x1000 thousands); dates parse native-datetime/ISO/DD-Mon/dd-mm/mm-dd and flag format-only vs calendar drift; strings exact/casefold with synonym/substring detection; bools via Y/N/T/F token map. list/table answers checked as raw source-cell set vs gold set.",
   "counts": {
-    "clean": 141,
-    "high": 9,
+    "clean": 150,
+    "high": 0,
     "medium": 0,
     "low": 0,
-    "by_defect_type": {
-      "raw_value_mismatch": 9
-    },
+    "by_defect_type": {},
     "by_family": {
-      "instrument": 6,
-      "term_sheet": 3
+      "counterparty": 0,
+      "blotter": 0,
+      "term_sheet": 0,
+      "instrument": 0,
+      "positions": 0
     },
     "by_answer_type": {
-      "list": 6,
-      "table": 3
-    }
+      "number": 0,
+      "text": 0,
+      "date": 0,
+      "bool": 0,
+      "list": 0,
+      "table": 0
+    },
+    "_note": "by_family/by_answer_type count DEFECTS only (all 0); see clean_by_* for distribution"
   },
   "metrics": {
-    "n_raw_mismatches": 9,
+    "n_raw_mismatches": 0,
     "n_unit_drift_explained": 0,
     "n_date_format_only": 8,
     "n_synonym_drift": 0,
-    "n_uids_unresolvable_to_cell": 0
-  },
-  "defects": [
-    {
-      "item_id": "qa-0018-list_ins_by_assetclass_exch",
-      "severity": "high",
-      "defect_type": "raw_value_mismatch",
-      "detail": "gold-not-in-raw=['ALBI24', 'ALBI41', 'SOLS23'] raw-not-in-gold=['INS-0038', 'INS-0068', 'INS-0101']",
-      "evidence": {
-        "uid": "synthetic/market_reference_static_01.xlsx::Instruments::37",
-        "raw_cell": "['INS-0038', 'INS-0068', 'INS-0101']",
-        "gold_answer": "['ALBI24', 'ALBI41', 'SOLS23']",
-        "field": "instrument_id",
-        "transform": ""
-      }
+    "n_uids_unresolvable_to_cell": 0,
+    "n_uids_checked": 208,
+    "clean_by_family": {
+      "counterparty": 38,
+      "blotter": 28,
+      "term_sheet": 35,
+      "instrument": 33,
+      "positions": 16
     },
-    {
-      "item_id": "qa-0035-list_ins_by_assetclass_exch",
-      "severity": "high",
-      "defect_type": "raw_value_mismatch",
-      "detail": "gold-not-in-raw=['BRUN49', 'VANG28'] raw-not-in-gold=['INS-0030', 'INS-0062']",
-      "evidence": {
-        "uid": "synthetic/market_reference_static_01.xlsx::Instruments::29",
-        "raw_cell": "['INS-0030', 'INS-0062']",
-        "gold_answer": "['BRUN49', 'VANG28']",
-        "field": "instrument_id",
-        "transform": ""
-      }
+    "clean_by_answer_type": {
+      "number": 41,
+      "text": 42,
+      "date": 19,
+      "bool": 12,
+      "list": 24,
+      "table": 12
     },
-    {
-      "item_id": "qa-0041-list_ins_by_assetclass_exch",
-      "severity": "high",
-      "defect_type": "raw_value_mismatch",
-      "detail": "gold-not-in-raw=['STER28', 'TANA30'] raw-not-in-gold=['INS-0053', 'INS-0106']",
-      "evidence": {
-        "uid": "synthetic/market_reference_static_01.xlsx::Instruments::52",
-        "raw_cell": "['INS-0053', 'INS-0106']",
-        "gold_answer": "['STER28', 'TANA30']",
-        "field": "instrument_id",
-        "transform": ""
-      }
-    },
-    {
-      "item_id": "qa-0065-list_ins_by_assetclass_exch",
-      "severity": "high",
-      "defect_type": "raw_value_mismatch",
-      "detail": "gold-not-in-raw=['ALBI22', 'CONC38', 'CROM27', 'WEST34'] raw-not-in-gold=['INS-0021', 'INS-0036', 'INS-0043', 'INS-0110']",
-      "evidence": {
-        "uid": "synthetic/market_reference_static_01.xlsx::Instruments::20",
-        "raw_cell": "['INS-0021', 'INS-0036', 'INS-0043', 'INS-0110']",
-        "gold_answer": "['ALBI22', 'CONC38', 'CROM27', 'WEST34']",
-        "field": "instrument_id",
-        "transform": ""
-      }
-    },
-    {
-      "item_id": "qa-0076-table_ts_by_product_ccy",
-      "severity": "high",
-      "defect_type": "raw_value_mismatch",
-      "detail": "gold_rows=[('TS-0109', '1.0', '2025-10-27'), ('TS-0160', '5.0', '2029-08-13')] raw_rows=[('TS-0109', '1', '2025-10-27'), ('TS-0160', '5', '2029-08-13')]",
-      "evidence": {
-        "uid": "synthetic/term_sheets_02.xlsx::TermSheet::28",
-        "raw_cell": "[('TS-0109', '1', '2025-10-27'), ('TS-0160', '5', '2029-08-13')]",
-        "gold_answer": "{'columns': ['instrument_id', 'fixed_rate', 'maturity_date'], 'rows': [['TS-0109', '1.0', '2025-10-27'], ['TS-0160', '5.",
-        "field": "instrument_id,fixed_rate,maturity_date",
-        "transform": ""
-      }
-    },
-    {
-      "item_id": "qa-0105-list_ins_by_assetclass_exch",
-      "severity": "high",
-      "defect_type": "raw_value_mismatch",
-      "detail": "gold-not-in-raw=['GRAN25', 'HELV37', 'MARI24', 'ONYX27'] raw-not-in-gold=['INS-0019', 'INS-0039', 'INS-0044', 'INS-0069']",
-      "evidence": {
-        "uid": "synthetic/market_reference_static_01.xlsx::Instruments::18",
-        "raw_cell": "['INS-0019', 'INS-0039', 'INS-0044', 'INS-0069']",
-        "gold_answer": "['GRAN25', 'HELV37', 'MARI24', 'ONYX27']",
-        "field": "instrument_id",
-        "transform": ""
-      }
-    },
-    {
-      "item_id": "qa-0124-list_ins_by_assetclass_exch",
-      "severity": "high",
-      "defect_type": "raw_value_mismatch",
-      "detail": "gold-not-in-raw=['BRUN44', 'HELV44', 'ONYX51'] raw-not-in-gold=['INS-0049', 'INS-0102', 'INS-0122']",
-      "evidence": {
-        "uid": "synthetic/market_reference_static_01.xlsx::Instruments::48",
-        "raw_cell": "['INS-0049', 'INS-0102', 'INS-0122']",
-        "gold_answer": "['BRUN44', 'HELV44', 'ONYX51']",
-        "field": "instrument_id",
-        "transform": ""
-      }
-    },
-    {
-      "item_id": "qa-0138-table_ts_by_product_ccy",
-      "severity": "high",
-      "defect_type": "raw_value_mismatch",
-      "detail": "gold_rows=[('TS-0054', '3.114', '2030-06-20'), ('TS-0128', '5.337', '2027-04-07'), ('TS-0170', '0.87', '2029-09-17')] raw_rows=[('TS-0054', '3.114', '20-Jun-2030'), ('TS-0128', '5.337', '2027-04-07'), ('TS-0170', '0.87', '2029-09-17')]",
-      "evidence": {
-        "uid": "synthetic/term_sheets_01.xlsx::TermSheet::53",
-        "raw_cell": "[('TS-0054', '3.114', '20-Jun-2030'), ('TS-0128', '5.337', '2027-04-07'), ('TS-0170', '0.87', '2029-09-17')]",
-        "gold_answer": "{'columns': ['instrument_id', 'fixed_rate', 'maturity_date'], 'rows': [['TS-0054', '3.114', '2030-06-20'], ['TS-0128', '",
-        "field": "instrument_id,fixed_rate,maturity_date",
-        "transform": ""
-      }
-    },
-    {
-      "item_id": "qa-0146-table_ts_by_product_ccy",
-      "severity": "high",
-      "defect_type": "raw_value_mismatch",
-      "detail": "gold_rows=[('TS-0013', '2.24', '2039-05-23'), ('TS-0076', '1.462', '2027-07-16'), ('TS-0110', '2.077', '2033-01-27')] raw_rows=[('TS-0013', '2.24', '23-May-2039'), ('TS-0076', '1.462', '16-Jul-2027'), ('TS-0110', '2.077', '2033-01-27')]",
-      "evidence": {
-        "uid": "synthetic/term_sheets_01.xlsx::TermSheet::12",
-        "raw_cell": "[('TS-0013', '2.24', '23-May-2039'), ('TS-0076', '1.462', '16-Jul-2027'), ('TS-0110', '2.077', '2033-01-27')]",
-        "gold_answer": "{'columns': ['instrument_id', 'fixed_rate', 'maturity_date'], 'rows': [['TS-0013', '2.24', '2039-05-23'], ['TS-0076', '1",
-        "field": "instrument_id,fixed_rate,maturity_date",
-        "transform": ""
-      }
+    "clean_transforms_observed": {
+      "yn_bool_to_bool": 12,
+      "native_datetime_to_iso": 4,
+      "noniso_string_date_to_iso": 8,
+      "thousands_sep_string_to_float": 3,
+      "int_to_float": 28,
+      "table_dateformat_to_iso": 2,
+      "table_int_to_float": 1,
+      "slash_date_dd_mm_column_consistent": 1
     }
-  ],
-  "summary": "",
-  "remediation": []
+  },
+  "defects": [],
+  "summary": "INDEPENDENT raw-.xlsx re-read confirms the circular '0/150' audit: all 150 gold answers match the raw workbook cells. 0 raw_value_mismatch, 0 unit_drift, 0 date calendar drift, 0 synonym drift, 0 unresolvable uids. The check is NON-trivial: it exercised real raw->gold surface transforms WITHOUT routing values through rag.ontology -- 12 Y/N tokens vs bool, 4 native Excel datetimes + 8 non-ISO string dates (DD-Mon / dd-mm-slash) vs ISO gold, 3 thousands-separated string numbers + 28 int cells vs float gold, 2 table date columns in DD-Mon vs ISO and 1 table int vs '1.0' -- every one reconciled cleanly. The single slash-format date (qa-0092 '10/09/2040') is column-consistent dd/mm (95 decisive day-first cells, 0 month-first) so gold 2040-09-10 is correct. Negative controls verified each detector fires (decimal/%/bps/thousands drift, calendar drift, bool flip, string mismatch). 8 items counted as date_format_only are clean (cosmetic format).",
+  "remediation": [
+    "No accuracy remediation required: gold answers are faithful to raw cells.",
+    "Optional: persist the clean date_format_only/native-datetime transforms as a regression fixture so any future generator/canonicalization change that introduces real drift (unit coercion, dd/mm flip) is caught against raw cells, not just against the ontology.",
+    "Optional: the qa-0092 slash-date relies on column-level dd/mm inference; if the corpus ever ships a slash-date column with <2 decisive day>12 cells, the gold becomes ambiguous -- add a generator guard or prefer ISO/DD-Mon for those columns."
+  ]
 }

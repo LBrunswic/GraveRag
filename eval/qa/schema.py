@@ -51,6 +51,11 @@ class QAItem:
     generating_intent: str = ""     # the template name that produced this item
     corpus_hash: str = ""
     seed: int = 42
+    # S17 tiered phrasing-robustness benchmark (eval/qa/dataset_tiered.jsonl):
+    # ``phrasing_tier`` in {well_formed,hinted,vague,lazy,unanswerable}; ``base_id`` is
+    # the shared base item id across the 5 phrasings. Empty on the base dataset.
+    phrasing_tier: str = ""
+    base_id: str = ""
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, sort_keys=True)
@@ -76,6 +81,12 @@ class RewardResult:
     combined_reward: float       # 0.6*answer_score + 0.4*source_f1
     grounded_correct: bool       # answer_correct AND source_recall > 0
     insufficient_context: bool   # the chatbot declared it could not answer
+    # S17 tiered benchmark: which phrasing tier this item came from, and whether the
+    # gold was the unanswerable/refusal tier (gold ``{"insufficient_context": true}``,
+    # no gold sources). ``is_refusal`` is True iff a correct REFUSAL is the gold answer.
+    phrasing_tier: str = ""
+    base_id: str = ""
+    is_refusal: bool = False
     detail: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:

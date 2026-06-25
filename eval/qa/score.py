@@ -215,6 +215,33 @@ def aggregate(results: list[RewardResult]) -> dict:
     out["by_answer_type"] = _breakdown(lambda r: r.answer_type)
     out["by_family"] = _breakdown(lambda r: r.family)
     out["by_difficulty"] = _breakdown(lambda r: r.difficulty)
+
+    # S17 tiered phrasing-robustness: per-tier means + the unanswerable tier's
+    # refusal_accuracy (fraction of refusal-gold items the model correctly refused).
+    if any(r.phrasing_tier for r in results):
+        groups: dict[str, list[RewardResult]] = defaultdict(list)
+        for r in results:
+            groups[r.phrasing_tier or "unspecified"].append(r)
+        tier_out: dict = {}
+        for key, rs in sorted(groups.items()):
+            entry = {
+                "n": len(rs),
+                "mean_combined_reward": _mean([r.combined_reward for r in rs]),
+                "mean_answer_score": _mean([r.answer_score for r in rs]),
+                "answer_correct_rate": _mean([1.0 if r.answer_correct else 0.0 for r in rs]),
+                "mean_source_f1": _mean([r.source_f1 for r in rs]),
+                "grounded_correct_rate": _mean([1.0 if r.grounded_correct else 0.0 for r in rs]),
+                "insufficient_context_rate": _mean(
+                    [1.0 if r.insufficient_context else 0.0 for r in rs]),
+            }
+            refusal_items = [r for r in rs if r.is_refusal]
+            if refusal_items:
+                # a refusal is correct iff the model declared insufficient_context
+                entry["n_refusal_gold"] = len(refusal_items)
+                entry["refusal_accuracy"] = _mean(
+                    [1.0 if r.answer_correct else 0.0 for r in refusal_items])
+            tier_out[key] = entry
+        out["by_phrasing_tier"] = tier_out
     return out
 
 
@@ -231,6 +258,15 @@ def flatten_for_mlflow(summary: dict) -> dict[str, float]:
             flat[f"{dim}.{key}.answer_score"] = float(d["mean_answer_score"])
             flat[f"{dim}.{key}.source_f1"] = float(d["mean_source_f1"])
             flat[f"{dim}.{key}.combined"] = float(d["mean_combined_reward"])
+    for key, d in summary.get("by_phrasing_tier", {}).items():
+        flat[f"by_phrasing_tier.{key}.combined"] = float(d["mean_combined_reward"])
+        flat[f"by_phrasing_tier.{key}.answer_score"] = float(d["mean_answer_score"])
+        flat[f"by_phrasing_tier.{key}.source_f1"] = float(d["mean_source_f1"])
+        flat[f"by_phrasing_tier.{key}.grounded"] = float(d["grounded_correct_rate"])
+        flat[f"by_phrasing_tier.{key}.insufficient_ctx_rate"] = float(
+            d["insufficient_context_rate"])
+        if "refusal_accuracy" in d:
+            flat[f"by_phrasing_tier.{key}.refusal_accuracy"] = float(d["refusal_accuracy"])
     return flat
 
 
@@ -258,6 +294,7 @@ def run(items: list[QAItem], *, backend, limit: Optional[int],
         predictions.append({
             "id": item.id, "question": item.question, "answer_type": item.answer_type,
             "family": item.family, "difficulty": item.difficulty,
+            "phrasing_tier": item.phrasing_tier, "base_id": item.base_id,
             "gold_answer": item.gold_answer, "gold_source_uids": item.gold_source_uids,
             "predicted_answer": ans, "cited_uids": res.detail.get("cited_uids", []),
             "reward": res.to_dict(), "latency_s": round(time.time() - t0, 3),
@@ -297,6 +334,16 @@ def _print_summary(summary: dict) -> None:
             print(f"    {key:14s} {d['n']:3d} {d['mean_answer_score']:5.2f} "
                   f"{d['answer_correct_rate']:5.2f} {d['mean_source_f1']:6.2f} "
                   f"{d['mean_combined_reward']:5.2f} {d['grounded_correct_rate']:5.2f}")
+    if summary.get("by_phrasing_tier"):
+        print("\n  by_phrasing_tier:")
+        print(f"    {'tier':14s} {'n':>3s} {'ans':>5s} {'srcF1':>6s} {'comb':>5s} "
+              f"{'grnd':>5s} {'ins%':>5s} {'refus':>6s}")
+        for key, d in summary["by_phrasing_tier"].items():
+            ref = f"{d['refusal_accuracy']:6.2f}" if "refusal_accuracy" in d else "     -"
+            print(f"    {key:14s} {d['n']:3d} {d['mean_answer_score']:5.2f} "
+                  f"{d['mean_source_f1']:6.2f} {d['mean_combined_reward']:5.2f} "
+                  f"{d['grounded_correct_rate']:5.2f} {d['insufficient_context_rate']:5.2f} "
+                  f"{ref}")
     print("=" * 70)
 
 
@@ -339,16 +386,21 @@ def log_mlflow(summary: dict, predictions_path: Path, *, model: str, device: str
     if run_name in _existing_run_names(uri):
         print(f"[qa-mlflow] run {run_name!r} already exists — skipping (idempotent).")
         return run_name
+    backend = summary.get("config", {}).get("backend", "")
+    tier_dist = {k: v["n"] for k, v in summary.get("by_phrasing_tier", {}).items()}
+    tier_dist_str = ",".join(f"{k}:{v}" for k, v in sorted(tier_dist.items()))
     params = {
         "chat_model": model, "device": device, "k_retrieve": k,
         "use_reranker": use_reranker, "use_tabicl": use_tabicl,
         "n_items": summary["n"], "dataset": os.path.basename(dataset_path),
         "corpus_hash": corpus_hash, "reward_weights": f"{W_ANSWER}/{W_SOURCE}",
         "mitigation": "value_grounding+sanitize" if mitigate else "none",
+        "backend": backend, "phrasing_tiers": tier_dist_str or "none",
     }
     tags = {"study": "S13_qa_reward", "phase": "eval", "host": os.uname().nodename,
             "corpus": corpus_tag, "gold": "programmatic (eval/qa/execute.py)",
             "contract": "rag/chat ChatResponse (S12)",
+            "backend": backend, "phrasing_tier": tier_dist_str or "none",
             "variant": run_suffix or ("mitigated" if mitigate else "baseline")}
     with track_run(run_name, params=params, experiment=EXPERIMENT, tags=tags,
                    tracking_uri=uri) as run:
@@ -363,7 +415,9 @@ def log_mlflow(summary: dict, predictions_path: Path, *, model: str, device: str
 # --------------------------------------------------------------------------- #
 def main() -> int:
     ap = argparse.ArgumentParser(description="Score the chatbot on the QA dataset.")
-    ap.add_argument("--dataset", default="eval/qa/dataset.jsonl")
+    ap.add_argument("--dataset", "--data", dest="dataset",
+                    default="eval/qa/dataset.jsonl",
+                    help="QA dataset jsonl (e.g. eval/qa/dataset_tiered.jsonl)")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--k", type=int, default=8)
     ap.add_argument("--device", default="cuda")
@@ -377,7 +431,8 @@ def main() -> int:
                     help="auto (default: genlocal if --endpoint+--gen-local, http if "
                          "--endpoint, else in-process single-pass) | agent (iterative "
                          "rag.chat.agent; with --endpoint each query retrieves via /retrieve)")
-    ap.add_argument("--max-iters", type=int, default=3,
+    ap.add_argument("--max-iters", "--agent-max-iters", dest="max_iters",
+                    type=int, default=3,
                     help="agent backend: max retrieve+refine rounds (default 3)")
     ap.add_argument("--run-name", default="",
                     help="explicit MLflow run name (overrides the auto qa-eval--… name)")
@@ -435,6 +490,7 @@ def main() -> int:
                                verbose=not args.quiet)
     summary = aggregate(results)
     _backend_label = (f"agent(max_iters={args.max_iters})" if args.backend == "agent"
+                      else "genlocal" if (args.endpoint and args.gen_local)
                       else "http" if args.endpoint else "in-process")
     summary["config"] = {
         "model": args.model, "device": args.device, "k": args.k,

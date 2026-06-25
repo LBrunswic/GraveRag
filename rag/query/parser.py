@@ -49,6 +49,9 @@ _PRIORITY = {
     "instrument": 5, "currency": 4, "float_index": 4, "maturity_year": 3,
     "maturity_date": 3, "tenor": 3, "notional": 2, "governing_law": 2, "status": 1,
     "book": 1, "counterparty_name": 1, "isin": 4, "cusip": 4, "instrument_id": 4,
+    # real-data families (fund-fee numerics, GLEIF jurisdiction, CUAD clause cat.)
+    "expense_ratio": 2, "management_fee": 2, "net_expense_ratio": 2,
+    "jurisdiction": 3, "clause_category": 3, "entity_status": 1,
 }
 
 # Fields the regex pass OWNS. If the regex pass found at least one of these, the
@@ -57,6 +60,9 @@ _PRECISION_FIELDS = {
     "currency", "instrument", "notional", "maturity_year", "maturity_date",
     "tenor", "float_index", "governing_law", "status", "isin", "cusip",
     "instrument_id",
+    # real-data families
+    "expense_ratio", "management_fee", "net_expense_ratio",
+    "jurisdiction", "clause_category", "entity_status",
 }
 # Soft categoricals the LLM fallback is allowed to add (everything else it emits
 # is dropped). These are pinned to priority 0 so they relax before any regex
@@ -146,6 +152,47 @@ _INSTRUMENT_PHRASES = [
     ("bond", "BOND"), ("equity", "EQUITY"), ("option", "OPTION"),
 ]
 
+# --- real-data families (fund-fee / GLEIF entity / CUAD legal) --------------- #
+# Fee / expense-ratio terms -> the float scalar a threshold applies to. Values are
+# stored as FRACTIONS in the corpus (expense_ratio 0.0105 == 1.05%), so a percent
+# input is divided by 100 (bps by 10000). Most-specific phrase first.
+_FEE_PHRASES = [
+    ("net expense ratio", "net_expense_ratio"),
+    ("net expenses", "net_expense_ratio"),
+    ("management fee", "management_fee"),
+    ("mgmt fee", "management_fee"),
+    ("gross expense ratio", "expense_ratio"),
+    ("total expense ratio", "expense_ratio"),
+    ("expense ratio", "expense_ratio"),
+]
+# Percent-aware threshold: "over 1.5%", "below 0.5 percent", "under 75 bps".
+_PCT_THRESH_RE = re.compile(
+    r"(?P<dir>over|above|greater than|more than|>=|>|at least|under|below|less than|<=|<|"
+    r"exactly|equal to|=)\s*(?P<num>\d[\d,]*\.?\d*)\s*(?P<unit>%|percent|pct|bps|bp)?", re.I)
+
+# GLEIF entity jurisdiction: ISO-3166-2 codes ("US-DE" == Delaware). Only fired
+# when an incorporation/domicile cue is present so it cannot clobber a trading
+# query, and "<state> law" still routes to governing_law (matched earlier).
+_JURIS_CUE_RE = re.compile(
+    r"incorporat|domicil|jurisdiction|registered\s+in|based\s+in|headquarter", re.I)
+_JURISDICTIONS = [
+    ("delaware", "US-DE"), ("new york", "US-NY"), ("new jersey", "US-NJ"),
+    ("pennsylvania", "US-PA"), ("massachusetts", "US-MA"), ("washington", "US-WA"),
+    ("louisiana", "US-LA"), ("mississippi", "US-MS"),
+    ("united kingdom", "GB"), ("germany", "DE"), ("france", "FR"),
+]
+# CUAD clause categories -> exact stored value. Curated to distinctive legal-clause
+# phrases (generic ones like Effective/Expiration Date, Parties, Governing Law are
+# deliberately excluded so they cannot mis-fire on trading/term-sheet queries).
+_CLAUSE_CATEGORIES = [
+    "Termination For Convenience", "Post-Termination Services", "Anti-Assignment",
+    "Change Of Control", "Non-Compete", "Non-Disparagement", "Exclusivity",
+    "Audit Rights", "Cap On Liability", "Uncapped Liability", "Liquidated Damages",
+    "Most Favored Nation", "Minimum Commitment", "License Grant",
+    "Ip Ownership Assignment", "Revenue/Profit Sharing", "Warranty Duration",
+    "Source Code Escrow", "Price Restrictions", "Renewal Term", "Volume Restriction",
+]
+
 
 def _regex_pass(q: str) -> tuple[list[QueryFilter], dict]:
     ql = q.lower()
@@ -168,9 +215,33 @@ def _regex_pass(q: str) -> tuple[list[QueryFilter], dict]:
             found["instrument"] = code
             break
 
-    # notional / amount threshold
+    # fee / expense-ratio threshold (fund-fee family). Values stored as FRACTIONS,
+    # so percent inputs are /100 (bps /10000). Runs BEFORE the notional block and
+    # suppresses it so "<fee> over X%" routes to the fee scalar, not notional.
+    fee_field = None
+    for phrase, fld in _FEE_PHRASES:
+        if phrase in ql:
+            fee_field = fld
+            break
+    if fee_field:
+        mp = _PCT_THRESH_RE.search(ql)
+        if mp:
+            op = _OP_MAP.get(mp.group("dir").lower().strip(), ">")
+            num = float(mp.group("num").replace(",", ""))
+            unit = (mp.group("unit") or "").lower()
+            if unit in ("bps", "bp"):
+                val = num / 1e4
+            elif unit in ("%", "percent", "pct") or num >= 1:
+                val = num / 100.0          # percent -> stored fraction
+            else:
+                val = num                  # bare fraction (<1, no unit) as-is
+            filters.append(QueryFilter(field=fee_field, op=op, value=val,
+                                       priority=_PRIORITY[fee_field]))
+            found[fee_field] = (op, val)
+
+    # notional / amount threshold (suppressed when a fee threshold already owns it)
     mt = _THRESH_RE.search(ql)
-    if mt and ("notional" in ql or "amount" in ql or "nominal" in ql
+    if not fee_field and mt and ("notional" in ql or "amount" in ql or "nominal" in ql
                or "over" in ql or "above" in ql or "under" in ql
                or ">" in ql or "<" in ql or "more than" in ql or "less than" in ql):
         op = _OP_MAP.get(mt.group("dir").lower().strip(), ">")
@@ -232,6 +303,24 @@ def _regex_pass(q: str) -> tuple[list[QueryFilter], dict]:
             filters.append(QueryFilter(field="governing_law", op="contains",
                                        value=val, priority=_PRIORITY["governing_law"]))
             found["governing_law"] = val
+            break
+
+    # jurisdiction of incorporation (GLEIF entity family); gated by an
+    # incorporation/domicile cue so it never clobbers a trading/law query.
+    if _JURIS_CUE_RE.search(ql):
+        for phrase, code in _JURISDICTIONS:
+            if phrase in ql:
+                filters.append(QueryFilter(field="jurisdiction", op="=", value=code,
+                                           priority=_PRIORITY["jurisdiction"]))
+                found["jurisdiction"] = code
+                break
+
+    # CUAD clause category (legal_clause family); exact category-name match.
+    for cat in _CLAUSE_CATEGORIES:
+        if cat.lower() in ql:
+            filters.append(QueryFilter(field="clause_category", op="=", value=cat,
+                                       priority=_PRIORITY["clause_category"]))
+            found["clause_category"] = cat
             break
 
     # explicit identifiers

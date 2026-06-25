@@ -1,0 +1,441 @@
+{
+  "dimension": "well_formed",
+  "n_items": 150,
+  "method": "Three passes: (1) programmatic regex checks for template artifacts, encoding/control chars, malformation and gold-answer leakage on all 150 stored questions; (2) template-diff: reconstructed each item's deterministic template question from generating_intent + params re-derived from the gold source rows in the canonical corpus (corpus_hash match confirmed), diffed vs the stored question to split 45 template-phrased (clean by construction) from 105 LLM-rephrased, then manually reviewed every rephrased pair for dropped/added constraints (anchor-value survival is auto-checked; semantic drift is manual); (3) a llama3:8b judge on node1 scored 4 binary criteria per question (temperature 0, format=schema). The 8B judge is NOISY per-item (it marked a clearly grammatical question ungrammatical and conflated the word 'percentage' with answer-leakage), so it is used only for the aggregate pass-rate + as a cross-check; severity is driven by the template-diff, not the judge.",
+  "counts": {
+    "clean": 128,
+    "high": 3,
+    "medium": 5,
+    "low": 14,
+    "by_defect_type": {
+      "constraint_drift": 18,
+      "ambiguous": 2,
+      "grammar": 2
+    },
+    "by_family": {
+      "counterparty": 13,
+      "instrument": 4,
+      "blotter": 4,
+      "term_sheet": 1
+    },
+    "by_answer_type": {
+      "bool": 5,
+      "text": 6,
+      "number": 4,
+      "table": 1,
+      "list": 6
+    }
+  },
+  "metrics": {
+    "n_programmatic_defects": 0,
+    "n_template_constraint_drift": 22,
+    "n_constraint_drift_defecttype": 18,
+    "n_rephrased_total": 105,
+    "n_template_phrased": 45,
+    "judge_model": "llama3:latest",
+    "judge_pass_all4_rate": 0.4667,
+    "judge_pass_all4_n": 70,
+    "judge_valid_n": 150,
+    "judge_fail_ambiguous": 52,
+    "judge_fail_unanswerable": 53,
+    "judge_fail_leakage": 58,
+    "judge_inconclusive": 0
+  },
+  "defects": [
+    {
+      "item_id": "qa-0033-lookup_cp_csa",
+      "severity": "high",
+      "defect_type": "constraint_drift",
+      "detail": "CSA (Credit Support Annex) replaced by fabricated 'Custodial Account'; acronym dropped, concept not in corpus -> question asks something the gold (csa_in_place=bool) cannot answer.",
+      "evidence": {
+        "question": "Does Halcyon Holdings have a Custodial Account in place?",
+        "template_question": "Is a CSA in place for Halcyon Holdings?",
+        "judge_reason": "The question is not specific enough to be answerable. It does not specify which entity's data it refers to.",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0064-lookup_cp_csa",
+      "severity": "high",
+      "defect_type": "constraint_drift",
+      "detail": "CSA replaced by fabricated 'Centralized Securities Agreement'; acronym dropped, concept absent from corpus.",
+      "evidence": {
+        "question": "Does Halcyon Investment Bank have a Centralized Securities Agreement?",
+        "template_question": "Is a CSA in place for Halcyon Investment Bank?",
+        "judge_reason": "The question is not specific enough to be answerable. It does not specify which entity's data it is referring to.",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0125-lookup_cp_csa",
+      "severity": "high",
+      "defect_type": "constraint_drift",
+      "detail": "CSA replaced by fabricated 'Collective Security Agreement'; acronym dropped, concept absent from corpus.",
+      "evidence": {
+        "question": "Does Albion Investment Bank have a Collective Security Agreement?",
+        "template_question": "Is a CSA in place for Albion Investment Bank?",
+        "judge_reason": "The question is not specific enough to be answerable by looking up cells in the corpus. The entity 'Albion Investment Bank' is not present in the corpus.",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0006-ft_cp_clause",
+      "severity": "medium",
+      "defect_type": "constraint_drift",
+      "detail": "CSA mis-glossed as 'Canadian Securities Administrator'; acronym retained, gloss wrong/misleading for a free-text clause lookup.",
+      "evidence": {
+        "question": "What is the content of the CSA (Canadian Securities Administrator) clause specifically related to Northgate Investment Bank?",
+        "template_question": "What does the CSA clause for Northgate Investment Bank say?",
+        "judge_reason": "contains specific entity and field names",
+        "judge_flags": {
+          "grammatical": false,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0052-lookup_cp_mta",
+      "severity": "medium",
+      "defect_type": "constraint_drift",
+      "detail": "'minimum transfer amount' (a defined CSA field) re-interpreted as 'lowest amount that can be transferred to X'; drops the technical term and adds a direction.",
+      "evidence": {
+        "question": "What is the lowest amount that can be transferred to Meridian Securities?",
+        "template_question": "What is the minimum transfer amount for Meridian Securities?",
+        "judge_reason": "The question is unclear about what specific field or entity it's referring to. It doesn't specify the type of transfer (e.g., settlement, margin) and doesn't provide enough context.",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": false
+        }
+      }
+    },
+    {
+      "item_id": "qa-0075-lookup_cp_csa",
+      "severity": "medium",
+      "defect_type": "constraint_drift",
+      "detail": "CSA mis-glossed as 'Custodial Account (CSA)'; acronym retained so still resolvable, but the gloss is wrong.",
+      "evidence": {
+        "question": "Does Meridian Securities have a Custodial Account (CSA) set up?",
+        "template_question": "Is a CSA in place for Meridian Securities?",
+        "judge_reason": "The question is grammatically correct and unambiguous. However, it's not answerable because the corpus does not contain information about custodial accounts or their setup. The question also contains ",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": true,
+          "answerable": true,
+          "no_leakage": false
+        }
+      }
+    },
+    {
+      "item_id": "qa-0120-lookup_cp_csa",
+      "severity": "medium",
+      "defect_type": "constraint_drift",
+      "detail": "CSA mis-glossed as 'Custodial Account (CSA)'; acronym retained, gloss wrong.",
+      "evidence": {
+        "question": "Does Belvedere Capital have a Custodial Account (CSA) in place?",
+        "template_question": "Is a CSA in place for Belvedere Capital?",
+        "judge_reason": "<=15 words",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0143-ft_cp_clause",
+      "severity": "medium",
+      "defect_type": "constraint_drift",
+      "detail": "CSA mis-glossed as 'Canadian Securities Administrator'; acronym retained, gloss wrong.",
+      "evidence": {
+        "question": "Can you please look up the specific terms of the CSA (Canadian Securities Administrator) clause that applies to Solstice Investment Bank?",
+        "template_question": "What does the CSA clause for Solstice Investment Bank say?",
+        "judge_reason": "The question is not well-formed English and lacks specificity. It does not specify which field of the CSA register it wants to look up.",
+        "judge_flags": {
+          "grammatical": false,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0000-lookup_cp_ia",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "'independent amount percentage' -> 'independent percentage' drops 'amount' (the ISDA Independent Amount term).",
+      "evidence": {
+        "question": "What is the independent percentage that applies to Belvedere Capital?",
+        "template_question": "What independent amount percentage applies to Belvedere Capital?",
+        "judge_reason": "contains specific entity name (Belvedere Capital)",
+        "judge_flags": {
+          "grammatical": false,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0015-table_ins_by_assetclass_exch",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "MIC 'XTSE' bolted with fabricated name 'Taipei Exchange'; code retained verbatim so answer unaffected, but qa-0124 glosses the SAME code as 'Xeterna Securities Exchange' (mutually inconsistent hallucination).",
+      "evidence": {
+        "question": "What are the instrument IDs, ISINs, and tickers for every FX instrument listed on the Taipei Exchange (XTSE)?",
+        "template_question": "For all FX instruments on XTSE, give the instrument ID, ISIN and ticker of each.",
+        "judge_reason": "too broad",
+        "judge_flags": {
+          "grammatical": false,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0034-list_ins_by_sector_ccy",
+      "severity": "low",
+      "defect_type": "grammar",
+      "detail": "'denominated in EUR' -> 'have an exchange rate currency of EUR' (non-standard phrasing; EUR retained).",
+      "evidence": {
+        "question": "What are the instrument IDs for all bank instruments that have an exchange rate currency of EUR?",
+        "template_question": "List the instrument IDs of Bank instruments denominated in EUR.",
+        "judge_reason": "The question is asking about a specific field (exchange rate currency) and trying to answer itself by listing instrument IDs. It's also unclear what 'all bank instruments' means.",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": false
+        }
+      }
+    },
+    {
+      "item_id": "qa-0038-lookup_cp_ia",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "'independent amount percentage' -> 'independent percentage' (drops 'amount').",
+      "evidence": {
+        "question": "What is the independent percentage that applies to Northgate Capital?",
+        "template_question": "What independent amount percentage applies to Northgate Capital?",
+        "judge_reason": "The question contains a specific entity (Northgate Capital) which makes it unambiguous and answerable. However, the percentage is not specified in the corpus.",
+        "judge_flags": {
+          "grammatical": false,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0044-lookup_blotter_counterparty",
+      "severity": "low",
+      "defect_type": "ambiguous",
+      "detail": "'Who is the counterparty' -> 'the identity of the party involved'; 'the party involved' is vague (a trade has two parties).",
+      "evidence": {
+        "question": "What is the identity of the party involved in trade TRD-2025-000253?",
+        "template_question": "Who is the counterparty on trade TRD-2025-000253?",
+        "judge_reason": "The question asks for an entity's 'identity', which is vague. It also doesn't specify the field to look up (e.g., counterparty), and the trade ID could be ambiguous without additional context.",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": false
+        }
+      }
+    },
+    {
+      "item_id": "qa-0063-list_blotter_by_book_cpty_date",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "'book RATES' glossed 'RATES table', counterparty glossed 'account'; all three anchors (RATES, name, date) retained verbatim.",
+      "evidence": {
+        "question": "What are the trade IDs that have been booked under the RATES table where the account is Drachen Investment Bank and the transaction date is 2023-04-10?",
+        "template_question": "List the trade IDs booked in RATES facing Drachen Investment Bank on 2023-04-10.",
+        "judge_reason": "<=15 words",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": true,
+          "answerable": true,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0091-lookup_cp_ia",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "'independent amount percentage' -> 'independent percentage' (drops 'amount').",
+      "evidence": {
+        "question": "What is the independent percentage that applies to Albion Investment Bank?",
+        "template_question": "What independent amount percentage applies to Albion Investment Bank?",
+        "judge_reason": "The question is not specific enough. It does not specify which field or entity it is referring to.",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": false
+        }
+      }
+    },
+    {
+      "item_id": "qa-0093-lookup_cp_country",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "'In which country domiciled' -> 'Where headquartered'; gold is a country code ('US') so recoverable, but 'headquartered where' invites a city.",
+      "evidence": {
+        "question": "Where is the Brunswick Bank headquartered?",
+        "template_question": "In which country is Brunswick Bank domiciled?",
+        "judge_reason": "contains external information",
+        "judge_flags": {
+          "grammatical": false,
+          "unambiguous": true,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0101-lookup_cp_country",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "'In which country domiciled' -> 'Where headquartered'; gold is country code, recoverable.",
+      "evidence": {
+        "question": "Where is Lyonnaise Funds plc headquartered?",
+        "template_question": "In which country is Lyonnaise Funds plc domiciled?",
+        "judge_reason": "The question contains a specific entity (Lyonnaise Funds plc) which is not present in the corpus.",
+        "judge_flags": {
+          "grammatical": false,
+          "unambiguous": true,
+          "answerable": false,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0104-list_blotter_by_book_cpty_date",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "'book RATES' glossed 'RATES table', counterparty -> 'counterpart'; anchors retained.",
+      "evidence": {
+        "question": "What are the trade IDs that were booked under the RATES table where the counterpart is Kestrel Bank and the date is 2025-09-03?",
+        "template_question": "List the trade IDs booked in RATES facing Kestrel Bank on 2025-09-03.",
+        "judge_reason": "<=15 words",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": true,
+          "answerable": true,
+          "no_leakage": true
+        }
+      }
+    },
+    {
+      "item_id": "qa-0105-list_ins_by_assetclass_exch",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "MIC 'XNAS' glossed 'NASDAQ OMX Stock Market' (approx-correct); code retained.",
+      "evidence": {
+        "question": "What are the ticker symbols for all credit securities that are traded on the NASDAQ OMX Stock Market (XNAS)?",
+        "template_question": "List the tickers of CREDIT instruments listed on XNAS.",
+        "judge_reason": "The question is asking about a specific market and type of security, which could be interpreted in multiple ways. Additionally, the answer would require external knowledge rather than just looking up ",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": false
+        }
+      }
+    },
+    {
+      "item_id": "qa-0114-lookup_blotter_counterparty",
+      "severity": "low",
+      "defect_type": "ambiguous",
+      "detail": "'Who is the counterparty' -> 'the identity of the party involved' (vague which party).",
+      "evidence": {
+        "question": "What is the identity of the party involved in trade TRD-2025-000723?",
+        "template_question": "Who is the counterparty on trade TRD-2025-000723?",
+        "judge_reason": "The question asks for an entity's identity without specifying which field (e.g., counterparty)",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": false
+        }
+      }
+    },
+    {
+      "item_id": "qa-0124-list_ins_by_assetclass_exch",
+      "severity": "low",
+      "defect_type": "constraint_drift",
+      "detail": "MIC 'XTSE' bolted with fabricated name 'Xeterna Securities Exchange'; code retained so answer unaffected (cf. qa-0015 = 'Taipei Exchange').",
+      "evidence": {
+        "question": "What are the ticker symbols for all credit instruments that are traded on the Xeterna Securities Exchange (XTSE)?",
+        "template_question": "List the tickers of CREDIT instruments listed on XTSE.",
+        "judge_reason": "The question is asking about a specific exchange, which may not be well-defined in the corpus. Additionally, it's asking for all credit instruments, which could include multiple types of instruments.",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": false,
+          "answerable": false,
+          "no_leakage": false
+        }
+      }
+    },
+    {
+      "item_id": "qa-0148-list_ts_by_product_ccy",
+      "severity": "low",
+      "defect_type": "grammar",
+      "detail": "'denominated in EUR' -> 'have an exchange rate denominated in Euros' (awkward; 'Euros' retains the EUR anchor).",
+      "evidence": {
+        "question": "What are the instrument IDs for all BASIS_SWAP term sheets that have an exchange rate denominated in Euros?",
+        "template_question": "List the instrument IDs of all BASIS_SWAP term sheets denominated in EUR.",
+        "judge_reason": "The question is grammatically correct and unambiguous. It asks a specific question about the term sheets corpus. However, it contains its own answer (BASIS_SWAP) which makes it not 'no_leakage'. The r",
+        "judge_flags": {
+          "grammatical": true,
+          "unambiguous": true,
+          "answerable": true,
+          "no_leakage": false
+        }
+      }
+    }
+  ],
+  "summary": "All 150 questions are mechanically clean: 0 template artifacts, 0 encoding/control-char issues, 0 malformation, 0 gold-answer leakage, and the corpus_hash matches so every reconstructed template question is valid. The 45 deterministic-template questions are well-formed by construction. Among the 105 LLM-rephrased questions, 22 drifted: the systemic defect is the phrasing model inventing WRONG glosses for domain acronyms/codes that are NOT param-anchors (so the generation gate, which only checks param values, missed them) -- most damaging is CSA (Credit Support Annex) rendered as 'Custodial Account'/'Centralized Securities Agreement'/'Collective Security Agreement'/'Canadian Securities Administrator', and MIC code XTSE glossed as two different fabricated exchanges. 3 are high (CSA acronym dropped for a fabricated concept absent from the corpus), 5 medium, 14 low. No rephrasing changed the corpus-derived gold value itself.",
+  "remediation": [
+    {
+      "rank": 1,
+      "severity": "high",
+      "action": "Re-phrase or revert to deterministic template the 3 high + 4 CSA-gloss medium items (qa-0033/0064/0125/0075/0120/0006/0143): never let the model expand 'CSA' -> always keep 'CSA' or 'Credit Support Annex'.",
+      "rationale": "Fabricated acronym glosses make the question ask about a concept absent from the corpus, so a correct grounded answer is unreachable and the item mis-scores."
+    },
+    {
+      "rank": 2,
+      "severity": "medium",
+      "action": "Harden the generation gate in eval/qa/generate.py::_phrase_with_llm: in addition to param-value survival, (a) forbid the model from expanding/glossing any acronym or code not present in the template, and (b) add an anti-gloss check that rejects a rephrasing introducing a parenthetical full-name for a code/acronym, OR pin a glossary (CSA=Credit Support Annex, MIC codes left bare).",
+      "rationale": "The anchor gate only checks param VALUES; descriptive field nouns, units and acronyms are unprotected, which is exactly where every drift entered."
+    },
+    {
+      "rank": 3,
+      "severity": "low",
+      "action": "Spot-fix the low-severity semantic drifts (MTA 'lowest amount transferable', country 'headquartered where', MIC fabricated names, 'party involved') or accept as paraphrase noise; consider raising the template-phrased fraction above 30% for the highest-value fields.",
+      "rationale": "These keep the gold recoverable but slightly under-specify the asked field or expected granularity; cheap to fix and they reduce free-text scoring variance."
+    }
+  ]
+}

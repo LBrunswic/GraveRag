@@ -38,8 +38,23 @@ _FIELD_ORDER = [
     ("company_name", "company"), ("form", "form"), ("fy", "fiscal year"),
     ("fp", "fiscal period"), ("tag", "tag"), ("uom", "unit"),
     ("value_num", "value"),
+    # real-data families (2026-06-25): fund-fee, entity register, legal, glossary
+    ("fund_name", "fund"), ("share_class", "share class"),
+    ("expense_ratio", "expense ratio"), ("management_fee", "management fee"),
+    ("distribution_12b1_fee", "12b-1 fee"), ("other_expenses", "other expenses"),
+    ("net_expense_ratio", "net expense ratio"), ("fee_waiver", "fee waiver"),
+    ("expense_example_1yr", "1yr expense example"),
+    ("max_sales_charge", "max sales charge"),
+    ("legal_name", "legal name"), ("jurisdiction", "jurisdiction"),
+    ("legal_form", "legal form"), ("entity_status", "entity status"),
+    ("registration_status", "registration status"),
+    ("headquarters_country", "HQ country"), ("parent_lei", "parent LEI"),
+    ("registration_date", "registration date"),
+    ("contract_title", "contract"), ("clause_category", "clause category"),
+    ("agreement_id", "agreement"), ("deal_point", "deal point"), ("answer", "answer"),
+    ("term", "term"), ("source", "source"), ("register", "register"),
 ]
-_FREE_TEXT = ["comments", "desk_commentary", "clause_text"]
+_FREE_TEXT = ["comments", "desk_commentary", "clause_text", "definition"]
 _DATE_FIELDS = {"trade_date", "effective_date", "as_of_date", "agreement_date"}
 
 

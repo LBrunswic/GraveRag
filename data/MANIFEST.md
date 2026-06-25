@@ -94,3 +94,38 @@ Built by `scripts/fetch_real_sample.py` from the public-domain SEC EDGAR Financi
 |---|---|---|---|
 | `edgar_submissions.xlsx` / `.csv` | 150 | 13 | EDGAR `sub` table slice (10-K/10-Q only): adsh (accession #), cik, company name, SIC, address, form, period, fiscal year/period, filed/accepted dates. |
 | `edgar_numeric_facts.xlsx` / `.csv` | 2,426 | 10 | EDGAR `num` table slice: adsh, XBRL tag, version, ddate, qtrs, uom, segments, coreg, numeric value, footnote — joins to submissions by `adsh`. |
+
+## Real-data expansion families (onboarded 2026-06-25)
+
+Five openly-licensed real datasets added on top of the synthetic + EDGAR corpus, each
+ingested as its own ontology family (`rag/ontology.py`) and used to agentic-mine a
+per-dataset QA set under `eval/qa/datasets/`. Gold answers are extracted **and
+re-verified from the rows**, never produced by the LLM (`python -m eval.qa.mine --verify`).
+
+| Dir | Family | Rows | Cols | License | Source |
+|---|---|---|---|---|---|
+| `data/fund_fee` | fund_fee | 400 | 11 | Public domain (SEC) | SEC Mutual-Fund Prospectus Risk/Return Summary |
+| `data/gleif` | entity | 500 | 11 | CC0 | GLEIF LEI Golden Copy |
+| `data/cuad` | legal_clause | 410 | 5 | CC BY 4.0 | CUAD — The Atticus Project |
+| `data/maud` | deal_point | 400 | 5 | CC BY 4.0 | MAUD — The Atticus Project |
+| `data/glossary` | glossary | 691 | 3 | Public domain (CFTC) + CC0 | CFTC Glossary (+ hand-authored slang_map.csv) |
+
+**CC BY 4.0 attribution** — CUAD & MAUD © The Atticus Project, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). SEC (fund-fee) and CFTC (glossary) data
+are U.S.-government public domain; GLEIF LEI data is CC0; `slang_map.csv` is hand-authored
+CC0. See each `data/<dir>/README.md` for the canonical source URL + full license.
+
+## Mined QA datasets (`eval/qa/datasets/`)
+
+Agentic-mined with the local 8B (`llama3:latest`) via `scripts/mine_new_qa.sh`: the LLM
+proposes questions, the harness picks each row's unique anchor and reads/verifies the gold
+from the canonical row. Built with `eval/qa/mine.py` (separate from the templated
+`eval/qa/generate.py` path that produces the 150-item synthetic benchmark).
+
+| Dataset | Items |
+|---|---|
+| `deal_point.jsonl` | 97 |
+| `entity.jsonl` | 100 |
+| `fund_fee.jsonl` | 100 |
+| `glossary.jsonl` | 88 |
+| `legal_clause.jsonl` | 100 |

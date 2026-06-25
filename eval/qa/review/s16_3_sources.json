@@ -1,0 +1,578 @@
+{
+  "dimension": "several_sources",
+  "n_items": 150,
+  "method": "Built a global raw-row index over all 34 synthetic sheets and join indexes on instrument_id, isin, cusip, counterparty LEI (counterparty_lei/lei), counterparty_name and trade_id. For each item's underlying fact (entity, field, gold_value) the entity join keys are read from the gold source row; candidate corroborators are rows in OTHER sheets sharing a field-appropriate join key (instrument-intrinsic facts -> instrument_id/isin/cusip; counterparty facts -> name/LEI; trade-level & position-level metrics & free-text -> none, inherently single-source). A candidate corroborates iff it carries the same field with a type-aware-equal value (numbers w/ tolerance + unit, dates by calendar date, strings casefold, bool token-map). Same-entity DIFFERING values on instrument-intrinsic identity/date/rate fields are flagged as conflicts (amounts & position metrics excluded -- legitimately row-specific). single_source_rate = items with exactly one gold_source_uid.",
+  "counts": {
+    "single_uid_items": 114,
+    "multi_uid_items": 36,
+    "fragile_single_row": 97,
+    "corroborated_single_fact": 17,
+    "by_family_fragile": {
+      "counterparty": 38,
+      "term_sheet": 17,
+      "blotter": 14,
+      "instrument": 12,
+      "positions": 16
+    },
+    "by_family_single_total": {
+      "counterparty": 38,
+      "blotter": 22,
+      "term_sheet": 25,
+      "instrument": 13,
+      "positions": 16
+    },
+    "by_answer_type_fragile": {
+      "number": 35,
+      "text": 39,
+      "bool": 12,
+      "date": 11
+    },
+    "by_family_corroborated": {
+      "blotter": 8,
+      "term_sheet": 8,
+      "instrument": 1
+    }
+  },
+  "metrics": {
+    "single_source_rate": 0.76,
+    "mean_corroborating_sources": 0.93,
+    "mean_corroborating_sources_overall150": 0.707,
+    "hist_n_sources": {
+      "1": 97,
+      "2": 1,
+      ">=3": 16,
+      "list_table_multisource_by_construction": 36
+    },
+    "n_fragile_single_row": 97,
+    "n_cross_source_conflicts": 0,
+    "n_corroborable_single_fact": 17
+  },
+  "defects": [
+    {
+      "item_id": "(all 38 counterparty items)",
+      "severity": "medium",
+      "defect_type": "no_corroboration_by_design",
+      "detail": "Every counterparty QA item (38/38) sources from counterparty_isda_register_01/02; NONE source from trade_pack_alpha::Counterparties. The corpus DOES duplicate 20/42 counterparties' ISDA/CSA terms across sheets (consistently, modulo schema-drift formatting), but the QA selection never picks an overlapping LEI, so all 38 cp facts are uncorroborable from the corpus. Same for ft_cp_clause (unique text).",
+      "evidence": {
+        "family": "counterparty",
+        "n_items": 38,
+        "overlapping_cp_leis_available": 20,
+        "qa_items_using_overlap": 0
+      }
+    },
+    {
+      "item_id": "qa-0000-lookup_cp_ia",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_cp_ia: single gold row; no other sheet in the corpus independently carries this (independent_amount_pct) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "counterparty",
+        "answer_type": "number",
+        "field": "independent_amount_pct",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0003-lookup_ts_law",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ts_law: single gold row; no other sheet in the corpus independently carries this (governing_law) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "term_sheet",
+        "answer_type": "text",
+        "field": "governing_law",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0004-ft_blotter_comment",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "ft_blotter_comment: single gold row; no other sheet in the corpus independently carries this (comments) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "blotter",
+        "answer_type": "text",
+        "field": "comments",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0005-lookup_ins_figi",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ins_figi: single gold row; no other sheet in the corpus independently carries this (figi) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "instrument",
+        "answer_type": "text",
+        "field": "figi",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0008-lookup_pos_upnl",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_pos_upnl: single gold row; no other sheet in the corpus independently carries this (unrealized_pnl) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "positions",
+        "answer_type": "number",
+        "field": "unrealized_pnl",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0002-lookup_cp_threshold",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_cp_threshold: single gold row; no other sheet in the corpus independently carries this (threshold) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "counterparty",
+        "answer_type": "number",
+        "field": "threshold",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0011-lookup_ts_effective",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ts_effective: single gold row; no other sheet in the corpus independently carries this (effective_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "term_sheet",
+        "answer_type": "date",
+        "field": "effective_date",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0026-ft_blotter_comment",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "ft_blotter_comment: single gold row; no other sheet in the corpus independently carries this (comments) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "blotter",
+        "answer_type": "text",
+        "field": "comments",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0013-lookup_ins_cusip",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ins_cusip: single gold row; no other sheet in the corpus independently carries this (cusip) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "instrument",
+        "answer_type": "text",
+        "field": "cusip",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0030-ft_pos_commentary",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "ft_pos_commentary: single gold row; no other sheet in the corpus independently carries this (desk_commentary) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "positions",
+        "answer_type": "text",
+        "field": "desk_commentary",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0006-ft_cp_clause",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "ft_cp_clause: single gold row; no other sheet in the corpus independently carries this (clause_text) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "counterparty",
+        "answer_type": "text",
+        "field": "clause_text",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0014-lookup_ts_spread",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ts_spread: single gold row; no other sheet in the corpus independently carries this (spread_bps) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "term_sheet",
+        "answer_type": "number",
+        "field": "spread_bps",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0029-lookup_blotter_price",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_blotter_price: single gold row; no other sheet in the corpus independently carries this (price_or_rate) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "blotter",
+        "answer_type": "number",
+        "field": "price_or_rate",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0022-lookup_ins_cusip",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ins_cusip: single gold row; no other sheet in the corpus independently carries this (cusip) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "instrument",
+        "answer_type": "text",
+        "field": "cusip",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0053-lookup_pos_mv",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_pos_mv: single gold row; no other sheet in the corpus independently carries this (market_value) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "positions",
+        "answer_type": "number",
+        "field": "market_value",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0009-lookup_cp_netting",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_cp_netting: single gold row; no other sheet in the corpus independently carries this (netting) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "counterparty",
+        "answer_type": "bool",
+        "field": "netting",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0017-lookup_ts_effective",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ts_effective: single gold row; no other sheet in the corpus independently carries this (effective_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "term_sheet",
+        "answer_type": "date",
+        "field": "effective_date",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0037-lookup_blotter_price",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_blotter_price: single gold row; no other sheet in the corpus independently carries this (price_or_rate) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "blotter",
+        "answer_type": "number",
+        "field": "price_or_rate",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0024-lookup_ins_assetclass",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ins_assetclass: single gold row; no other sheet in the corpus independently carries this (asset_class) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "instrument",
+        "answer_type": "text",
+        "field": "asset_class",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0060-ft_pos_commentary",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "ft_pos_commentary: single gold row; no other sheet in the corpus independently carries this (desk_commentary) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "positions",
+        "answer_type": "text",
+        "field": "desk_commentary",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0012-lookup_cp_agreement",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_cp_agreement: single gold row; no other sheet in the corpus independently carries this (agreement_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "counterparty",
+        "answer_type": "date",
+        "field": "agreement_date",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0025-lookup_ts_spread",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ts_spread: single gold row; no other sheet in the corpus independently carries this (spread_bps) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "term_sheet",
+        "answer_type": "number",
+        "field": "spread_bps",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0044-lookup_blotter_counterparty",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_blotter_counterparty: single gold row; no other sheet in the corpus independently carries this (counterparty_name) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "blotter",
+        "answer_type": "text",
+        "field": "counterparty_name",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0031-lookup_ins_figi",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ins_figi: single gold row; no other sheet in the corpus independently carries this (figi) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "instrument",
+        "answer_type": "text",
+        "field": "figi",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0078-lookup_pos_qty",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_pos_qty: single gold row; no other sheet in the corpus independently carries this (quantity) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "positions",
+        "answer_type": "number",
+        "field": "quantity",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0020-lookup_cp_netting",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_cp_netting: single gold row; no other sheet in the corpus independently carries this (netting) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "counterparty",
+        "answer_type": "bool",
+        "field": "netting",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0028-lookup_ts_effective",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ts_effective: single gold row; no other sheet in the corpus independently carries this (effective_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "term_sheet",
+        "answer_type": "date",
+        "field": "effective_date",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0049-ft_blotter_comment",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "ft_blotter_comment: single gold row; no other sheet in the corpus independently carries this (comments) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "blotter",
+        "answer_type": "text",
+        "field": "comments",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0048-lookup_ins_assetclass",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ins_assetclass: single gold row; no other sheet in the corpus independently carries this (asset_class) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "instrument",
+        "answer_type": "text",
+        "field": "asset_class",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0079-lookup_pos_qty",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_pos_qty: single gold row; no other sheet in the corpus independently carries this (quantity) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "positions",
+        "answer_type": "number",
+        "field": "quantity",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0023-lookup_cp_agreement",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_cp_agreement: single gold row; no other sheet in the corpus independently carries this (agreement_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "counterparty",
+        "answer_type": "date",
+        "field": "agreement_date",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0040-lookup_ts_fixed_rate",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ts_fixed_rate: single gold row; no other sheet in the corpus independently carries this (fixed_rate) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "term_sheet",
+        "answer_type": "number",
+        "field": "fixed_rate",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0057-lookup_blotter_price",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_blotter_price: single gold row; no other sheet in the corpus independently carries this (price_or_rate) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "blotter",
+        "answer_type": "number",
+        "field": "price_or_rate",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0074-lookup_ins_exchange",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ins_exchange: single gold row; no other sheet in the corpus independently carries this (primary_exchange) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "instrument",
+        "answer_type": "text",
+        "field": "primary_exchange",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0084-lookup_pos_upnl",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_pos_upnl: single gold row; no other sheet in the corpus independently carries this (unrealized_pnl) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "positions",
+        "answer_type": "number",
+        "field": "unrealized_pnl",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0032-lookup_cp_netting",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_cp_netting: single gold row; no other sheet in the corpus independently carries this (netting) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "counterparty",
+        "answer_type": "bool",
+        "field": "netting",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0043-lookup_ts_spread",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ts_spread: single gold row; no other sheet in the corpus independently carries this (spread_bps) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "term_sheet",
+        "answer_type": "number",
+        "field": "spread_bps",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0083-ft_blotter_comment",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "ft_blotter_comment: single gold row; no other sheet in the corpus independently carries this (comments) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "blotter",
+        "answer_type": "text",
+        "field": "comments",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    },
+    {
+      "item_id": "qa-0086-lookup_ins_ticker",
+      "severity": "low",
+      "defect_type": "single_source_fragile",
+      "detail": "lookup_ins_ticker: single gold row; no other sheet in the corpus independently carries this (ticker) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+      "evidence": {
+        "family": "instrument",
+        "answer_type": "text",
+        "field": "ticker",
+        "n_corroborating_sheets": 0,
+        "n_uids": 1
+      }
+    }
+  ],
+  "summary": "Single-source rate 76% (114/150 items have exactly one gold_source_uid), matching the plan's prior. Of the 114 single-fact items, 97 (85%) are FRAGILE: nothing else in the corpus can independently confirm the gold (mean 0.93 corroborating sheets; hist 1-src=97, 2-src=1, >=3-src=16). Corroboration exists ONLY for instrument-intrinsic facts joinable across blotter/term_sheet/positions/instrument: currency (mean 9 sheets), blotter & term-sheet maturity (6.5 / 2.4), notional (4-6), isin. ALL counterparty (38), position-metric (mv/qty/upnl), blotter price/status/counterparty, term-sheet rate/spread/law/effective/payfreq and all free-text items are single-sourced by design. INTEGRITY POSITIVE: 0 cross-source value conflicts -- every instrument-intrinsic fact that DOES appear in multiple sheets agrees exactly, and the 20 cross-listed counterparties carry consistent ISDA terms (differences are pure schema-drift formatting). The 36 list/table items are multi-source by construction (>=2 gold rows) but each element is itself single-sourced. Fragility is a DESIGN property (flag, don't fail).",
+  "remediation": [
+    "If the eval should reward multi-source synthesis/consistency, re-balance QA generation to draw some counterparty questions from LEIs that appear in BOTH a register and trade_pack_alpha (20 available) so the answer is cross-confirmable.",
+    "Add a small set of deliberately corroborated items (e.g. ask a trade's maturity/currency where the term sheet + positions also carry it) and, conversely, a few designed contradiction items to test conflict handling -- the corpus currently has 0 conflicts.",
+    "Document in the dataset card that ~85% of single-fact gold answers are single-sourced by construction (counterparty ISDA terms, P&L metrics, free text) -- correct but not cross-verifiable; this bounds what a 'corroboration' eval dimension can measure.",
+    "Optional generator follow-up: emit FX position rows and CDS coupon under `coupon` (open realism backlog) -- would also create new corroboration paths for those instruments."
+  ]
+}

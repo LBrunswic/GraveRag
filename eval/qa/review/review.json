@@ -1,0 +1,1348 @@
+{
+ "sprint": "S16",
+ "title": "QA dataset quality review (diagnostic, read-only)",
+ "dataset": "eval/qa/dataset.jsonl",
+ "n_items": 150,
+ "corpus_hash": "85e1250b97c4b0b6",
+ "read_only": true,
+ "questions_answered": {
+  "well_formed": "MOSTLY \u2014 128/150 clean; the one real defect class is 22 LLM-rephrasings that drifted a question's reference (acronym/field-noun), 3 high (CSA hallucinated into corpus-absent concepts). Gold values unaffected.",
+  "accurate": "YES (independently) \u2014 raw .xlsx re-read bypassing canonicalization: 150/150 clean, 0 mismatches over 208 source cells. The prior '0/150' is real, not a circular artifact.",
+  "several_sources": "NO (by design) \u2014 single_source_rate 0.76; 97/114 single-fact items have NO corroborating row; all 38 counterparty facts uncorroborable (generator never samples the 20 cross-listed LEIs). 0 cross-source conflicts where corroboration does exist.",
+  "consistent": "YES \u2014 0 cross-item entity contradictions (structurally precluded), 0 gold-absent-from-own-source, 0 stale extracts, date_iso 1.0, bool tokens uniform. One low representativeness advisory: bool class is 100% positive."
+ },
+ "verdict": "Gold answers are accurate and internally consistent (independently confirmed). The dataset's real weaknesses are (1) question-phrasing constraint-drift from the LLM rephraser, and (2) two representativeness limits \u2014 heavy single-sourcing and an all-positive bool class \u2014 that bound what the benchmark can claim, not whether its answers are right.",
+ "genuine_defect_rollup": {
+  "high": 3,
+  "medium": 5,
+  "low": 14
+ },
+ "headline_metrics": {
+  "raw_xlsx_mismatches": 0,
+  "uids_checked": 208,
+  "template_constraint_drift": 22,
+  "rephrased_total": 105,
+  "template_phrased": 45,
+  "single_source_rate": 0.76,
+  "fragile_single_row": 97,
+  "cross_source_conflicts": 0,
+  "cross_item_entity_conflicts": 0,
+  "stale_extracts": 0,
+  "date_iso_rate": 1.0
+ },
+ "circularity_note": "Dimensions accurate(S16.2) and several_sources(S16.3) are GENUINELY independent (raw-cell re-read / cross-corpus probe). well_formed(S16.1) is independent via the LLM judge + template-diff (the programmatic sub-check is not). consistent(S16.4) is partly tautological by construction \u2014 it confirms the serializer/rounding never breaks the by-construction gold\u2194extract guarantee (it doesn't) and that no extract is stale (none are).",
+ "severity_rubric": {
+  "high": "Changes the correct answer or makes the item unscorable/misleading: gold disagrees with its own source row, two items give contradictory gold for the same entity+field, or a format error makes the typed scorer reject a genuinely correct response. The item cannot be graded fairly.",
+  "medium": "A real defect that biases a metric or confuses interpretation while the answer stays roughly right: a value recoverable from the source only OUTSIDE the stated tolerance (e.g. aggressive serialization rounding), a non-uniform unit/scale/format across items of the same field, or a set-composition skew that systematically inflates a per-type score. The item is still gradable but the measurement is distorted.",
+  "low": "Cosmetic / by-design fragility with no effect on the correct answer or the aggregate metric: minor stylistic non-uniformity, soft-scored free-text drift, or an advisory coverage note. Safe to leave; fix opportunistically."
+ },
+ "remediation_ranked": [
+  {
+   "rank": 1,
+   "severity": "high",
+   "dimension": "well_formed",
+   "action": "Revert/repin the 7 CSA-gloss rephrasings (qa-0033/0064/0125 high; 0006/0143/0052 + the XTSE-gloss pair) and harden eval/qa/generate.py::_phrase_with_llm with an acronym/code/unit ANTI-GLOSS guard (reject added parenthetical full-names; pin a glossary e.g. CSA->'Credit Support Annex').",
+   "rationale": "3 questions reference a fabricated concept absent from the corpus -> a correctly-grounded answer is unreachable. Root cause: phrasing gate only protects param VALUES, not field-nouns/acronyms."
+  },
+  {
+   "rank": 2,
+   "severity": "medium",
+   "dimension": "several_sources",
+   "action": "If multi-source synthesis is a benchmark goal, rebalance QA generation to draw some counterparty questions from the ~20 cross-listed LEIs (register \u2229 trade_pack_alpha) and add a few deliberate-contradiction items (corpus currently has none) to exercise conflict handling.",
+   "rationale": "38/38 counterparty facts are uncorroborable and 85% of single-fact items are fragile; the benchmark currently cannot reward corroboration or test conflict resolution."
+  },
+  {
+   "rank": 3,
+   "severity": "medium",
+   "dimension": "consistent",
+   "action": "Sample some bool=N (csa/netting) items so the bool class is not 100% positive (corpus has 9 csa-N + 3 netting-N available).",
+   "rationale": "A constant 'Yes' predictor scores 1.0 -> bool balanced-accuracy is degenerate / uninformative."
+  },
+  {
+   "rank": 4,
+   "severity": "low",
+   "dimension": "well_formed",
+   "action": "Optionally raise the template-phrased fraction for high-value fields (or add a 2-stage rubric-constrained rephrase check) to cut paraphrase noise; note 70% (105/150) are LLM-rephrased, not the ~28 the S16 plan preamble assumed.",
+   "rationale": "Paraphrase is the only defect source; reducing it or guarding it removes the class."
+  },
+  {
+   "rank": 5,
+   "severity": "low",
+   "dimension": "several_sources",
+   "action": "Document single-sourcing (76%) as a known design property of the benchmark in the report/plan rather than treating it as a defect.",
+   "rationale": "Single-sourcing is correct-but-not-cross-verifiable, not wrong."
+  }
+ ],
+ "judge_caveat": "S16.1's llama3:8b per-item judge is unreliable (pass-all-4 only 47%, dominated by its own false positives \u2014 it mislabels asked-for fields/keys as 'answer leakage' and real corpus fields as 'unanswerable'). Used for aggregate signal only; it surfaced ZERO genuine defects beyond the template-diff set. A larger judge (gemma2:9b / qwen2.5:32b on node1) would be needed for trustworthy per-item phrasing judgments.",
+ "dimensions": {
+  "wellformed": {
+   "dimension": "well_formed",
+   "n_items": 150,
+   "method": "Three passes: (1) programmatic regex checks for template artifacts, encoding/control chars, malformation and gold-answer leakage on all 150 stored questions; (2) template-diff: reconstructed each item's deterministic template question from generating_intent + params re-derived from the gold source rows in the canonical corpus (corpus_hash match confirmed), diffed vs the stored question to split 45 template-phrased (clean by construction) from 105 LLM-rephrased, then manually reviewed every rephrased pair for dropped/added constraints (anchor-value survival is auto-checked; semantic drift is manual); (3) a llama3:8b judge on node1 scored 4 binary criteria per question (temperature 0, format=schema). The 8B judge is NOISY per-item (it marked a clearly grammatical question ungrammatical and conflated the word 'percentage' with answer-leakage), so it is used only for the aggregate pass-rate + as a cross-check; severity is driven by the template-diff, not the judge.",
+   "counts": {
+    "clean": 128,
+    "high": 3,
+    "medium": 5,
+    "low": 14,
+    "by_defect_type": {
+     "constraint_drift": 18,
+     "ambiguous": 2,
+     "grammar": 2
+    },
+    "by_family": {
+     "counterparty": 13,
+     "instrument": 4,
+     "blotter": 4,
+     "term_sheet": 1
+    },
+    "by_answer_type": {
+     "bool": 5,
+     "text": 6,
+     "number": 4,
+     "table": 1,
+     "list": 6
+    }
+   },
+   "metrics": {
+    "n_programmatic_defects": 0,
+    "n_template_constraint_drift": 22,
+    "n_constraint_drift_defecttype": 18,
+    "n_rephrased_total": 105,
+    "n_template_phrased": 45,
+    "judge_model": "llama3:latest",
+    "judge_pass_all4_rate": 0.4667,
+    "judge_pass_all4_n": 70,
+    "judge_valid_n": 150,
+    "judge_fail_ambiguous": 52,
+    "judge_fail_unanswerable": 53,
+    "judge_fail_leakage": 58,
+    "judge_inconclusive": 0
+   },
+   "defects": [
+    {
+     "item_id": "qa-0033-lookup_cp_csa",
+     "severity": "high",
+     "defect_type": "constraint_drift",
+     "detail": "CSA (Credit Support Annex) replaced by fabricated 'Custodial Account'; acronym dropped, concept not in corpus -> question asks something the gold (csa_in_place=bool) cannot answer.",
+     "evidence": {
+      "question": "Does Halcyon Holdings have a Custodial Account in place?",
+      "template_question": "Is a CSA in place for Halcyon Holdings?",
+      "judge_reason": "The question is not specific enough to be answerable. It does not specify which entity's data it refers to.",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0064-lookup_cp_csa",
+     "severity": "high",
+     "defect_type": "constraint_drift",
+     "detail": "CSA replaced by fabricated 'Centralized Securities Agreement'; acronym dropped, concept absent from corpus.",
+     "evidence": {
+      "question": "Does Halcyon Investment Bank have a Centralized Securities Agreement?",
+      "template_question": "Is a CSA in place for Halcyon Investment Bank?",
+      "judge_reason": "The question is not specific enough to be answerable. It does not specify which entity's data it is referring to.",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0125-lookup_cp_csa",
+     "severity": "high",
+     "defect_type": "constraint_drift",
+     "detail": "CSA replaced by fabricated 'Collective Security Agreement'; acronym dropped, concept absent from corpus.",
+     "evidence": {
+      "question": "Does Albion Investment Bank have a Collective Security Agreement?",
+      "template_question": "Is a CSA in place for Albion Investment Bank?",
+      "judge_reason": "The question is not specific enough to be answerable by looking up cells in the corpus. The entity 'Albion Investment Bank' is not present in the corpus.",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0006-ft_cp_clause",
+     "severity": "medium",
+     "defect_type": "constraint_drift",
+     "detail": "CSA mis-glossed as 'Canadian Securities Administrator'; acronym retained, gloss wrong/misleading for a free-text clause lookup.",
+     "evidence": {
+      "question": "What is the content of the CSA (Canadian Securities Administrator) clause specifically related to Northgate Investment Bank?",
+      "template_question": "What does the CSA clause for Northgate Investment Bank say?",
+      "judge_reason": "contains specific entity and field names",
+      "judge_flags": {
+       "grammatical": false,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0052-lookup_cp_mta",
+     "severity": "medium",
+     "defect_type": "constraint_drift",
+     "detail": "'minimum transfer amount' (a defined CSA field) re-interpreted as 'lowest amount that can be transferred to X'; drops the technical term and adds a direction.",
+     "evidence": {
+      "question": "What is the lowest amount that can be transferred to Meridian Securities?",
+      "template_question": "What is the minimum transfer amount for Meridian Securities?",
+      "judge_reason": "The question is unclear about what specific field or entity it's referring to. It doesn't specify the type of transfer (e.g., settlement, margin) and doesn't provide enough context.",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": false
+      }
+     }
+    },
+    {
+     "item_id": "qa-0075-lookup_cp_csa",
+     "severity": "medium",
+     "defect_type": "constraint_drift",
+     "detail": "CSA mis-glossed as 'Custodial Account (CSA)'; acronym retained so still resolvable, but the gloss is wrong.",
+     "evidence": {
+      "question": "Does Meridian Securities have a Custodial Account (CSA) set up?",
+      "template_question": "Is a CSA in place for Meridian Securities?",
+      "judge_reason": "The question is grammatically correct and unambiguous. However, it's not answerable because the corpus does not contain information about custodial accounts or their setup. The question also contains ",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": true,
+       "answerable": true,
+       "no_leakage": false
+      }
+     }
+    },
+    {
+     "item_id": "qa-0120-lookup_cp_csa",
+     "severity": "medium",
+     "defect_type": "constraint_drift",
+     "detail": "CSA mis-glossed as 'Custodial Account (CSA)'; acronym retained, gloss wrong.",
+     "evidence": {
+      "question": "Does Belvedere Capital have a Custodial Account (CSA) in place?",
+      "template_question": "Is a CSA in place for Belvedere Capital?",
+      "judge_reason": "<=15 words",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0143-ft_cp_clause",
+     "severity": "medium",
+     "defect_type": "constraint_drift",
+     "detail": "CSA mis-glossed as 'Canadian Securities Administrator'; acronym retained, gloss wrong.",
+     "evidence": {
+      "question": "Can you please look up the specific terms of the CSA (Canadian Securities Administrator) clause that applies to Solstice Investment Bank?",
+      "template_question": "What does the CSA clause for Solstice Investment Bank say?",
+      "judge_reason": "The question is not well-formed English and lacks specificity. It does not specify which field of the CSA register it wants to look up.",
+      "judge_flags": {
+       "grammatical": false,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0000-lookup_cp_ia",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "'independent amount percentage' -> 'independent percentage' drops 'amount' (the ISDA Independent Amount term).",
+     "evidence": {
+      "question": "What is the independent percentage that applies to Belvedere Capital?",
+      "template_question": "What independent amount percentage applies to Belvedere Capital?",
+      "judge_reason": "contains specific entity name (Belvedere Capital)",
+      "judge_flags": {
+       "grammatical": false,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0015-table_ins_by_assetclass_exch",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "MIC 'XTSE' bolted with fabricated name 'Taipei Exchange'; code retained verbatim so answer unaffected, but qa-0124 glosses the SAME code as 'Xeterna Securities Exchange' (mutually inconsistent hallucination).",
+     "evidence": {
+      "question": "What are the instrument IDs, ISINs, and tickers for every FX instrument listed on the Taipei Exchange (XTSE)?",
+      "template_question": "For all FX instruments on XTSE, give the instrument ID, ISIN and ticker of each.",
+      "judge_reason": "too broad",
+      "judge_flags": {
+       "grammatical": false,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0034-list_ins_by_sector_ccy",
+     "severity": "low",
+     "defect_type": "grammar",
+     "detail": "'denominated in EUR' -> 'have an exchange rate currency of EUR' (non-standard phrasing; EUR retained).",
+     "evidence": {
+      "question": "What are the instrument IDs for all bank instruments that have an exchange rate currency of EUR?",
+      "template_question": "List the instrument IDs of Bank instruments denominated in EUR.",
+      "judge_reason": "The question is asking about a specific field (exchange rate currency) and trying to answer itself by listing instrument IDs. It's also unclear what 'all bank instruments' means.",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": false
+      }
+     }
+    },
+    {
+     "item_id": "qa-0038-lookup_cp_ia",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "'independent amount percentage' -> 'independent percentage' (drops 'amount').",
+     "evidence": {
+      "question": "What is the independent percentage that applies to Northgate Capital?",
+      "template_question": "What independent amount percentage applies to Northgate Capital?",
+      "judge_reason": "The question contains a specific entity (Northgate Capital) which makes it unambiguous and answerable. However, the percentage is not specified in the corpus.",
+      "judge_flags": {
+       "grammatical": false,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0044-lookup_blotter_counterparty",
+     "severity": "low",
+     "defect_type": "ambiguous",
+     "detail": "'Who is the counterparty' -> 'the identity of the party involved'; 'the party involved' is vague (a trade has two parties).",
+     "evidence": {
+      "question": "What is the identity of the party involved in trade TRD-2025-000253?",
+      "template_question": "Who is the counterparty on trade TRD-2025-000253?",
+      "judge_reason": "The question asks for an entity's 'identity', which is vague. It also doesn't specify the field to look up (e.g., counterparty), and the trade ID could be ambiguous without additional context.",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": false
+      }
+     }
+    },
+    {
+     "item_id": "qa-0063-list_blotter_by_book_cpty_date",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "'book RATES' glossed 'RATES table', counterparty glossed 'account'; all three anchors (RATES, name, date) retained verbatim.",
+     "evidence": {
+      "question": "What are the trade IDs that have been booked under the RATES table where the account is Drachen Investment Bank and the transaction date is 2023-04-10?",
+      "template_question": "List the trade IDs booked in RATES facing Drachen Investment Bank on 2023-04-10.",
+      "judge_reason": "<=15 words",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": true,
+       "answerable": true,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0091-lookup_cp_ia",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "'independent amount percentage' -> 'independent percentage' (drops 'amount').",
+     "evidence": {
+      "question": "What is the independent percentage that applies to Albion Investment Bank?",
+      "template_question": "What independent amount percentage applies to Albion Investment Bank?",
+      "judge_reason": "The question is not specific enough. It does not specify which field or entity it is referring to.",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": false
+      }
+     }
+    },
+    {
+     "item_id": "qa-0093-lookup_cp_country",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "'In which country domiciled' -> 'Where headquartered'; gold is a country code ('US') so recoverable, but 'headquartered where' invites a city.",
+     "evidence": {
+      "question": "Where is the Brunswick Bank headquartered?",
+      "template_question": "In which country is Brunswick Bank domiciled?",
+      "judge_reason": "contains external information",
+      "judge_flags": {
+       "grammatical": false,
+       "unambiguous": true,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0101-lookup_cp_country",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "'In which country domiciled' -> 'Where headquartered'; gold is country code, recoverable.",
+     "evidence": {
+      "question": "Where is Lyonnaise Funds plc headquartered?",
+      "template_question": "In which country is Lyonnaise Funds plc domiciled?",
+      "judge_reason": "The question contains a specific entity (Lyonnaise Funds plc) which is not present in the corpus.",
+      "judge_flags": {
+       "grammatical": false,
+       "unambiguous": true,
+       "answerable": false,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0104-list_blotter_by_book_cpty_date",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "'book RATES' glossed 'RATES table', counterparty -> 'counterpart'; anchors retained.",
+     "evidence": {
+      "question": "What are the trade IDs that were booked under the RATES table where the counterpart is Kestrel Bank and the date is 2025-09-03?",
+      "template_question": "List the trade IDs booked in RATES facing Kestrel Bank on 2025-09-03.",
+      "judge_reason": "<=15 words",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": true,
+       "answerable": true,
+       "no_leakage": true
+      }
+     }
+    },
+    {
+     "item_id": "qa-0105-list_ins_by_assetclass_exch",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "MIC 'XNAS' glossed 'NASDAQ OMX Stock Market' (approx-correct); code retained.",
+     "evidence": {
+      "question": "What are the ticker symbols for all credit securities that are traded on the NASDAQ OMX Stock Market (XNAS)?",
+      "template_question": "List the tickers of CREDIT instruments listed on XNAS.",
+      "judge_reason": "The question is asking about a specific market and type of security, which could be interpreted in multiple ways. Additionally, the answer would require external knowledge rather than just looking up ",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": false
+      }
+     }
+    },
+    {
+     "item_id": "qa-0114-lookup_blotter_counterparty",
+     "severity": "low",
+     "defect_type": "ambiguous",
+     "detail": "'Who is the counterparty' -> 'the identity of the party involved' (vague which party).",
+     "evidence": {
+      "question": "What is the identity of the party involved in trade TRD-2025-000723?",
+      "template_question": "Who is the counterparty on trade TRD-2025-000723?",
+      "judge_reason": "The question asks for an entity's identity without specifying which field (e.g., counterparty)",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": false
+      }
+     }
+    },
+    {
+     "item_id": "qa-0124-list_ins_by_assetclass_exch",
+     "severity": "low",
+     "defect_type": "constraint_drift",
+     "detail": "MIC 'XTSE' bolted with fabricated name 'Xeterna Securities Exchange'; code retained so answer unaffected (cf. qa-0015 = 'Taipei Exchange').",
+     "evidence": {
+      "question": "What are the ticker symbols for all credit instruments that are traded on the Xeterna Securities Exchange (XTSE)?",
+      "template_question": "List the tickers of CREDIT instruments listed on XTSE.",
+      "judge_reason": "The question is asking about a specific exchange, which may not be well-defined in the corpus. Additionally, it's asking for all credit instruments, which could include multiple types of instruments.",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": false,
+       "answerable": false,
+       "no_leakage": false
+      }
+     }
+    },
+    {
+     "item_id": "qa-0148-list_ts_by_product_ccy",
+     "severity": "low",
+     "defect_type": "grammar",
+     "detail": "'denominated in EUR' -> 'have an exchange rate denominated in Euros' (awkward; 'Euros' retains the EUR anchor).",
+     "evidence": {
+      "question": "What are the instrument IDs for all BASIS_SWAP term sheets that have an exchange rate denominated in Euros?",
+      "template_question": "List the instrument IDs of all BASIS_SWAP term sheets denominated in EUR.",
+      "judge_reason": "The question is grammatically correct and unambiguous. It asks a specific question about the term sheets corpus. However, it contains its own answer (BASIS_SWAP) which makes it not 'no_leakage'. The r",
+      "judge_flags": {
+       "grammatical": true,
+       "unambiguous": true,
+       "answerable": true,
+       "no_leakage": false
+      }
+     }
+    }
+   ],
+   "summary": "All 150 questions are mechanically clean: 0 template artifacts, 0 encoding/control-char issues, 0 malformation, 0 gold-answer leakage, and the corpus_hash matches so every reconstructed template question is valid. The 45 deterministic-template questions are well-formed by construction. Among the 105 LLM-rephrased questions, 22 drifted: the systemic defect is the phrasing model inventing WRONG glosses for domain acronyms/codes that are NOT param-anchors (so the generation gate, which only checks param values, missed them) -- most damaging is CSA (Credit Support Annex) rendered as 'Custodial Account'/'Centralized Securities Agreement'/'Collective Security Agreement'/'Canadian Securities Administrator', and MIC code XTSE glossed as two different fabricated exchanges. 3 are high (CSA acronym dropped for a fabricated concept absent from the corpus), 5 medium, 14 low. No rephrasing changed the corpus-derived gold value itself.",
+   "remediation": [
+    {
+     "rank": 1,
+     "severity": "high",
+     "action": "Re-phrase or revert to deterministic template the 3 high + 4 CSA-gloss medium items (qa-0033/0064/0125/0075/0120/0006/0143): never let the model expand 'CSA' -> always keep 'CSA' or 'Credit Support Annex'.",
+     "rationale": "Fabricated acronym glosses make the question ask about a concept absent from the corpus, so a correct grounded answer is unreachable and the item mis-scores."
+    },
+    {
+     "rank": 2,
+     "severity": "medium",
+     "action": "Harden the generation gate in eval/qa/generate.py::_phrase_with_llm: in addition to param-value survival, (a) forbid the model from expanding/glossing any acronym or code not present in the template, and (b) add an anti-gloss check that rejects a rephrasing introducing a parenthetical full-name for a code/acronym, OR pin a glossary (CSA=Credit Support Annex, MIC codes left bare).",
+     "rationale": "The anchor gate only checks param VALUES; descriptive field nouns, units and acronyms are unprotected, which is exactly where every drift entered."
+    },
+    {
+     "rank": 3,
+     "severity": "low",
+     "action": "Spot-fix the low-severity semantic drifts (MTA 'lowest amount transferable', country 'headquartered where', MIC fabricated names, 'party involved') or accept as paraphrase noise; consider raising the template-phrased fraction above 30% for the highest-value fields.",
+     "rationale": "These keep the gold recoverable but slightly under-specify the asked field or expected granularity; cheap to fix and they reduce free-text scoring variance."
+    }
+   ]
+  },
+  "accurate": {
+   "dimension": "accurate",
+   "n_items": 150,
+   "method": "Resolve each gold_source_uid -> (file,sheet,row_index) and re-open the workbook with python-calamine via the loader's header-row detector (structural only). Read the RAW cell for the target field (intent->field map; column identified via O.canonicalize_headers, a structural header->name mapping) WITHOUT any value canonicalization (no parse_number/parse_dates_column/normalize_currency). Type-aware compare to gold_answer: numbers respect tolerance + probe unit drift (x100 %, decimal/%, x10000 bps, x1000 thousands); dates parse native-datetime/ISO/DD-Mon/dd-mm/mm-dd and flag format-only vs calendar drift; strings exact/casefold with synonym/substring detection; bools via Y/N/T/F token map. list/table answers checked as raw source-cell set vs gold set.",
+   "counts": {
+    "clean": 150,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "by_defect_type": {},
+    "by_family": {
+     "counterparty": 0,
+     "blotter": 0,
+     "term_sheet": 0,
+     "instrument": 0,
+     "positions": 0
+    },
+    "by_answer_type": {
+     "number": 0,
+     "text": 0,
+     "date": 0,
+     "bool": 0,
+     "list": 0,
+     "table": 0
+    },
+    "_note": "by_family/by_answer_type count DEFECTS only (all 0); see clean_by_* for distribution"
+   },
+   "metrics": {
+    "n_raw_mismatches": 0,
+    "n_unit_drift_explained": 0,
+    "n_date_format_only": 8,
+    "n_synonym_drift": 0,
+    "n_uids_unresolvable_to_cell": 0,
+    "n_uids_checked": 208,
+    "clean_by_family": {
+     "counterparty": 38,
+     "blotter": 28,
+     "term_sheet": 35,
+     "instrument": 33,
+     "positions": 16
+    },
+    "clean_by_answer_type": {
+     "number": 41,
+     "text": 42,
+     "date": 19,
+     "bool": 12,
+     "list": 24,
+     "table": 12
+    },
+    "clean_transforms_observed": {
+     "yn_bool_to_bool": 12,
+     "native_datetime_to_iso": 4,
+     "noniso_string_date_to_iso": 8,
+     "thousands_sep_string_to_float": 3,
+     "int_to_float": 28,
+     "table_dateformat_to_iso": 2,
+     "table_int_to_float": 1,
+     "slash_date_dd_mm_column_consistent": 1
+    }
+   },
+   "defects": [],
+   "summary": "INDEPENDENT raw-.xlsx re-read confirms the circular '0/150' audit: all 150 gold answers match the raw workbook cells. 0 raw_value_mismatch, 0 unit_drift, 0 date calendar drift, 0 synonym drift, 0 unresolvable uids. The check is NON-trivial: it exercised real raw->gold surface transforms WITHOUT routing values through rag.ontology -- 12 Y/N tokens vs bool, 4 native Excel datetimes + 8 non-ISO string dates (DD-Mon / dd-mm-slash) vs ISO gold, 3 thousands-separated string numbers + 28 int cells vs float gold, 2 table date columns in DD-Mon vs ISO and 1 table int vs '1.0' -- every one reconciled cleanly. The single slash-format date (qa-0092 '10/09/2040') is column-consistent dd/mm (95 decisive day-first cells, 0 month-first) so gold 2040-09-10 is correct. Negative controls verified each detector fires (decimal/%/bps/thousands drift, calendar drift, bool flip, string mismatch). 8 items counted as date_format_only are clean (cosmetic format).",
+   "remediation": [
+    "No accuracy remediation required: gold answers are faithful to raw cells.",
+    "Optional: persist the clean date_format_only/native-datetime transforms as a regression fixture so any future generator/canonicalization change that introduces real drift (unit coercion, dd/mm flip) is caught against raw cells, not just against the ontology.",
+    "Optional: the qa-0092 slash-date relies on column-level dd/mm inference; if the corpus ever ships a slash-date column with <2 decisive day>12 cells, the gold becomes ambiguous -- add a generator guard or prefer ISO/DD-Mon for those columns."
+   ]
+  },
+  "sources": {
+   "dimension": "several_sources",
+   "n_items": 150,
+   "method": "Built a global raw-row index over all 34 synthetic sheets and join indexes on instrument_id, isin, cusip, counterparty LEI (counterparty_lei/lei), counterparty_name and trade_id. For each item's underlying fact (entity, field, gold_value) the entity join keys are read from the gold source row; candidate corroborators are rows in OTHER sheets sharing a field-appropriate join key (instrument-intrinsic facts -> instrument_id/isin/cusip; counterparty facts -> name/LEI; trade-level & position-level metrics & free-text -> none, inherently single-source). A candidate corroborates iff it carries the same field with a type-aware-equal value (numbers w/ tolerance + unit, dates by calendar date, strings casefold, bool token-map). Same-entity DIFFERING values on instrument-intrinsic identity/date/rate fields are flagged as conflicts (amounts & position metrics excluded -- legitimately row-specific). single_source_rate = items with exactly one gold_source_uid.",
+   "counts": {
+    "single_uid_items": 114,
+    "multi_uid_items": 36,
+    "fragile_single_row": 97,
+    "corroborated_single_fact": 17,
+    "by_family_fragile": {
+     "counterparty": 38,
+     "term_sheet": 17,
+     "blotter": 14,
+     "instrument": 12,
+     "positions": 16
+    },
+    "by_family_single_total": {
+     "counterparty": 38,
+     "blotter": 22,
+     "term_sheet": 25,
+     "instrument": 13,
+     "positions": 16
+    },
+    "by_answer_type_fragile": {
+     "number": 35,
+     "text": 39,
+     "bool": 12,
+     "date": 11
+    },
+    "by_family_corroborated": {
+     "blotter": 8,
+     "term_sheet": 8,
+     "instrument": 1
+    }
+   },
+   "metrics": {
+    "single_source_rate": 0.76,
+    "mean_corroborating_sources": 0.93,
+    "mean_corroborating_sources_overall150": 0.707,
+    "hist_n_sources": {
+     "1": 97,
+     "2": 1,
+     ">=3": 16,
+     "list_table_multisource_by_construction": 36
+    },
+    "n_fragile_single_row": 97,
+    "n_cross_source_conflicts": 0,
+    "n_corroborable_single_fact": 17
+   },
+   "defects": [
+    {
+     "item_id": "(all 38 counterparty items)",
+     "severity": "medium",
+     "defect_type": "no_corroboration_by_design",
+     "detail": "Every counterparty QA item (38/38) sources from counterparty_isda_register_01/02; NONE source from trade_pack_alpha::Counterparties. The corpus DOES duplicate 20/42 counterparties' ISDA/CSA terms across sheets (consistently, modulo schema-drift formatting), but the QA selection never picks an overlapping LEI, so all 38 cp facts are uncorroborable from the corpus. Same for ft_cp_clause (unique text).",
+     "evidence": {
+      "family": "counterparty",
+      "n_items": 38,
+      "overlapping_cp_leis_available": 20,
+      "qa_items_using_overlap": 0
+     }
+    },
+    {
+     "item_id": "qa-0000-lookup_cp_ia",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_cp_ia: single gold row; no other sheet in the corpus independently carries this (independent_amount_pct) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "counterparty",
+      "answer_type": "number",
+      "field": "independent_amount_pct",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0003-lookup_ts_law",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ts_law: single gold row; no other sheet in the corpus independently carries this (governing_law) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "term_sheet",
+      "answer_type": "text",
+      "field": "governing_law",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0004-ft_blotter_comment",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "ft_blotter_comment: single gold row; no other sheet in the corpus independently carries this (comments) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "blotter",
+      "answer_type": "text",
+      "field": "comments",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0005-lookup_ins_figi",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ins_figi: single gold row; no other sheet in the corpus independently carries this (figi) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "instrument",
+      "answer_type": "text",
+      "field": "figi",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0008-lookup_pos_upnl",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_pos_upnl: single gold row; no other sheet in the corpus independently carries this (unrealized_pnl) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "positions",
+      "answer_type": "number",
+      "field": "unrealized_pnl",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0002-lookup_cp_threshold",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_cp_threshold: single gold row; no other sheet in the corpus independently carries this (threshold) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "counterparty",
+      "answer_type": "number",
+      "field": "threshold",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0011-lookup_ts_effective",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ts_effective: single gold row; no other sheet in the corpus independently carries this (effective_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "term_sheet",
+      "answer_type": "date",
+      "field": "effective_date",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0026-ft_blotter_comment",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "ft_blotter_comment: single gold row; no other sheet in the corpus independently carries this (comments) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "blotter",
+      "answer_type": "text",
+      "field": "comments",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0013-lookup_ins_cusip",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ins_cusip: single gold row; no other sheet in the corpus independently carries this (cusip) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "instrument",
+      "answer_type": "text",
+      "field": "cusip",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0030-ft_pos_commentary",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "ft_pos_commentary: single gold row; no other sheet in the corpus independently carries this (desk_commentary) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "positions",
+      "answer_type": "text",
+      "field": "desk_commentary",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0006-ft_cp_clause",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "ft_cp_clause: single gold row; no other sheet in the corpus independently carries this (clause_text) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "counterparty",
+      "answer_type": "text",
+      "field": "clause_text",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0014-lookup_ts_spread",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ts_spread: single gold row; no other sheet in the corpus independently carries this (spread_bps) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "term_sheet",
+      "answer_type": "number",
+      "field": "spread_bps",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0029-lookup_blotter_price",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_blotter_price: single gold row; no other sheet in the corpus independently carries this (price_or_rate) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "blotter",
+      "answer_type": "number",
+      "field": "price_or_rate",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0022-lookup_ins_cusip",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ins_cusip: single gold row; no other sheet in the corpus independently carries this (cusip) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "instrument",
+      "answer_type": "text",
+      "field": "cusip",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0053-lookup_pos_mv",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_pos_mv: single gold row; no other sheet in the corpus independently carries this (market_value) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "positions",
+      "answer_type": "number",
+      "field": "market_value",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0009-lookup_cp_netting",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_cp_netting: single gold row; no other sheet in the corpus independently carries this (netting) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "counterparty",
+      "answer_type": "bool",
+      "field": "netting",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0017-lookup_ts_effective",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ts_effective: single gold row; no other sheet in the corpus independently carries this (effective_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "term_sheet",
+      "answer_type": "date",
+      "field": "effective_date",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0037-lookup_blotter_price",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_blotter_price: single gold row; no other sheet in the corpus independently carries this (price_or_rate) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "blotter",
+      "answer_type": "number",
+      "field": "price_or_rate",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0024-lookup_ins_assetclass",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ins_assetclass: single gold row; no other sheet in the corpus independently carries this (asset_class) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "instrument",
+      "answer_type": "text",
+      "field": "asset_class",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0060-ft_pos_commentary",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "ft_pos_commentary: single gold row; no other sheet in the corpus independently carries this (desk_commentary) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "positions",
+      "answer_type": "text",
+      "field": "desk_commentary",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0012-lookup_cp_agreement",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_cp_agreement: single gold row; no other sheet in the corpus independently carries this (agreement_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "counterparty",
+      "answer_type": "date",
+      "field": "agreement_date",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0025-lookup_ts_spread",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ts_spread: single gold row; no other sheet in the corpus independently carries this (spread_bps) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "term_sheet",
+      "answer_type": "number",
+      "field": "spread_bps",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0044-lookup_blotter_counterparty",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_blotter_counterparty: single gold row; no other sheet in the corpus independently carries this (counterparty_name) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "blotter",
+      "answer_type": "text",
+      "field": "counterparty_name",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0031-lookup_ins_figi",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ins_figi: single gold row; no other sheet in the corpus independently carries this (figi) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "instrument",
+      "answer_type": "text",
+      "field": "figi",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0078-lookup_pos_qty",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_pos_qty: single gold row; no other sheet in the corpus independently carries this (quantity) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "positions",
+      "answer_type": "number",
+      "field": "quantity",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0020-lookup_cp_netting",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_cp_netting: single gold row; no other sheet in the corpus independently carries this (netting) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "counterparty",
+      "answer_type": "bool",
+      "field": "netting",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0028-lookup_ts_effective",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ts_effective: single gold row; no other sheet in the corpus independently carries this (effective_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "term_sheet",
+      "answer_type": "date",
+      "field": "effective_date",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0049-ft_blotter_comment",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "ft_blotter_comment: single gold row; no other sheet in the corpus independently carries this (comments) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "blotter",
+      "answer_type": "text",
+      "field": "comments",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0048-lookup_ins_assetclass",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ins_assetclass: single gold row; no other sheet in the corpus independently carries this (asset_class) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "instrument",
+      "answer_type": "text",
+      "field": "asset_class",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0079-lookup_pos_qty",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_pos_qty: single gold row; no other sheet in the corpus independently carries this (quantity) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "positions",
+      "answer_type": "number",
+      "field": "quantity",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0023-lookup_cp_agreement",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_cp_agreement: single gold row; no other sheet in the corpus independently carries this (agreement_date) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "counterparty",
+      "answer_type": "date",
+      "field": "agreement_date",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0040-lookup_ts_fixed_rate",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ts_fixed_rate: single gold row; no other sheet in the corpus independently carries this (fixed_rate) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "term_sheet",
+      "answer_type": "number",
+      "field": "fixed_rate",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0057-lookup_blotter_price",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_blotter_price: single gold row; no other sheet in the corpus independently carries this (price_or_rate) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "blotter",
+      "answer_type": "number",
+      "field": "price_or_rate",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0074-lookup_ins_exchange",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ins_exchange: single gold row; no other sheet in the corpus independently carries this (primary_exchange) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "instrument",
+      "answer_type": "text",
+      "field": "primary_exchange",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0084-lookup_pos_upnl",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_pos_upnl: single gold row; no other sheet in the corpus independently carries this (unrealized_pnl) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "positions",
+      "answer_type": "number",
+      "field": "unrealized_pnl",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0032-lookup_cp_netting",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_cp_netting: single gold row; no other sheet in the corpus independently carries this (netting) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "counterparty",
+      "answer_type": "bool",
+      "field": "netting",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0043-lookup_ts_spread",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ts_spread: single gold row; no other sheet in the corpus independently carries this (spread_bps) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "term_sheet",
+      "answer_type": "number",
+      "field": "spread_bps",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0083-ft_blotter_comment",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "ft_blotter_comment: single gold row; no other sheet in the corpus independently carries this (comments) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "blotter",
+      "answer_type": "text",
+      "field": "comments",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    },
+    {
+     "item_id": "qa-0086-lookup_ins_ticker",
+     "severity": "low",
+     "defect_type": "single_source_fragile",
+     "detail": "lookup_ins_ticker: single gold row; no other sheet in the corpus independently carries this (ticker) fact for this entity (join keys exhausted). Fragile-by-construction, not necessarily wrong.",
+     "evidence": {
+      "family": "instrument",
+      "answer_type": "text",
+      "field": "ticker",
+      "n_corroborating_sheets": 0,
+      "n_uids": 1
+     }
+    }
+   ],
+   "summary": "Single-source rate 76% (114/150 items have exactly one gold_source_uid), matching the plan's prior. Of the 114 single-fact items, 97 (85%) are FRAGILE: nothing else in the corpus can independently confirm the gold (mean 0.93 corroborating sheets; hist 1-src=97, 2-src=1, >=3-src=16). Corroboration exists ONLY for instrument-intrinsic facts joinable across blotter/term_sheet/positions/instrument: currency (mean 9 sheets), blotter & term-sheet maturity (6.5 / 2.4), notional (4-6), isin. ALL counterparty (38), position-metric (mv/qty/upnl), blotter price/status/counterparty, term-sheet rate/spread/law/effective/payfreq and all free-text items are single-sourced by design. INTEGRITY POSITIVE: 0 cross-source value conflicts -- every instrument-intrinsic fact that DOES appear in multiple sheets agrees exactly, and the 20 cross-listed counterparties carry consistent ISDA terms (differences are pure schema-drift formatting). The 36 list/table items are multi-source by construction (>=2 gold rows) but each element is itself single-sourced. Fragility is a DESIGN property (flag, don't fail).",
+   "remediation": [
+    "If the eval should reward multi-source synthesis/consistency, re-balance QA generation to draw some counterparty questions from LEIs that appear in BOTH a register and trade_pack_alpha (20 available) so the answer is cross-confirmable.",
+    "Add a small set of deliberately corroborated items (e.g. ask a trade's maturity/currency where the term sheet + positions also carry it) and, conversely, a few designed contradiction items to test conflict handling -- the corpus currently has 0 conflicts.",
+    "Document in the dataset card that ~85% of single-fact gold answers are single-sourced by construction (counterparty ISDA terms, P&L metrics, free text) -- correct but not cross-verifiable; this bounds what a 'corroboration' eval dimension can measure.",
+    "Optional generator follow-up: emit FX position rows and CDS coupon under `coupon` (open realism backlog) -- would also create new corroboration paths for those instruments."
+   ]
+  },
+  "consistent": {
+   "dimension": "consistent",
+   "n_items": 150,
+   "corpus_hash": "85e1250b97c4b0b6",
+   "method": "Programmatic, no-LLM, read-only on dataset.jsonl, run on laptop in the tabcl env. Corpus reloaded via eval.qa.execute.load_records (CPU, 7492 rows) and corpus_hash recomputed == 85e1250b97c4b0b6, confirming the dataset is in sync with the corpus on disk; per-uid canonical fields joined to each item. (1) WITHIN-ITEM gold->source re-verify: for every item, the gold_answer was checked recoverable from its OWN gold_source_extract text (the serialized rows the model is grounded on), typed by answer_type. number: compared gold to the authoritative canonical field value (gold==canonical, by-construction) AND to the value as actually SERIALIZED (rag.embed.text_serializer applies ,.0f rounding to {notional,market_value,spread_bps,dv01,value_num}); flagged if the rounded/shown value falls outside the item's tolerance, plus a fallback scan that some number in the text is within tol. date: ISO substring present. bool: canonical Y/N token parse_bool == gold. list/table: every gold member/cell present in the concatenated extract (numeric cells matched with tolerance to absorb _fmt_amount rounding). text: gold substring / >=0.6 token overlap. (2) CROSS-ITEM entity-conflict: each item keyed by (op-class, asked-attribute=target_field/columns, entity-signature=key_fields values for lookups or filter_fields values for list/table, read from the canonical source rows); any group with the same entity+attribute but differing typed gold = contradiction; also the strongest direct signal: same gold_source_uid + same target_field with differing gold. (3) FORMAT: dates all ISO YYYY-MM-DD (+ scan extracts for DD/MM/YYYY, datetimes, Excel serials); units uniform per number field (% vs bps vs decimal, currency code vs symbol); bool tokens uniform; list ordering (op_list_field sorts -> uniform). (4) CROSS-SOURCE agreement among an item's OWN >=2 listed sources: all sources must share identical values on the grouping/filter fields (complementary rows fine, contradictory grouping = defect) and carry unique key-column values. ROBUSTNESS: every gold_source_extract verified byte-identical to a fresh serialize_record() of its source row (0 stale), and the entity grouping produced 150 distinct groups (non-vacuous).",
+   "severity_rubric": {
+    "high": "Changes the correct answer or makes the item unscorable/misleading: gold disagrees with its own source row, two items give contradictory gold for the same entity+field, or a format error makes the typed scorer reject a genuinely correct response. The item cannot be graded fairly.",
+    "medium": "A real defect that biases a metric or confuses interpretation while the answer stays roughly right: a value recoverable from the source only OUTSIDE the stated tolerance (e.g. aggressive serialization rounding), a non-uniform unit/scale/format across items of the same field, or a set-composition skew that systematically inflates a per-type score. The item is still gradable but the measurement is distorted.",
+    "low": "Cosmetic / by-design fragility with no effect on the correct answer or the aggregate metric: minor stylistic non-uniformity, soft-scored free-text drift, or an advisory coverage note. Safe to leave; fix opportunistically."
+   },
+   "counts": {
+    "clean": 150,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "advisory_set_level": 1,
+    "counts_note": "clean/high/medium/low tally PER-ITEM consistency only: all 150 items are individually internally-coherent, mutually non-contradictory and well-formatted -> 0 per-item consistency defects. The single advisory below is a SET-LEVEL/cross-dimension finding (bool class 100% positive) spanning 12 items; it is NOT subtracted from clean because every one of those 12 items is itself perfectly consistent. Severity low (borderline medium on metric-impact, but per-item answers are all correct and ownership is the representativeness dimension).",
+    "by_defect_type": {
+     "gold_absent_from_source": 0,
+     "cross_item_contradiction": 0,
+     "format_inconsistency": 0,
+     "multisource_disagreement": 0,
+     "bool_class_all_positive_advisory": 1
+    },
+    "by_family": {
+     "counterparty": {
+      "n": 38,
+      "defects": 0
+     },
+     "term_sheet": {
+      "n": 35,
+      "defects": 0
+     },
+     "instrument": {
+      "n": 33,
+      "defects": 0
+     },
+     "blotter": {
+      "n": 28,
+      "defects": 0
+     },
+     "positions": {
+      "n": 16,
+      "defects": 0
+     }
+    },
+    "by_answer_type": {
+     "text": {
+      "n": 42,
+      "defects": 0
+     },
+     "number": {
+      "n": 41,
+      "defects": 0
+     },
+     "list": {
+      "n": 24,
+      "defects": 0
+     },
+     "date": {
+      "n": 19,
+      "defects": 0
+     },
+     "bool": {
+      "n": 12,
+      "defects": 0,
+      "advisory": "all 12 golds True (100% positive)"
+     },
+     "table": {
+      "n": 12,
+      "defects": 0
+     }
+    }
+   },
+   "metrics": {
+    "n_gold_not_in_own_source": 0,
+    "n_serialization_rounding_out_of_tol": 0,
+    "n_stale_extracts": 0,
+    "n_cross_item_entity_conflicts": 0,
+    "n_conflict_clusters": 0,
+    "n_same_uid_same_field_conflicts": 0,
+    "n_duplicate_entity_attribute_groups": 0,
+    "n_format_inconsistencies": 0,
+    "n_multisource_disagreements": 0,
+    "n_multisource_items": 36,
+    "date_iso_rate": 1.0,
+    "n_date_items": 19,
+    "n_noniso_date_tokens_in_extracts": 0,
+    "bool_token_uniform": true,
+    "bool_tokens_observed": {
+     "Y": 12
+    },
+    "n_bool_items": 12,
+    "bool_positive_rate": 1.0,
+    "currency_unit_uses_iso_code_not_symbol": true,
+    "n_currency_symbol_units": 0,
+    "mixed_unit_fields": {},
+    "rate_field_scale_bands": {
+     "fixed_rate": [
+      1.055,
+      3.883
+     ],
+     "independent_amount_pct": [
+      0.0,
+      1.0
+     ],
+     "spread_bps": [
+      3.0,
+      69.0
+     ]
+    }
+   },
+   "defects": [
+    {
+     "item_id": [
+      "qa-0009-lookup_cp_netting",
+      "qa-0020-lookup_cp_netting",
+      "qa-0032-lookup_cp_netting",
+      "qa-0033-lookup_cp_csa",
+      "qa-0064-lookup_cp_csa",
+      "qa-0071-lookup_cp_netting",
+      "qa-0075-lookup_cp_csa",
+      "qa-0089-lookup_cp_csa",
+      "qa-0103-lookup_cp_netting",
+      "qa-0120-lookup_cp_csa",
+      "qa-0125-lookup_cp_csa",
+      "qa-0133-lookup_cp_netting"
+     ],
+     "severity": "low",
+     "defect_type": "format_inconsistency",
+     "detail": "SET-LEVEL / cross-dimension advisory (NOT a per-item inconsistency). All 12 bool items have gold True (6 lookup_cp_csa + 6 lookup_cp_netting; every sampled source row carries token 'Y'). The corpus DOES contain negatives (csa_in_place: 9x 'N', netting: 3x 'N') but none were sampled, so the bool class is 100% positive. Each individual item is perfectly consistent (token Y -> gold True, uniform Y/N tokens), hence it is not counted in clean/high/medium/low. The hazard is a MEASUREMENT one: a constant 'Yes' predictor scores answer_score=1.0 on every bool item and bool balanced-accuracy is degenerate (only one class present). Borderline low/medium by the rubric (it biases the bool sub-metric) but graded low here because no answer is wrong/unscorable and the primary owner is the representativeness/coverage dimension, not consistency.",
+     "evidence": {
+      "bool_intents": {
+       "lookup_cp_csa": 6,
+       "lookup_cp_netting": 6
+      },
+      "gold_distribution": {
+       "True": 12,
+       "False": 0
+      },
+      "source_tokens": {
+       "Y": 12,
+       "N": 0
+      },
+      "corpus_negatives_available": {
+       "csa_in_place_N": 9,
+       "netting_N": 3
+      }
+     }
+    }
+   ],
+   "structural_findings": {
+    "why_zero_within_item": "gold is correct-by-construction: eval.qa.execute derives the typed gold from the same canonicalized records that eval.qa.add_source_extracts serializes (via the identical rag.embed.text_serializer) into gold_source_extract. I verified the design held end-to-end: 0/186 extracts diverge from a fresh serialize_record(), and the only failure mode that COULD break it -- _fmt_amount ,.0f rounding pushing a value outside tolerance -- does not occur (spread_bps golds are all integer {3,4,69}; notional/market_value are all >=3.6M so sub-1.0 rounding is far inside the 1e-4 relative tolerance; unrealized_pnl/threshold/price/fixed_rate are serialized verbatim).",
+    "why_zero_cross_item": "Intra-dataset contradictions are structurally precluded: lookup ops gate on a corpus-unique key (len(rows)==1), and list/table ops require 1:1 key uniqueness within the filtered group, so each gold maps to exactly one logical fact; the sampler also produced 150 distinct (op, attribute, entity) signatures (no entity+field is asked twice), leaving no opportunity for two items to disagree.",
+    "why_zero_multisource": "All 36 multi-source items are list/table aggregations whose sources are complementary by construction; I confirmed every multi-source item's listed sources share identical values on their grouping/filter fields and carry unique key-column values (0 filter-field disagreements, 0 duplicate-key rows).",
+    "scoped_out": "Deeper cross-CORPUS corroboration (same business entity duplicated across different workbooks/families with conflicting cells -- e.g. an instrument_id whose ISIN differs between its term_sheet and instrument rows) is owned by finance-data-expert (S16.3) and is NOT covered here; this report only checks agreement among an item's OWN listed sources and contradictions among the 150 items as generated."
+   },
+   "summary": "The dataset is exceptionally consistent on all four dimensions: 0 items where the gold is unrecoverable from its own serialized source, 0 cross-item entity contradictions (the most damning defect class), 0 format inconsistencies, and 0 multi-source disagreements. dates are 100% ISO, bool tokens are uniformly Y/N, units are uniform per field and use ISO currency codes (no symbols), and all 186 source extracts byte-match live serialization (no stale extracts). This cleanliness is largely structural -- gold is derived by-construction from the same canonical rows that are serialized into the extract, and corpus-unique-key gating precludes intra-dataset contradictions -- so dimensions 1 & 4 mainly confirm the serializer/rounding never breaks that guarantee (it doesn't). The one real finding is cross-dimension and set-level: the bool class is 100% positive (12/12 True), which leaves any bool metric degenerate even though every bool item is itself perfectly consistent.",
+   "remediation": [
+    {
+     "rank": 1,
+     "severity": "low",
+     "action": "Add bool NEGATIVES: regenerate/augment so lookup_cp_csa and lookup_cp_netting sample some 'N' source rows (the corpus has 9 csa-N + 3 netting-N available), targeting roughly balanced True/False among the 12 bool items.",
+     "rationale": "Restores a usable bool metric: today a constant 'Yes' predictor scores 1.0 and bool balanced-accuracy is undefined (single class). Owned by the representativeness/coverage dimension and data-curation-expert; flagged here because it is the only measurement-affecting finding the consistency pass surfaced.",
+     "owner_handoff": "representativeness-dimension / data-curation-expert"
+    },
+    {
+     "rank": 2,
+     "severity": "low",
+     "action": "No consistency remediation required for the other 3 dimensions; keep the by-construction guarantee intact. If the corpus or serializer is ever changed, re-run this check (it is the cheap guard that catches stale extracts and rounding-out-of-tolerance regressions).",
+     "rationale": "0 within-item, 0 cross-item, 0 format, 0 multi-source defects; the only failure modes are regressions in the serializer (rounding) or a desynced corpus_hash, both of which this script detects.",
+     "owner_handoff": "evaluation-expert (regression guard)"
+    },
+    {
+     "rank": 3,
+     "severity": "low",
+     "action": "Defer cross-CORPUS entity-corroboration (same entity, conflicting cells across different workbooks) to finance-data-expert's S16.3 pass and have the PM merge any contradictions it finds into this dimension's conflict count.",
+     "rationale": "Out of scope here by design; only the union of within-dataset (this report) and cross-corpus (S16.3) gives the complete contradiction picture.",
+     "owner_handoff": "finance-data-expert (S16.3) + PM merge"
+    }
+   ]
+  }
+ }
+}

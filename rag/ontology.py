@@ -108,6 +108,21 @@ def _load_synonyms() -> dict[str, list[str]]:
 
 SYNONYMS: dict[str, list[str]] = _load_synonyms()
 
+# Synonyms for the real-data families onboarded on top of the synthetic corpus
+# (fund-fee, GLEIF entity register, CUAD/MAUD legal, jargon glossary). Kept HERE —
+# not in the synthetic generator's SYNONYMS — so the generator stays about synthetic
+# data only. Identity headers (e.g. ``expense_ratio``) already self-map via
+# ``_build_family_revmaps`` (``SYNONYMS.get(canon, [canon])``); we only add aliases
+# where a raw header differs from its canonical name.
+EXTRA_SYNONYMS: dict[str, list[str]] = {
+    # let the CFTC glossary (term/definition) and the slang map (slang/meaning) share
+    # one ``glossary`` family.
+    "term": ["term", "slang", "acronym", "abbreviation"],
+    "definition": ["definition", "meaning", "expansion"],
+}
+for _ek, _ev in EXTRA_SYNONYMS.items():
+    SYNONYMS.setdefault(_ek, _ev)
+
 # --------------------------------------------------------------------------- #
 # 2. Table families -> canonical field sets (from the generator builders)
 # --------------------------------------------------------------------------- #
@@ -141,14 +156,48 @@ FAMILY_FIELDS: dict[str, list[str]] = {
         "instrument_id", "ticker", "isin", "cusip", "figi", "asset_class", "sector",
         "primary_exchange", "currency", "issuer_lei",
     ],
+    # --- real-data families onboarded on the trading-floor corpus (2026-06-25) --- #
+    # SEC mutual-fund fee table (one row per fund share-class; fees are decimals).
+    "fund_fee": [
+        "fund_id", "fund_name", "share_class", "expense_ratio", "management_fee",
+        "distribution_12b1_fee", "other_expenses", "net_expense_ratio", "fee_waiver",
+        "expense_example_1yr", "max_sales_charge",
+    ],
+    # GLEIF LEI register (one row per legal entity).
+    "entity": [
+        "lei", "legal_name", "jurisdiction", "legal_form", "entity_status",
+        "registration_status", "headquarters_country", "legal_address_country",
+        "parent_lei", "registration_date", "next_renewal_date",
+    ],
+    # CUAD contract clauses (one row per contract x clause-category; clause_text free).
+    "legal_clause": [
+        "contract_id", "contract_title", "clause_category", "clause_text",
+        "governing_law",
+    ],
+    # MAUD merger-agreement deal points (one row per agreement x deal-point).
+    "deal_point": [
+        "agreement_id", "deal_point", "answer", "clause_text", "governing_law",
+    ],
+    # CFTC glossary + hand-authored slang map (term -> definition lexicon).
+    "glossary": [
+        "term", "definition", "source", "register",
+    ],
 }
 
 # Hint: sheet-name keywords -> family (tiebreaker only; header overlap dominates).
+# NB: matched as a substring of the normalized (alnum-only) sheet name, so e.g.
+# "cuad_clauses" -> "cuadclauses" matches both "cuad" and "clause".
 SHEET_NAME_HINTS = {
     "blotter": "blotter", "termsheet": "term_sheet", "term": "term_sheet",
     "position": "positions", "pnl": "positions", "counterpart": "counterparty",
     "isda": "counterparty", "csa": "counterparty", "instrument": "instrument",
     "static": "instrument",
+    # real-data families
+    "fundfee": "fund_fee", "fee": "fund_fee",
+    "entityregister": "entity", "gleif": "entity",
+    "cuad": "legal_clause", "clause": "legal_clause",
+    "maud": "deal_point", "dealpoint": "deal_point",
+    "glossary": "glossary", "cftc": "glossary", "slang": "glossary",
 }
 
 # --------------------------------------------------------------------------- #
@@ -157,14 +206,19 @@ SHEET_NAME_HINTS = {
 DATE_FIELDS = {
     "trade_date", "maturity_date", "effective_date", "agreement_date",
     "as_of_date", "trade_timestamp",
+    # entity register
+    "registration_date", "next_renewal_date",
 }
 NUMERIC_FIELDS = {
     "notional", "market_value", "threshold", "minimum_transfer_amount", "quantity",
     "price_or_rate", "fixed_rate", "coupon", "spread_bps", "dv01", "cs01", "delta",
     "unrealized_pnl", "realized_pnl", "independent_amount_pct",
+    # fund-fee table (all decimals except expense_example_1yr, which is USD dollars)
+    "expense_ratio", "management_fee", "distribution_12b1_fee", "other_expenses",
+    "net_expense_ratio", "fee_waiver", "expense_example_1yr", "max_sales_charge",
 }
 CURRENCY_FIELDS = {"currency", "base_currency"}
-FREE_TEXT_FIELDS = {"comments", "desk_commentary", "clause_text"}
+FREE_TEXT_FIELDS = {"comments", "desk_commentary", "clause_text", "definition"}
 
 # --------------------------------------------------------------------------- #
 # 4. Normalization + reverse synonym maps (family-aware)
@@ -282,14 +336,22 @@ STR_SCALAR_COLS = [
     "asset_class", "sector", "internal_rating", "country", "isin", "cusip",
     "instrument_id", "tenor", "ticker", "float_index", "company_name", "form", "fp",
     "tag", "uom",
+    # entity (GLEIF) + legal (CUAD/MAUD) categoricals (2026-06-25 real families)
+    "lei", "jurisdiction", "legal_form", "entity_status", "registration_status",
+    "headquarters_country", "clause_category", "deal_point",
 ]
 FLOAT_SCALAR_COLS = [
     "notional", "market_value", "price_or_rate", "fixed_rate", "spread_bps",
     "coupon", "quantity", "dv01", "threshold", "independent_amount_pct", "value_num",
+    # fund-fee numerics: decimals (uom=pure) except expense_example_1yr (USD dollars)
+    "expense_ratio", "management_fee", "net_expense_ratio", "distribution_12b1_fee",
+    "expense_example_1yr", "fee_waiver",
 ]
 # ISO-date string columns (lexical range filters work on 'YYYY-MM-DD').
 DATE_SCALAR_COLS = [
     "maturity_date", "effective_date", "trade_date", "as_of_date", "agreement_date",
+    # entity register (GLEIF) -- verified ISO 'YYYY-MM-DD', lexically sortable
+    "registration_date", "next_renewal_date",
 ]
 INT_SCALAR_COLS = ["maturity_year", "fy"]
 
@@ -297,6 +359,8 @@ INT_SCALAR_COLS = ["maturity_year", "fy"]
 SCALAR_INDEX_COLS = [
     "currency", "instrument", "status", "book", "governing_law", "table_family",
     "table_id", "notional", "maturity_date", "maturity_year", "isin",
+    # highest-value prefilters from the new real families (kept lean)
+    "expense_ratio", "entity_status", "jurisdiction", "clause_category",
 ]
 
 

@@ -67,7 +67,7 @@
   },
   "defects": [
     {
-      "item_id": ["qa-0006-lookup_cp_csa", "qa-0026-lookup_cp_netting", "qa-0030-lookup_cp_netting", "qa-0039-lookup_cp_csa", "qa-0047-lookup_cp_netting", "qa-0070-lookup_cp_csa", "qa-0085-lookup_cp_netting", "qa-0096-lookup_cp_csa", "qa-0102-lookup_cp_netting", "qa-0114-lookup_cp_csa", "qa-0140-lookup_cp_netting", "qa-0145-lookup_cp_csa"],
+      "item_id": ["qa-0009-lookup_cp_netting", "qa-0020-lookup_cp_netting", "qa-0032-lookup_cp_netting", "qa-0033-lookup_cp_csa", "qa-0064-lookup_cp_csa", "qa-0071-lookup_cp_netting", "qa-0075-lookup_cp_csa", "qa-0089-lookup_cp_csa", "qa-0103-lookup_cp_netting", "qa-0120-lookup_cp_csa", "qa-0125-lookup_cp_csa", "qa-0133-lookup_cp_netting"],
       "severity": "low",
       "defect_type": "format_inconsistency",
       "detail": "SET-LEVEL / cross-dimension advisory (NOT a per-item inconsistency). All 12 bool items have gold True (6 lookup_cp_csa + 6 lookup_cp_netting; every sampled source row carries token 'Y'). The corpus DOES contain negatives (csa_in_place: 9x 'N', netting: 3x 'N') but none were sampled, so the bool class is 100% positive. Each individual item is perfectly consistent (token Y -> gold True, uniform Y/N tokens), hence it is not counted in clean/high/medium/low. The hazard is a MEASUREMENT one: a constant 'Yes' predictor scores answer_score=1.0 on every bool item and bool balanced-accuracy is degenerate (only one class present). Borderline low/medium by the rubric (it biases the bool sub-metric) but graded low here because no answer is wrong/unscorable and the primary owner is the representativeness/coverage dimension, not consistency.",

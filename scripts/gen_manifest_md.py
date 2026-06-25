@@ -209,6 +209,70 @@ Built by `scripts/fetch_real_sample.py` from the public-domain SEC EDGAR Financi
 | `edgar_numeric_facts.xlsx` / `.csv` | {len(num_facts):,} | 10 | EDGAR `num` table slice: adsh, XBRL tag, version, ddate, qtrs, uom, segments, coreg, numeric value, footnote — joins to submissions by `adsh`. |
 """
 
+# --- real-data expansion families + mined QA datasets (onboarded 2026-06-25) ---
+# Added on top of the synthetic + EDGAR corpus; each is its own ontology family and
+# backs a per-dataset agentic-mined QA set under eval/qa/datasets/.
+EXPANSION = [
+    ("data/fund_fee/fund_fee_table.csv", "fund_fee", "Public domain (SEC)",
+     "SEC Mutual-Fund Prospectus Risk/Return Summary"),
+    ("data/gleif/entity_register.csv", "entity", "CC0",
+     "GLEIF LEI Golden Copy"),
+    ("data/cuad/legal_clause_table.csv", "legal_clause", "CC BY 4.0",
+     "CUAD — The Atticus Project"),
+    ("data/maud/deal_point_table.csv", "deal_point", "CC BY 4.0",
+     "MAUD — The Atticus Project"),
+    ("data/glossary/cftc_glossary.csv", "glossary", "Public domain (CFTC) + CC0",
+     "CFTC Glossary (+ hand-authored slang_map.csv)"),
+]
+exp_rows = []
+for rel, fam, lic, srcname in EXPANSION:
+    p = os.path.join(ROOT, rel)
+    if not os.path.exists(p):
+        continue
+    d = pd.read_csv(p)
+    dirname = os.path.basename(os.path.dirname(rel))
+    exp_rows.append(f"| `data/{dirname}` | {fam} | {len(d):,} | {d.shape[1]} | {lic} | {srcname} |")
+exp_md = "\n".join(exp_rows)
+
+qa_dir = os.path.join(ROOT, "eval", "qa", "datasets")
+qa_rows = []
+if os.path.isdir(qa_dir):
+    for fn in sorted(os.listdir(qa_dir)):
+        if fn.endswith(".jsonl"):
+            n = sum(1 for ln in open(os.path.join(qa_dir, fn)) if ln.strip())
+            qa_rows.append(f"| `{fn}` | {n} |")
+qa_md = "\n".join(qa_rows)
+
+if exp_rows:
+    md += f"""
+## Real-data expansion families (onboarded 2026-06-25)
+
+Five openly-licensed real datasets added on top of the synthetic + EDGAR corpus, each
+ingested as its own ontology family (`rag/ontology.py`) and used to agentic-mine a
+per-dataset QA set under `eval/qa/datasets/`. Gold answers are extracted **and
+re-verified from the rows**, never produced by the LLM (`python -m eval.qa.mine --verify`).
+
+| Dir | Family | Rows | Cols | License | Source |
+|---|---|---|---|---|---|
+{exp_md}
+
+**CC BY 4.0 attribution** — CUAD & MAUD © The Atticus Project, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). SEC (fund-fee) and CFTC (glossary) data
+are U.S.-government public domain; GLEIF LEI data is CC0; `slang_map.csv` is hand-authored
+CC0. See each `data/<dir>/README.md` for the canonical source URL + full license.
+
+## Mined QA datasets (`eval/qa/datasets/`)
+
+Agentic-mined with the local 8B (`llama3:latest`) via `scripts/mine_new_qa.sh`: the LLM
+proposes questions, the harness picks each row's unique anchor and reads/verifies the gold
+from the canonical row. Built with `eval/qa/mine.py` (separate from the templated
+`eval/qa/generate.py` path that produces the 150-item synthetic benchmark).
+
+| Dataset | Items |
+|---|---|
+{qa_md}
+"""
+
 open(OUT, "w").write(md)
 print(f"wrote {OUT}")
 print(f"synthetic: {n_wb} wb / {syn_sheets} sheets / {syn_rows} rows / {kb(syn_bytes)}")

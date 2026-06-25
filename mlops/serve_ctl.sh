@@ -18,7 +18,11 @@
 # node1's server reaches node1's OWN Ollama on localhost:11434 — no second tunnel.
 #
 # Knobs (env): NODE1 (default node1), SERVE_PORT (8000),
-#              TABCL_CHAT_MODEL (llama3:latest), REMOTE_REPO (~/TabCL).
+#              TABCL_CHAT_MODEL (llama3:latest), REMOTE_REPO (~/TabCL),
+#              SERVE_HOST (127.0.0.1) — uvicorn bind address on node1. The
+#              default keeps the locked localhost-only posture (reach via the SSH
+#              tunnel). Set SERVE_HOST=0.0.0.0 to expose the server on node1's LAN
+#              IP directly (NO AUTH — anyone who can reach node1 can query it).
 # =============================================================================
 set -uo pipefail
 
@@ -26,6 +30,7 @@ NODE1="${NODE1:-node1}"
 PORT="${SERVE_PORT:-8000}"
 CHAT_MODEL="${TABCL_CHAT_MODEL:-llama3:latest}"
 REMOTE_REPO="${REMOTE_REPO:-~/TabCL}"
+SERVE_HOST="${SERVE_HOST:-127.0.0.1}"   # uvicorn --host on node1; 0.0.0.0 = LAN-exposed
 PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RUNTIME_DIR="$PROJECT/.serve"          # distinct from .mlflow/ so both tunnels coexist
 CTL_SOCK="$RUNTIME_DIR/tunnel.sock"

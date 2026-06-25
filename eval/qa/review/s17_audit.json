@@ -1,0 +1,1279 @@
+{
+  "tiered_path": "/home/maxbrain/TabCL/eval/qa/dataset_tiered.jsonl",
+  "base_path": "/home/maxbrain/TabCL/eval/qa/dataset.jsonl",
+  "corpus_hash_recomputed": "85e1250b97c4b0b6",
+  "corpus_hash_expected": "85e1250b97c4b0b6",
+  "corpus_hash_ok": true,
+  "base_md5": "7fc324f0a6bcd3c4e801f166cf1aceb6",
+  "base_md5_expected": "7fc324f0a6bcd3c4e801f166cf1aceb6",
+  "base_md5_unchanged": true,
+  "n_tiered": 750,
+  "n_base": 150,
+  "checks": {
+    "n_records_eq_750": true,
+    "n_base_groups_eq_150": true,
+    "all_5_tiers_per_base": true,
+    "all_150_base_ids_present": true,
+    "corpus_hash_on_every_record": true,
+    "well_formed_eq_template_150": true,
+    "tiers1_4_gold_pinned_150": true,
+    "entity_anchor_verbatim_150": true,
+    "carry_metadata_pinned_150": true,
+    "unanswerable_all_absent_150": true,
+    "unanswerable_refusal_gold_150": true
+  },
+  "failures": [],
+  "counts": {
+    "well_formed_match": 150,
+    "gold_pinned": 150,
+    "anchor_ok": 150,
+    "carry_ok": 150,
+    "unanswerable_absent": 150,
+    "unanswerable_refusal": 150
+  },
+  "anchor_fail_examples": [],
+  "unanswerable_evidence": [
+    {
+      "id": "qa-0000-lookup_cp_ia--unanswerable",
+      "concept": "initial margin rate",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the initial margin rate for Belvedere Capital?"
+    },
+    {
+      "id": "qa-0001-lookup_blotter_currency--unanswerable",
+      "concept": "collateral currency",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the collateral currency for trade TRD-2026-001378?"
+    },
+    {
+      "id": "qa-0002-lookup_cp_threshold--unanswerable",
+      "concept": "haircut percentage",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the haircut percentage for Drachen Investment Bank?"
+    },
+    {
+      "id": "qa-0003-lookup_ts_law--unanswerable",
+      "concept": "arbitration venue",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the arbitration venue for term sheet 'TS-0065'?"
+    },
+    {
+      "id": "qa-0004-ft_blotter_comment--unanswerable",
+      "concept": "compliance memo",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the compliance memo associated with trade TRD-2026-001229?"
+    },
+    {
+      "id": "qa-0005-lookup_ins_figi--unanswerable",
+      "concept": "RIC code",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the RIC code for instrument 'INS-0053'?"
+    },
+    {
+      "id": "qa-0006-ft_cp_clause--unanswerable",
+      "concept": "Custodial Account terms",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What do the Custodial Account terms for Northgate Investment Bank say?"
+    },
+    {
+      "id": "qa-0007-lookup_blotter_maturity--unanswerable",
+      "concept": "novation date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the novation date for trade 'TRD-2025-000664'?"
+    },
+    {
+      "id": "qa-0008-lookup_pos_upnl--unanswerable",
+      "concept": "theta",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the theta of TS-0066 in the RATES book as of 2026-05-29?"
+    },
+    {
+      "id": "qa-0009-lookup_cp_netting--unanswerable",
+      "concept": "rehypothecation right",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the relevance of rehypothecation rights to Northgate Capital's financial operations?"
+    },
+    {
+      "id": "qa-0010-list_ins_by_sector_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL numbers for Sovereign bonds with a currency denomination of GBP?"
+    },
+    {
+      "id": "qa-0011-lookup_ts_effective--unanswerable",
+      "concept": "first reset date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the first reset date for 'TS-0201'?"
+    },
+    {
+      "id": "qa-0012-lookup_cp_agreement--unanswerable",
+      "concept": "novation date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the novation date for 'Onyx Holdings'?"
+    },
+    {
+      "id": "qa-0013-lookup_ins_cusip--unanswerable",
+      "concept": "WKN",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the WKN for 'INS-0053'?"
+    },
+    {
+      "id": "qa-0014-lookup_ts_spread--unanswerable",
+      "concept": "upfront fee",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What's the upfront fee for TS-0147?"
+    },
+    {
+      "id": "qa-0015-table_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, RIC code, and WKN for each FX instrument traded on XTSE?"
+    },
+    {
+      "id": "qa-0016-lookup_ts_notional--unanswerable",
+      "concept": "redemption amount",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What's the redemption amount for term sheet 'TS-0193'?"
+    },
+    {
+      "id": "qa-0017-lookup_ts_effective--unanswerable",
+      "concept": "first reset date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the first reset date for 'TS-0013'?"
+    },
+    {
+      "id": "qa-0018-list_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for RATES securities traded on XASX?"
+    },
+    {
+      "id": "qa-0019-table_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, RIC, and WKN for each RATES instrument traded on XTSE?"
+    },
+    {
+      "id": "qa-0020-lookup_cp_netting--unanswerable",
+      "concept": "rehypothecation right",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Does Helvetia Trading Ltd have a rehypothecation right?"
+    },
+    {
+      "id": "qa-0021-lookup_ts_notional--unanswerable",
+      "concept": "redemption amount",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What's the redemption amount for term sheet 'TS-0231'?"
+    },
+    {
+      "id": "qa-0022-lookup_ins_cusip--unanswerable",
+      "concept": "WKN",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the WKN for instrument 'INS-0051'?"
+    },
+    {
+      "id": "qa-0023-lookup_cp_agreement--unanswerable",
+      "concept": "novation date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the novation date for 'Halcyon Investment Bank'?"
+    },
+    {
+      "id": "qa-0024-lookup_ins_assetclass--unanswerable",
+      "concept": "GICS sub-industry",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the GICS sub-industry for 'INS-0075'?"
+    },
+    {
+      "id": "qa-0025-lookup_ts_spread--unanswerable",
+      "concept": "upfront fee",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What's the upfront fee for TS-0105?"
+    },
+    {
+      "id": "qa-0026-ft_blotter_comment--unanswerable",
+      "concept": "compliance memo",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the compliance memo associated with trade TRD-2025-000240?"
+    },
+    {
+      "id": "qa-0027-lookup_blotter_maturity--unanswerable",
+      "concept": "novation date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the novation date for 'TRD-2024-000083'?"
+    },
+    {
+      "id": "qa-0028-lookup_ts_effective--unanswerable",
+      "concept": "first reset date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What's the first reset date for term sheet 'TS-0049'?"
+    },
+    {
+      "id": "qa-0029-lookup_blotter_price--unanswerable",
+      "concept": "yield to maturity",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the yield to maturity for trade 'TRD-2024-001409'?"
+    },
+    {
+      "id": "qa-0030-ft_pos_commentary--unanswerable",
+      "concept": "risk manager sign-off",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the risk manager sign-off for 'TS-0082' in the 'CREDIT' book as of '2026-05-29'?"
+    },
+    {
+      "id": "qa-0031-lookup_ins_figi--unanswerable",
+      "concept": "RIC code",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the RIC code for instrument 'INS-0044'?"
+    },
+    {
+      "id": "qa-0032-lookup_cp_netting--unanswerable",
+      "concept": "rehypothecation right",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the treatment of rehypothecation rights in the financial instruments and positions held by Tanaka Holdings?"
+    },
+    {
+      "id": "qa-0033-lookup_cp_csa--unanswerable",
+      "concept": "Custodial Account",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Is there a custodial account setup for Halcyon Holdings?"
+    },
+    {
+      "id": "qa-0034-list_ins_by_sector_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for securities issued by 'Bank' with a currency denomination of 'EUR'?"
+    },
+    {
+      "id": "qa-0035-list_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for government bonds ('GOVT') traded on the Australian Securities Exchange ('XASX')?"
+    },
+    {
+      "id": "qa-0036-lookup_ts_notional--unanswerable",
+      "concept": "redemption amount",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the redemption amount for term sheet 'TS-0095'?"
+    },
+    {
+      "id": "qa-0037-lookup_blotter_price--unanswerable",
+      "concept": "yield to maturity",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the yield to maturity for trade 'TRD-2023-001059'?"
+    },
+    {
+      "id": "qa-0038-lookup_cp_ia--unanswerable",
+      "concept": "initial margin rate",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the initial margin rate for Northgate Capital?"
+    },
+    {
+      "id": "qa-0039-table_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, RIC, and WKN for all FX instruments traded on XASX?"
+    },
+    {
+      "id": "qa-0040-lookup_ts_fixed_rate--unanswerable",
+      "concept": "cap rate",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the cap rate for TS-0077?"
+    },
+    {
+      "id": "qa-0041-list_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for FX products traded on XASX?"
+    },
+    {
+      "id": "qa-0042-lookup_ts_maturity--unanswerable",
+      "concept": "first coupon date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the first coupon date for term sheet 'TS-0211'?"
+    },
+    {
+      "id": "qa-0043-lookup_ts_spread--unanswerable",
+      "concept": "upfront fee",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Can you tell me what the upfront fee is for term sheet TS-0199?"
+    },
+    {
+      "id": "qa-0044-lookup_blotter_counterparty--unanswerable",
+      "concept": "executing broker",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the executing broker for the trade 'TRD-2025-000253'?"
+    },
+    {
+      "id": "qa-0045-lookup_cp_isda--unanswerable",
+      "concept": "master confirmation version",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the master confirmation version for Halcyon Holdings?"
+    },
+    {
+      "id": "qa-0046-lookup_ts_maturity--unanswerable",
+      "concept": "first coupon date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the first coupon date for 'TS-0009'?"
+    },
+    {
+      "id": "qa-0047-lookup_cp_mta--unanswerable",
+      "concept": "rounding amount",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the rounding amount for Tanaka Holdings?"
+    },
+    {
+      "id": "qa-0048-lookup_ins_assetclass--unanswerable",
+      "concept": "GICS sub-industry",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the GICS sub-industry for 'INS-0044'?"
+    },
+    {
+      "id": "qa-0049-ft_blotter_comment--unanswerable",
+      "concept": "compliance memo",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the compliance memo associated with the trade TRD-2025-000879?"
+    },
+    {
+      "id": "qa-0050-lookup_ts_maturity--unanswerable",
+      "concept": "first coupon date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the first coupon date for 'TS-0122'?"
+    },
+    {
+      "id": "qa-0051-lookup_ts_maturity--unanswerable",
+      "concept": "first coupon date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the first coupon date for term sheet 'TS-0174'?"
+    },
+    {
+      "id": "qa-0052-lookup_cp_mta--unanswerable",
+      "concept": "rounding amount",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the rounding amount for Meridian Securities?"
+    },
+    {
+      "id": "qa-0053-lookup_pos_mv--unanswerable",
+      "concept": "gamma",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the gamma of TS-0026 in the GOVT book as of 2026-03-31?"
+    },
+    {
+      "id": "qa-0054-table_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, RIC, and WKN codes for all CREDIT instruments listed on XNAS?"
+    },
+    {
+      "id": "qa-0055-table_ts_by_product_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, capitalization rates, and first coupon dates for all BASIS_SWAP term sheets denominated in EUR?"
+    },
+    {
+      "id": "qa-0056-table_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, RIC, and WKN for all RATES instruments traded on XASX?"
+    },
+    {
+      "id": "qa-0057-lookup_blotter_price--unanswerable",
+      "concept": "yield to maturity",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the yield to maturity for trade 'TRD-2023-000087'?"
+    },
+    {
+      "id": "qa-0058-ft_cp_clause--unanswerable",
+      "concept": "Custodial Account terms",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the specific details and requirements outlined in the Custodial Account terms for Tanaka Holdings?"
+    },
+    {
+      "id": "qa-0059-lookup_cp_sector--unanswerable",
+      "concept": "credit rating outlook",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the current credit rating outlook for Cavendish Investment Bank?"
+    },
+    {
+      "id": "qa-0060-ft_pos_commentary--unanswerable",
+      "concept": "risk manager sign-off",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the risk manager sign-off for TS-0138 in the RATES book on 2026-05-29?"
+    },
+    {
+      "id": "qa-0061-lookup_ts_effective--unanswerable",
+      "concept": "first reset date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the first reset date for term sheet 'TS-0011'?"
+    },
+    {
+      "id": "qa-0062-lookup_blotter_notional--unanswerable",
+      "concept": "accrued interest",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What's the accrued interest on this trade, TRD-2023-000473?"
+    },
+    {
+      "id": "qa-0063-list_blotter_by_book_cpty_date--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for trades executed by RATES with Drachen Investment Bank on 2023-04-10?"
+    },
+    {
+      "id": "qa-0064-lookup_cp_csa--unanswerable",
+      "concept": "Custodial Account",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Does Halcyon Investment Bank maintain a custodial account?"
+    },
+    {
+      "id": "qa-0065-list_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for Government bonds ('GOVT') listed on the London Stock Exchange ('XLON')?"
+    },
+    {
+      "id": "qa-0066-lookup_cp_threshold--unanswerable",
+      "concept": "haircut percentage",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the haircut percentage for Granite Investment Bank?"
+    },
+    {
+      "id": "qa-0067-list_ins_by_sector_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for Pension Fund instruments that have a currency denomination of JPY?"
+    },
+    {
+      "id": "qa-0068-lookup_ts_payfreq--unanswerable",
+      "concept": "compounding method",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the compounding method used in term sheet 'TS-0229'?"
+    },
+    {
+      "id": "qa-0069-lookup_cp_mta--unanswerable",
+      "concept": "rounding amount",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the rounding convention used by Halcyon Holdings when it comes to rounding amounts?"
+    },
+    {
+      "id": "qa-0070-lookup_ts_fixed_rate--unanswerable",
+      "concept": "cap rate",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the cap rate for TS-0094?"
+    },
+    {
+      "id": "qa-0071-lookup_cp_netting--unanswerable",
+      "concept": "rehypothecation right",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Does Kestrel Securities have a rehypothecation right?"
+    },
+    {
+      "id": "qa-0072-list_ins_by_sector_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for all securities with a type of 'Insurer' and currency of 'CAD'?"
+    },
+    {
+      "id": "qa-0073-lookup_cp_threshold--unanswerable",
+      "concept": "haircut percentage",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the haircut percentage for 'Northgate Investment Bank'?"
+    },
+    {
+      "id": "qa-0074-lookup_ins_exchange--unanswerable",
+      "concept": "settlement depository",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the settlement depository for instrument INS-0077?"
+    },
+    {
+      "id": "qa-0075-lookup_cp_csa--unanswerable",
+      "concept": "Custodial Account",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Is a custodial account available from Meridian Securities?"
+    },
+    {
+      "id": "qa-0076-table_ts_by_product_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, cap rate, and first coupon dates for all CDS term sheets denominated in CAD?"
+    },
+    {
+      "id": "qa-0077-lookup_ts_notional--unanswerable",
+      "concept": "redemption amount",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the redemption amount for term sheet 'TS-0138'?"
+    },
+    {
+      "id": "qa-0078-lookup_pos_qty--unanswerable",
+      "concept": "convexity",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the convexity of 'TS-0237' in the 'GOVT' portfolio as of '2026-03-31'?"
+    },
+    {
+      "id": "qa-0079-lookup_pos_qty--unanswerable",
+      "concept": "convexity",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the convexity of 'TS-0107' in the 'GOVT' book as of '2026-06-19'?"
+    },
+    {
+      "id": "qa-0080-lookup_cp_agreement--unanswerable",
+      "concept": "novation date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the novation date for 'Cavendish Investment Bank'?"
+    },
+    {
+      "id": "qa-0081-list_ts_by_product_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for all FIXED_BOND instruments with currency AUD?"
+    },
+    {
+      "id": "qa-0082-lookup_ins_isin--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the SEDOL for instrument 'INS-0029'?"
+    },
+    {
+      "id": "qa-0083-ft_blotter_comment--unanswerable",
+      "concept": "compliance memo",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the compliance memo associated with trade TRD-2025-000245?"
+    },
+    {
+      "id": "qa-0084-lookup_pos_upnl--unanswerable",
+      "concept": "theta",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the value of theta for entity 'TS-0156' in the 'RATES' book as of date '2026-06-19'?"
+    },
+    {
+      "id": "qa-0085-list_blotter_by_book_cpty_date--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for all trades executed by 'EQ' against 'Albion Investment Bank' on '2024-07-22'?"
+    },
+    {
+      "id": "qa-0086-lookup_ins_ticker--unanswerable",
+      "concept": "RIC code",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the RIC code for instrument 'INS-0114'?"
+    },
+    {
+      "id": "qa-0087-lookup_cp_sector--unanswerable",
+      "concept": "credit rating outlook",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the current credit rating outlook for 'Halcyon Investment Bank'?"
+    },
+    {
+      "id": "qa-0088-list_ts_by_law_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for term sheets that are denominated in AUD and governed by 'New York law'?"
+    },
+    {
+      "id": "qa-0089-lookup_cp_csa--unanswerable",
+      "concept": "Custodial Account",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Does Aurora Asset Mgmt have a Custodial Account in place?"
+    },
+    {
+      "id": "qa-0090-lookup_blotter_maturity--unanswerable",
+      "concept": "novation date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the novation date for 'TRD-2023-001581'?"
+    },
+    {
+      "id": "qa-0091-lookup_cp_ia--unanswerable",
+      "concept": "initial margin rate",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the initial margin rate for Albion Investment Bank?"
+    },
+    {
+      "id": "qa-0092-lookup_blotter_maturity--unanswerable",
+      "concept": "novation date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the novation date for trade 'TRD-2023-000955'?"
+    },
+    {
+      "id": "qa-0093-lookup_cp_country--unanswerable",
+      "concept": "tax residency",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the tax residency of Brunswick Bank?"
+    },
+    {
+      "id": "qa-0094-list_ins_by_sector_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL numbers for securities managed by 'Asset Manager' that have a currency denomination of 'USD'?"
+    },
+    {
+      "id": "qa-0095-lookup_blotter_status--unanswerable",
+      "concept": "clearing venue",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the clearing venue for trade 'TRD-2024-000196'?"
+    },
+    {
+      "id": "qa-0096-lookup_ins_assetclass--unanswerable",
+      "concept": "GICS sub-industry",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the GICS sub-industry for 'INS-0050'?"
+    },
+    {
+      "id": "qa-0097-lookup_ins_isin--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the SEDOL for instrument 'INS-0102'?"
+    },
+    {
+      "id": "qa-0098-lookup_ts_maturity--unanswerable",
+      "concept": "first coupon date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the first coupon date for term sheet 'TS-0030'?"
+    },
+    {
+      "id": "qa-0099-lookup_pos_mv--unanswerable",
+      "concept": "gamma",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the gamma of TS-0169 in the GOVT book as of 2026-06-19?"
+    },
+    {
+      "id": "qa-0100-lookup_pos_mv--unanswerable",
+      "concept": "gamma",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the gamma of TS-0210 in the RATES book as of 2026-05-29?"
+    },
+    {
+      "id": "qa-0101-lookup_cp_country--unanswerable",
+      "concept": "tax residency",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the tax residency of 'Lyonnaise Funds plc'?"
+    },
+    {
+      "id": "qa-0102-lookup_ins_ticker--unanswerable",
+      "concept": "RIC code",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the RIC code for instrument 'INS-0089'?"
+    },
+    {
+      "id": "qa-0103-lookup_cp_netting--unanswerable",
+      "concept": "rehypothecation right",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Does Albion Investment Bank have a rehypothecation right?"
+    },
+    {
+      "id": "qa-0104-list_blotter_by_book_cpty_date--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs associated with trades executed by RATES against Kestrel Bank on 2025-09-03?"
+    },
+    {
+      "id": "qa-0105-list_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for CREDIT securities traded on the XNAS exchange?"
+    },
+    {
+      "id": "qa-0106-lookup_blotter_notional--unanswerable",
+      "concept": "accrued interest",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What's the accrued interest on this trade, TRD-2026-001220?"
+    },
+    {
+      "id": "qa-0107-lookup_blotter_notional--unanswerable",
+      "concept": "accrued interest",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What's the accrued interest on trade TRD-2023-001856?"
+    },
+    {
+      "id": "qa-0108-list_ts_by_product_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for all BASIS_SWAP instruments with a denomination currency of GBP?"
+    },
+    {
+      "id": "qa-0109-lookup_ts_payfreq--unanswerable",
+      "concept": "compounding method",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the compounding method used in term sheet 'TS-0094'?"
+    },
+    {
+      "id": "qa-0110-lookup_blotter_notional--unanswerable",
+      "concept": "accrued interest",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What's the accrued interest on this trade, TRD-2024-000135?"
+    },
+    {
+      "id": "qa-0111-lookup_pos_mv--unanswerable",
+      "concept": "gamma",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the gamma of 'TS-0156' in the 'RATES' book as of '2026-06-19'?"
+    },
+    {
+      "id": "qa-0112-lookup_ts_effective--unanswerable",
+      "concept": "first reset date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the first reset date for term sheet 'TS-0039'?"
+    },
+    {
+      "id": "qa-0113-lookup_pos_upnl--unanswerable",
+      "concept": "theta",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the theta of TS-0217 in the RATES book as of 2026-06-19?"
+    },
+    {
+      "id": "qa-0114-lookup_blotter_counterparty--unanswerable",
+      "concept": "executing broker",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the executing broker for trade 'TRD-2025-000723'?"
+    },
+    {
+      "id": "qa-0115-lookup_ts_law--unanswerable",
+      "concept": "arbitration venue",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the arbitration venue for term sheet 'TS-0240'?"
+    },
+    {
+      "id": "qa-0116-ft_pos_commentary--unanswerable",
+      "concept": "risk manager sign-off",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the risk manager sign-off for 'TS-0126' in the 'GOVT' book as of '2026-05-29'?"
+    },
+    {
+      "id": "qa-0117-list_ins_by_sector_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for securities issued by 'Bank' with a currency denomination of 'GBP'?"
+    },
+    {
+      "id": "qa-0118-list_blotter_by_book_cpty_date--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for all trades executed by GOVT with Tanaka Funds plc on 2023-09-13?"
+    },
+    {
+      "id": "qa-0119-lookup_ts_fixed_rate--unanswerable",
+      "concept": "cap rate",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the cap rate for TS-0047?"
+    },
+    {
+      "id": "qa-0120-lookup_cp_csa--unanswerable",
+      "concept": "Custodial Account",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Is there a custodial account in place for Belvedere Capital?"
+    },
+    {
+      "id": "qa-0121-lookup_blotter_currency--unanswerable",
+      "concept": "collateral currency",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the collateral currency for trade TRD-2024-000634?"
+    },
+    {
+      "id": "qa-0122-lookup_ins_exchange--unanswerable",
+      "concept": "settlement depository",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the settlement depository for instrument 'INS-0060'?"
+    },
+    {
+      "id": "qa-0123-lookup_blotter_price--unanswerable",
+      "concept": "yield to maturity",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the yield to maturity for trade 'TRD-2024-001178'?"
+    },
+    {
+      "id": "qa-0124-list_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for all CREDIT securities traded on the XTSE market?"
+    },
+    {
+      "id": "qa-0125-lookup_cp_csa--unanswerable",
+      "concept": "Custodial Account",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Does Albion Investment Bank maintain a custodial account?"
+    },
+    {
+      "id": "qa-0126-lookup_cp_agreement--unanswerable",
+      "concept": "novation date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the novation date for 'Granite Investment Bank'?"
+    },
+    {
+      "id": "qa-0127-lookup_cp_agreement--unanswerable",
+      "concept": "novation date",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the novation date for 'Westbridge Advisors'?"
+    },
+    {
+      "id": "qa-0128-lookup_pos_upnl--unanswerable",
+      "concept": "theta",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the theta of TS-0105 in the RATES book as of 2026-06-19?"
+    },
+    {
+      "id": "qa-0129-lookup_cp_mta--unanswerable",
+      "concept": "rounding amount",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the rounding convention used by Northgate Capital when it comes to rounding amounts?"
+    },
+    {
+      "id": "qa-0130-lookup_ts_law--unanswerable",
+      "concept": "arbitration venue",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the arbitration venue for term sheet 'TS-0172'?"
+    },
+    {
+      "id": "qa-0131-lookup_cp_ia--unanswerable",
+      "concept": "initial margin rate",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the initial margin rate for Lyonnaise Funds plc?"
+    },
+    {
+      "id": "qa-0132-table_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "For all GOVT instruments on XLON, give the SEDOL, RIC code and WKN of each."
+    },
+    {
+      "id": "qa-0133-lookup_cp_netting--unanswerable",
+      "concept": "rehypothecation right",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "Does Halcyon Investment Bank have a rehypothecation right?"
+    },
+    {
+      "id": "qa-0134-ft_pos_commentary--unanswerable",
+      "concept": "risk manager sign-off",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the risk manager sign-off recorded for 'TS-0033' in the 'GOVT' book as of '2026-05-29'?"
+    },
+    {
+      "id": "qa-0135-ft_cp_clause--unanswerable",
+      "concept": "Custodial Account terms",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What do the Custodial Account terms for Aurora Asset Mgmt say?"
+    },
+    {
+      "id": "qa-0136-list_blotter_by_book_cpty_date--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for trades executed by RATES against Solstice Funds plc on 2023-04-14?"
+    },
+    {
+      "id": "qa-0137-lookup_pos_qty--unanswerable",
+      "concept": "convexity",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the convexity of 'TS-0140' in the 'CREDIT' portfolio as of '2026-03-31'?"
+    },
+    {
+      "id": "qa-0138-table_ts_by_product_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, cap rate, and first coupon dates for all BASIS_SWAP term sheets denominated in GBP?"
+    },
+    {
+      "id": "qa-0139-list_blotter_by_book_cpty_date--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for all trades executed by CREDIT with counterparties matching 'Albion Investment Bank' and settled on '2023-01-16'?"
+    },
+    {
+      "id": "qa-0140-lookup_blotter_status--unanswerable",
+      "concept": "clearing venue",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the clearing venue for the trade 'TRD-2024-002003'?"
+    },
+    {
+      "id": "qa-0141-table_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, RIC code, and WKN for each GOVT instrument traded on XASX?"
+    },
+    {
+      "id": "qa-0142-lookup_cp_isda--unanswerable",
+      "concept": "master confirmation version",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the master confirmation version for Drachen Investment Bank?"
+    },
+    {
+      "id": "qa-0143-ft_cp_clause--unanswerable",
+      "concept": "Custodial Account terms",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What do the Custodial Account terms for Solstice Investment Bank say?"
+    },
+    {
+      "id": "qa-0144-list_ts_by_product_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for all CDS term sheets with a currency attribute equal to 'CAD' and an instrument type attribute equal to 'CDS'?"
+    },
+    {
+      "id": "qa-0145-table_ins_by_assetclass_exch--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, RIC, and WKN codes for all EQUITY instruments traded on XTKS?"
+    },
+    {
+      "id": "qa-0146-table_ts_by_product_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOL, capitalization rates, and first coupon dates for all FIXED_BOND instruments denominated in AUD?"
+    },
+    {
+      "id": "qa-0147-list_ts_by_product_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What are the SEDOLs for all FRN term sheets with a currency attribute equal to 'CHF'?"
+    },
+    {
+      "id": "qa-0148-list_ts_by_product_ccy--unanswerable",
+      "concept": "SEDOL",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "List the SEDOLs of all BASIS_SWAP term sheets denominated in EUR."
+    },
+    {
+      "id": "qa-0149-lookup_pos_qty--unanswerable",
+      "concept": "convexity",
+      "absent": true,
+      "why": "absent (grep + synonym verified)",
+      "question": "What is the convexity of 'TS-0222' in the 'RATES' book as of '2026-05-29'?"
+    }
+  ],
+  "phrasing_source": {
+    "lazy:fallback": 24,
+    "lazy:llm": 126,
+    "unanswerable:fallback": 8,
+    "unanswerable:llm": 142,
+    "vague:fallback": 29,
+    "vague:llm": 121
+  },
+  "hint_modes": {
+    "expanded": 38,
+    "none": 112
+  },
+  "example_sidebyside": {
+    "base_id": "qa-0033-lookup_cp_csa",
+    "tiers": {
+      "hinted": "Is a Credit Support Annex (CSA) in place for Halcyon Holdings?",
+      "well_formed": "Is a CSA in place for Halcyon Holdings?",
+      "vague": "is there a csa for Halcyon Holdings?",
+      "lazy": "csa 4 Halcyon Holdings?",
+      "unanswerable": "Is there a custodial account setup for Halcyon Holdings?"
+    },
+    "unanswerable_concept": "Custodial Account",
+    "gold_answer_base": true
+  },
+  "llm_spotcheck": {
+    "vague": {
+      "yes": 15,
+      "n": 15,
+      "items": [
+        {
+          "id": "qa-0133-lookup_cp_netting--vague",
+          "q": "does Halcyon Investment Bank do close out netting?",
+          "ok": true
+        },
+        {
+          "id": "qa-0106-lookup_blotter_notional--vague",
+          "q": "what's the size of TRD-2026-001220?",
+          "ok": true
+        },
+        {
+          "id": "qa-0077-lookup_ts_notional--vague",
+          "q": "what's the notional for TS-0138?",
+          "ok": true
+        },
+        {
+          "id": "qa-0093-lookup_cp_country--vague",
+          "q": "where is Brunswick Bank from?",
+          "ok": true
+        },
+        {
+          "id": "qa-0074-lookup_ins_exchange--vague",
+          "q": "what's the mic for INS-0077?",
+          "ok": true
+        },
+        {
+          "id": "qa-0044-lookup_blotter_counterparty--vague",
+          "q": "Who is the counterparty on TRD-2025-000253?",
+          "ok": true
+        },
+        {
+          "id": "qa-0138-table_ts_by_product_ccy--vague",
+          "q": "For all BASIS_SWAP term sheets in GBP, give the instrument ID, rate and maturity date of each.",
+          "ok": true
+        },
+        {
+          "id": "qa-0071-lookup_cp_netting--vague",
+          "q": "does netting apply for Kestrel Securities?",
+          "ok": true
+        },
+        {
+          "id": "qa-0028-lookup_ts_effective--vague",
+          "q": "what's the effective date of TS-0049?",
+          "ok": true
+        },
+        {
+          "id": "qa-0006-ft_cp_clause--vague",
+          "q": "what does the csa say at Northgate Investment Bank?",
+          "ok": true
+        },
+        {
+          "id": "qa-0063-list_blotter_by_book_cpty_date--vague",
+          "q": "List the IDs booked in RATES facing Drachen Investment Bank on 2023-04-10.",
+          "ok": true
+        },
+        {
+          "id": "qa-0098-lookup_ts_maturity--vague",
+          "q": "what's the mat date for TS-0030?",
+          "ok": true
+        },
+        {
+          "id": "qa-0107-lookup_blotter_notional--vague",
+          "q": "what's the size of TRD-2023-001856?",
+          "ok": true
+        },
+        {
+          "id": "qa-0064-lookup_cp_csa--vague",
+          "q": "is there a csa for Halcyon Investment Bank?",
+          "ok": true
+        },
+        {
+          "id": "qa-0128-lookup_pos_upnl--vague",
+          "q": "what's the pnl for TS-0105 on RATES book as of 2026-06-19?",
+          "ok": true
+        }
+      ],
+      "yes_rate": 1.0
+    },
+    "lazy": {
+      "yes": 13,
+      "n": 15,
+      "items": [
+        {
+          "id": "qa-0081-list_ts_by_product_ccy--lazy",
+          "q": "get FIXED_BOND AUD ids pls",
+          "ok": false
+        },
+        {
+          "id": "qa-0102-lookup_ins_ticker--lazy",
+          "q": "whts tckr of INS-0089",
+          "ok": true
+        },
+        {
+          "id": "qa-0035-list_ins_by_assetclass_exch--lazy",
+          "q": "wht r the tckrs 4 GOVT ins on XASX?",
+          "ok": true
+        },
+        {
+          "id": "qa-0015-table_ins_by_assetclass_exch--lazy",
+          "q": "XTSE FX ids pls",
+          "ok": false
+        },
+        {
+          "id": "qa-0132-table_ins_by_assetclass_exch--lazy",
+          "q": "for all GOVT instruments on XLON, wts instrument id, isin & ticker pls?",
+          "ok": true
+        },
+        {
+          "id": "qa-0050-lookup_ts_maturity--lazy",
+          "q": "whats matdate on TS-0122?",
+          "ok": true
+        },
+        {
+          "id": "qa-0038-lookup_cp_ia--lazy",
+          "q": "whats indpnt amt perc applis 2 Northgate Capital?",
+          "ok": true
+        },
+        {
+          "id": "qa-0053-lookup_pos_mv--lazy",
+          "q": "whats TS-0026 market val GOVT book 2026-03-31",
+          "ok": true
+        },
+        {
+          "id": "qa-0042-lookup_ts_maturity--lazy",
+          "q": "whts mat date of TS-0211?",
+          "ok": true
+        },
+        {
+          "id": "qa-0069-lookup_cp_mta--lazy",
+          "q": "what's min tx amt 4 Halcyon Holdings?",
+          "ok": true
+        },
+        {
+          "id": "qa-0131-lookup_cp_ia--lazy",
+          "q": "wht indie amt prcnt appls 2 Lyonnaise Funds plc?",
+          "ok": true
+        },
+        {
+          "id": "qa-0112-lookup_ts_effective--lazy",
+          "q": "whats TS-0039 eff dt",
+          "ok": true
+        },
+        {
+          "id": "qa-0091-lookup_cp_ia--lazy",
+          "q": "wht indpndnt amt prcnt applis 2 Albion Investment Bank",
+          "ok": true
+        },
+        {
+          "id": "qa-0134-ft_pos_commentary--lazy",
+          "q": "whats desk comm recorded for TS-0033 in GOVT book as of 2026-05-29?",
+          "ok": true
+        },
+        {
+          "id": "qa-0008-lookup_pos_upnl--lazy",
+          "q": "whts unrealized pnl of TS-0066 in RATES book as of 2026-05-29?",
+          "ok": true
+        }
+      ],
+      "yes_rate": 0.867
+    }
+  },
+  "all_core_checks_pass": true,
+  "n_failures": 0
+}

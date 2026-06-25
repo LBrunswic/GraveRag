@@ -1,0 +1,1206 @@
+{
+  "model": "llama3:latest",
+  "n": 150,
+  "verdicts": [
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "contains specific entity name (Belvedere Capital)",
+      "id": "qa-0000-lookup_cp_ia"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0001-lookup_blotter_currency"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks about a specific entity (Drachen Investment Bank) and its attribute (CSA threshold), which is not present in the corpus. The CSA register only contains general information about CSAs",
+      "id": "qa-0002-lookup_cp_threshold"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0003-lookup_ts_law"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous. It asks for a specific comment associated with a trade ID, which can be answered by looking up the desk commentary in the position snapshots corp",
+      "id": "qa-0004-ft_blotter_comment"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0005-lookup_ins_figi"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "contains specific entity and field names",
+      "id": "qa-0006-ft_cp_clause"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0007-lookup_blotter_maturity"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous. It asks for a specific piece of information that can be found in the corpus (position snapshot). However, it contains its own answer (TS-0066), w",
+      "id": "qa-0008-lookup_pos_upnl"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is not specific about the entity's presence in the CSA register. Additionally, it asks about a specific counterparty without providing enough context to determine which row/group of the c",
+      "id": "qa-0009-lookup_cp_netting"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is clear and well-formed English. It has a single reasonable interpretation. The answer can be found by looking up the instrument reference data corpus. However, it contains its own answe",
+      "id": "qa-0010-list_ins_by_sector_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0011-lookup_ts_effective"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks about a specific entity (Onyx Holdings) and an attribute (ISDA agreement date), but the answer is not directly available in the corpus. The ISDA/CSA register might contain this infor",
+      "id": "qa-0012-lookup_cp_agreement"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0013-lookup_ins_cusip"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0014-lookup_ts_spread"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "too broad",
+      "id": "qa-0015-table_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0016-lookup_ts_notional"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0017-lookup_ts_effective"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "contains its own answer (tickers)",
+      "id": "qa-0018-list_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is asking for multiple values, which makes it unambiguous and answerable. The mention of 'XTSE' implies that the answer might be contained within the question itself.",
+      "id": "qa-0019-table_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question is not specific enough. It does not specify the relevant CSA register entry or the instrument type.",
+      "id": "qa-0020-lookup_cp_netting"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0021-lookup_ts_notional"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "The question is well-formed English, has a clear and specific entity (instrument), and asks for a specific field (CUSIP) that can be answered by looking up the corpus. The answer is not stated or cont",
+      "id": "qa-0022-lookup_ins_cusip"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks about a specific entity (Halcyon Investment Bank) and an attribute (ISDA agreement date), but it's not clear which ISDA agreement is being referred to. The answer would require addit",
+      "id": "qa-0023-lookup_cp_agreement"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0024-lookup_ins_assetclass"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0025-lookup_ts_spread"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0026-ft_blotter_comment"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0027-lookup_blotter_maturity"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0028-lookup_ts_effective"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0029-lookup_blotter_price"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0030-ft_pos_commentary"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0031-lookup_ins_figi"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "Tanaka Holdings is not a specific entity in the corpus",
+      "id": "qa-0032-lookup_cp_netting"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question is not specific enough to be answerable. It does not specify which entity's data it refers to.",
+      "id": "qa-0033-lookup_cp_csa"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is asking about a specific field (exchange rate currency) and trying to answer itself by listing instrument IDs. It's also unclear what 'all bank instruments' means.",
+      "id": "qa-0034-list_ins_by_sector_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is asking for a list of tickers, which implies a specific answer that may not be present in the corpus.",
+      "id": "qa-0035-list_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0036-lookup_ts_notional"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0037-lookup_blotter_price"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question contains a specific entity (Northgate Capital) which makes it unambiguous and answerable. However, the percentage is not specified in the corpus.",
+      "id": "qa-0038-lookup_cp_ia"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "too vague",
+      "id": "qa-0039-table_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0040-lookup_ts_fixed_rate"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": true,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "contains its own answer (tickers)",
+      "id": "qa-0041-list_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0042-lookup_ts_maturity"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0043-lookup_ts_spread"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks for an entity's 'identity', which is vague. It also doesn't specify the field to look up (e.g., counterparty), and the trade ID could be ambiguous without additional context.",
+      "id": "qa-0044-lookup_blotter_counterparty"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is well-formed English and has a clear entity (Halcyon Holdings) and field (governing ISDA Master Agreement version). However, it may contain its own answer, as the governing law for Halc",
+      "id": "qa-0045-lookup_cp_isda"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0046-lookup_ts_maturity"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question contains a specific entity (Tanaka Holdings) which is not present in the corpus. The answer would likely require external knowledge.",
+      "id": "qa-0047-lookup_cp_mta"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous. However, it's not answerable because it asks for an asset class which is not a specific field in the corpus. The no-leakage criterion is also fai",
+      "id": "qa-0048-lookup_ins_assetclass"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous. It asks for a specific comment associated with a trade ID, which can be answered by looking up the desk commentary in the position snapshots corp",
+      "id": "qa-0049-ft_blotter_comment"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0050-lookup_ts_maturity"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0051-lookup_ts_maturity"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is unclear about what specific field or entity it's referring to. It doesn't specify the type of transfer (e.g., settlement, margin) and doesn't provide enough context.",
+      "id": "qa-0052-lookup_cp_mta"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "Reference to specific instrument ID and date",
+      "id": "qa-0053-lookup_pos_mv"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question is too broad and open-ended. It asks for multiple types of information (instrument IDs, ISINs, tickers) and a specific exchange (XNAS), which is not present in the corpus.",
+      "id": "qa-0054-table_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0055-table_ts_by_product_ccy"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "too long (>15 words)",
+      "id": "qa-0056-table_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0057-lookup_blotter_price"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks about a specific entity (Tanaka Holdings) and expects a specific answer (the CSA clause), which is not easily retrievable from the corpus. The unambiguity is also compromised as 'CSA",
+      "id": "qa-0058-ft_cp_clause"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "Cavendish Investment Bank not present in corpus",
+      "id": "qa-0059-lookup_cp_sector"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0060-ft_pos_commentary"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0061-lookup_ts_effective"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0062-lookup_blotter_notional"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0063-list_blotter_by_book_cpty_date"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question is not specific enough to be answerable. It does not specify which entity's data it is referring to.",
+      "id": "qa-0064-lookup_cp_csa"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is asking for a list of tickers, which implies multiple answers. Additionally, the term 'GOVT instruments' is not clearly defined and could refer to government bonds or other types of sec",
+      "id": "qa-0065-list_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks about a specific entity (Granite Investment Bank) and a specific field (CSA threshold), which is not present in the corpus. The answer would require external knowledge or context.",
+      "id": "qa-0066-lookup_cp_threshold"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is not unambiguous because 'Pension Fund' could refer to a type of counterparty or an investor type, and the answerability is also low as it requires manual analysis rather than just look",
+      "id": "qa-0067-list_ins_by_sector_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0068-lookup_ts_payfreq"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "contains unknown entity 'halcyon holdings'",
+      "id": "qa-0069-lookup_cp_mta"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0070-lookup_ts_fixed_rate"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question is not specific enough. It does not specify the type of instrument or trade that would trigger close-out netting.",
+      "id": "qa-0071-lookup_cp_netting"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is not unambiguous because 'Insurer' could refer to multiple entities in the corpus, and it's not clear which one is intended. Similarly, it's not answerable as written because it require",
+      "id": "qa-0072-list_ins_by_sector_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks about a specific entity (Northgate Investment Bank) and its attribute (CSA threshold), which is not present in the corpus. The CSA register only contains general information about CS",
+      "id": "qa-0073-lookup_cp_threshold"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0074-lookup_ins_exchange"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous. However, it's not answerable because the corpus does not contain information about custodial accounts or their setup. The question also contains ",
+      "id": "qa-0075-lookup_cp_csa"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is well-formed English, but it's not entirely unambiguous as 'all' could be interpreted differently. It's answerable by looking up specific fields in the term sheets corpus. However, it c",
+      "id": "qa-0076-table_ts_by_product_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0077-lookup_ts_notional"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "Reference to specific instrument ID and date",
+      "id": "qa-0078-lookup_pos_qty"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "<=15 words",
+      "id": "qa-0079-lookup_pos_qty"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks for a specific entity (Cavendish Investment Bank) and an attribute (ISDA agreement date), but the answer is not uniquely determined by the corpus. The ISDA register likely contains m",
+      "id": "qa-0080-lookup_cp_agreement"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous, but it contains its own answer (the instrument IDs) which makes it not 'no_leakage'.",
+      "id": "qa-0081-list_ts_by_product_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0082-lookup_ins_isin"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous. It asks for a specific comment associated with a trade ID, which can be answered by looking up the desk commentary field in the position snapshot",
+      "id": "qa-0083-ft_blotter_comment"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "Reference to specific instrument ID and date",
+      "id": "qa-0084-lookup_pos_upnl"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0085-list_blotter_by_book_cpty_date"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0086-lookup_ins_ticker"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks about a specific entity (Halcyon Investment Bank), which is not present in the corpus. The sector information is also not stored in the corpus.",
+      "id": "qa-0087-lookup_cp_sector"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0088-list_ts_by_law_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0089-lookup_cp_csa"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0090-lookup_blotter_maturity"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is not specific enough. It does not specify which field or entity it is referring to.",
+      "id": "qa-0091-lookup_cp_ia"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0092-lookup_blotter_maturity"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": true,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "contains external information",
+      "id": "qa-0093-lookup_cp_country"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous. However, it's not answerable because it requires searching the entire corpus for a specific condition (currency='USD') rather than looking up a s",
+      "id": "qa-0094-list_ins_by_sector_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0095-lookup_blotter_status"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous. However, it's not answerable because it asks for an asset class which is not a specific field in the corpus. The no-leakage criterion is also fai",
+      "id": "qa-0096-lookup_ins_assetclass"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0097-lookup_ins_isin"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0098-lookup_ts_maturity"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "<=15 words",
+      "id": "qa-0099-lookup_pos_mv"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question contains its own answer (TS-0210)",
+      "id": "qa-0100-lookup_pos_mv"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": true,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question contains a specific entity (Lyonnaise Funds plc) which is not present in the corpus.",
+      "id": "qa-0101-lookup_cp_country"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0102-lookup_ins_ticker"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0103-lookup_cp_netting"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0104-list_blotter_by_book_cpty_date"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is asking about a specific market and type of security, which could be interpreted in multiple ways. Additionally, the answer would require external knowledge rather than just looking up ",
+      "id": "qa-0105-list_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0106-lookup_blotter_notional"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0107-lookup_blotter_notional"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0108-list_ts_by_product_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0109-lookup_ts_payfreq"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0110-lookup_blotter_notional"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "<=15 words",
+      "id": "qa-0111-lookup_pos_mv"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0112-lookup_ts_effective"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "<=15 words",
+      "id": "qa-0113-lookup_pos_upnl"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks for an entity's identity without specifying which field (e.g., counterparty)",
+      "id": "qa-0114-lookup_blotter_counterparty"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "The question is well-formed English, has a single reasonable interpretation (the governing law of a specific term sheet), can be answered by looking up the corpus (term sheets), and does not contain i",
+      "id": "qa-0115-lookup_ts_law"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is well-formed English and has a clear entity ('TS-0126') and date ('2026-05-29'). However, it contains its own answer ('GOVT' book) which makes it not fully 'no_leakage'. The question co",
+      "id": "qa-0116-ft_pos_commentary"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is clear and well-formed English. It has a single reasonable interpretation. The answer can be found by looking up the instrument reference data corpus for instruments denominated in GBP.",
+      "id": "qa-0117-list_ins_by_sector_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0118-list_blotter_by_book_cpty_date"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0119-lookup_ts_fixed_rate"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0120-lookup_cp_csa"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0121-lookup_blotter_currency"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0122-lookup_ins_exchange"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0123-lookup_blotter_price"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is asking about a specific exchange, which may not be well-defined in the corpus. Additionally, it's asking for all credit instruments, which could include multiple types of instruments.",
+      "id": "qa-0124-list_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question is not specific enough to be answerable by looking up cells in the corpus. The entity 'Albion Investment Bank' is not present in the corpus.",
+      "id": "qa-0125-lookup_cp_csa"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks for a specific entity (Granite Investment Bank) and an attribute (ISDA agreement date), but the answer is not directly look-up-able in the corpus. The ISDA register does not contain ",
+      "id": "qa-0126-lookup_cp_agreement"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks about a specific entity (Westbridge Advisors) and an attribute (ISDA agreement date), but it's not clear which row/group in the corpus to look up. The answer is likely contained with",
+      "id": "qa-0127-lookup_cp_agreement"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "<=15 words",
+      "id": "qa-0128-lookup_pos_upnl"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question contains a specific entity (Northgate Capital) which is not present in the corpus. The answer cannot be found by looking up cells in the corpus.",
+      "id": "qa-0129-lookup_cp_mta"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0130-lookup_ts_law"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is not clear about which specific CSA register entry or field it's referring to. It also doesn't specify the instrument type.",
+      "id": "qa-0131-lookup_cp_ia"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is asking for multiple specific values (instrument IDs, ISIN codes, and tickers) which are not provided. It's also unclear what 'GOVT instruments' refers to.",
+      "id": "qa-0132-table_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is not specific about the entity's registration in the counterparty ISDA/CSA register. It also does not specify which Halcyon Investment Bank (there might be multiple).",
+      "id": "qa-0133-lookup_cp_netting"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0134-ft_pos_commentary"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is not grammatically fluent and lacks clarity. It's asking about a specific CSA clause without specifying which field or row to look up.",
+      "id": "qa-0135-ft_cp_clause"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0136-list_blotter_by_book_cpty_date"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question contains a specific instrument ID (TS-0140) and date, which could be used to answer the question. However, it is not clear what field of the corpus should be consulted for this informatio",
+      "id": "qa-0137-lookup_pos_qty"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0138-table_ts_by_product_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0139-list_blotter_by_book_cpty_date"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0140-lookup_blotter_status"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is asking for multiple values, which makes it unambiguous and answerable. The mention of 'GOVT instruments' and 'XASX' also implies that the answer might be contained within the question ",
+      "id": "qa-0141-table_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question asks about a specific entity (Drachen Investment Bank), which could be ambiguous. Additionally, it's not clear what field is being asked for (ISDA Master Agreement version). The answer wo",
+      "id": "qa-0142-lookup_cp_isda"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": true,
+      "reason": "The question is not well-formed English and lacks specificity. It does not specify which field of the CSA register it wants to look up.",
+      "id": "qa-0143-ft_cp_clause"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0144-list_ts_by_product_ccy"
+    },
+    {
+      "grammatical": false,
+      "unambiguous": false,
+      "answerable": false,
+      "no_leakage": false,
+      "reason": "The question is too broad and open-ended. It asks for multiple types of information (instrument IDs, ISINs, tickers) and a specific exchange (XTKS), which is not present in the corpus.",
+      "id": "qa-0145-table_ins_by_assetclass_exch"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0146-table_ts_by_product_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0147-list_ts_by_product_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": false,
+      "reason": "The question is grammatically correct and unambiguous. It asks a specific question about the term sheets corpus. However, it contains its own answer (BASIS_SWAP) which makes it not 'no_leakage'. The r",
+      "id": "qa-0148-list_ts_by_product_ccy"
+    },
+    {
+      "grammatical": true,
+      "unambiguous": true,
+      "answerable": true,
+      "no_leakage": true,
+      "reason": "<=15 words",
+      "id": "qa-0149-lookup_pos_qty"
+    }
+  ]
+}

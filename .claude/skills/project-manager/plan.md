@@ -188,7 +188,7 @@ Hybrid RAG over heterogeneous spreadsheets:
 - **Gate [S15] `[x]` MET:** `gold_source_extract` present (150/150) + re-audited (0 unresolved, hash preserved); agentic harness builds + `pytest eval/qa/tests` green (17); both benchmark runs logged to MLflow; single-pass-vs-iterative comparison table + worked examples in the report; PDF recompiled clean (29 pp, no errors). All LLM scoring on `node1`; laptop stayed cool.
 - *Status 2026-06-25: **DONE** — verified by PM against node1 results + MLflow + report/PDF (background build from the prior session completed; plan reconciled this session).*
 
-### Sprint 16 — QA dataset quality review (diagnostic, read-only)  `[~]` *(lead: chat-agent-expert + evaluation-expert + finance-data-expert)*
+### Sprint 16 — QA dataset quality review (diagnostic, read-only)  `[x]` *(lead: chat-agent-expert + evaluation-expert + finance-data-expert)*
 > **User-directed (2026-06-25).** A full independent audit of `eval/qa/dataset.jsonl` answering four questions:
 > (1) well-formed questions? (2) accurate answers? (3) several sources per answer? (4) consistent answers?
 > **Why a new pass:** the existing "0/150 mismatch" audit is **circular** (re-derives gold from the same canonicalized
@@ -197,12 +197,42 @@ Hybrid RAG over heterogeneous spreadsheets:
 > not corroborating); **0 duplicate questions**; ~122/150 still template-phrased (~28 LLM-rephrased survived the identifier check).
 > **User decisions:** run **after S15 lands** (audits the final dataset incl. `gold_source_extract`); **diagnose-only**
 > (remediation is a separate, gated follow-up — do NOT mutate `dataset.jsonl` this pass).
-- [ ] **S16.1 — Well-formed:** LLM-judge (node1) per-question grammaticality / single-interpretation / answerability / no answer-leakage; **diff each rephrased question vs its deterministic template** for dropped/added constraints; programmatic checks (empty, leftover `{}`, double `?`, encoding).
-- [ ] **S16.2 — Accurate (independent):** resolve each `gold_source_uid` → (file,sheet,row), re-read the **raw `.xlsx` cell bypassing canonicalization** (openpyxl/calamine), compare to gold w/ type-aware tolerance + unit (bps/%/ccy) checks. Non-circular.
-- [ ] **S16.3 — Several sources:** cross-corpus probe — for each lookup fact (entity,field,value) scan all families/sheets via cross-ref keys (trade_id/instrument_id/counterparty) for corroborating rows; quantify answer redundancy.
-- [ ] **S16.4 — Consistent:** within-item gold⟷source re-verify; cross-source agreement from the probe (contradictions = defects); cross-item entity-conflict scan; format consistency (ISO dates, per-field units, bool tokens).
-- **Gate [S16]:** findings report `eval/qa/review/{REVIEW.md,review.json}` with per-dimension defect counts + flagged examples + a severity-ranked remediation recommendation. Read-only (no `dataset.jsonl` edits). Heavy LLM judging on node1.
-- *Status 2026-06-25: **FIRING** — S15 landed (gate MET), so S16 launched. PM dispatched 3 experts in parallel: chat-agent → S16.1 (node1 LLM-judge + template-diff + programmatic checks); finance-data → S16.2 + S16.3 (raw-`.xlsx` independent re-read + cross-corpus corroboration probe); evaluation → S16.4 (consistency + defect-severity methodology). Each writes a partial `eval/qa/review/s16_*.json`; PM synthesizes `eval/qa/review/{REVIEW.md,review.json}`. Read-only — no `dataset.jsonl` edits.*
+- [x] **S16.1 — Well-formed (chat-agent):** programmatic checks **0 defects** (no artifacts/encoding/**leakage**); template-diff rebuilt corpus_hash & matched → **105/150 (70%) LLM-rephrased** (⚠ *corrects this preamble's "~28": the S13 70% was right*), of which **22 drifted constraints**; node1 llama3:8b judge ran (150 items, 130 s) but is **unreliable** (47% pass-all-4, dominated by its own false positives → aggregate signal only, 0 genuine defects beyond template-diff). **Root cause:** `generate.py::_phrase_with_llm` guards param *values* not acronyms/field-nouns → wrong glosses. **3 high** = "CSA"→fabricated corpus-absent concepts (qa-0033 "Custodial Account" / 0064 "Centralized Securities Agreement" / 0125 "Collective Security Agreement").
+- [x] **S16.2 — Accurate, independent (finance-data):** raw-`.xlsx` re-read with **python-calamine bypassing `rag.ontology` canonicalization**, type-aware vs gold over **208 source cells → 150/150 clean, 0 mismatches** (reconciled real Y/N→bool, Excel-datetime, non-ISO-date, thousands-string transforms; negative controls fire). **The "0/150" is real, not circular.**
+- [x] **S16.3 — Several sources (finance-data):** **single_source_rate 0.76** (114/150); 97/114 single-fact items **fragile** (no corroboration); corroboration only for instrument-intrinsic facts (currency/maturity/notional/ISIN); **all 38/38 counterparty facts uncorroborable** (registers disjoint; generator never samples the ~20 cross-listed LEIs); **0 cross-source value conflicts** where corroboration exists.
+- [x] **S16.4 — Consistent (evaluation):** **0 cross-item entity contradictions** (structurally precluded by execute.py unique-key gating), 0 gold-absent-from-source, **0 stale extracts** (186 extracts byte-match fresh serialize), date_iso **1.0**, bool tokens uniform. One **low** advisory: **bool class 100% positive** (12/12 `True`; negatives exist but unsampled) → degenerate bool metric. Owns the adopted severity rubric.
+- **Gate [S16] `[x]` MET:** `eval/qa/review/{REVIEW.md,review.json}` written (review.json = top rollup + 4 embedded dimension reports + ranked remediation); per-dimension defect counts (**genuine: 3 high / 5 med / 14 low; 128/150 fully clean**) + flagged examples + **severity-ranked remediation** (5 items). **Read-only honored** (dataset still 150 items, corpus_hash `85e1250b` unchanged). Heavy LLM judging ran on node1.
+- *Status 2026-06-25: **DONE.** **Verdict: gold answers are accurate (independently, raw-cell re-read) and internally consistent; the only real defect class is question-phrasing constraint-drift (3 high), plus two representativeness limits (76% single-source; all-positive bool) that bound what the benchmark can claim, not whether it is correct.** Remediation is a separate gated follow-up (NOT applied — diagnose-only this pass): see backlog below.*
+
+### Sprint 17 — Phrasing-quality robustness benchmark (single-pass vs agentic across tiers)  `[~]` *(lead: chat-agent-expert + evaluation-expert + finance-data-expert)*
+> **User-directed (2026-06-25), from the S16 audit.** Reframes S16.1's "constraint-drift defect" into a **deliberate, labeled
+> benchmark axis**: each base fact gets **5 phrasing variants at controlled quality tiers**, gold pinned by construction, and
+> we measure how robust the chatbot is to phrasing — single-pass vs the S15 agentic harness. **Hypothesis:** single-pass
+> degrades on vague/lazy phrasings while agentic recovers (it can refine the retrieval query); both should correctly *refuse*
+> the unanswerable tier. **User decisions (forks resolved):** (a) **add a 5th `unanswerable` tier** (corpus-absent reference →
+> gold = `insufficient_context`; scored on correct **refusal**) on top of 4 answerable tiers; (b) **all 150 base × 5 tiers =
+> 750 items**, fully paired (same fact, varied phrasing); (c) the `hinted` tier's hint **expands the acronym/field term only —
+> NOT the source table/sheet**. Original `eval/qa/dataset.jsonl` (150) stays **frozen**; S17 writes `eval/qa/dataset_tiered.jsonl`.
+> **Two stages with a checkpoint:** A (build + generate + AUDIT the 750-item set) gates B (node1 dual-harness run + report) — no GPU on the full run until the dataset passes audit.
+> Tier defs: **hinted** = well-formed + correct acronym/field expansion (pinned glossary, no table) · **well_formed** = clean
+> deterministic template (no LLM drift) · **vague** = under-specified / loose synonym but entity-key retained → still unique gold ·
+> **lazy** = sloppy register (lowercase/typos/dropped punctuation/terse, term loosely conflated) but answerable-by-intent ·
+> **unanswerable** = plausible corpus-absent concept/field (grep-verified absent) → gold `insufficient_context=true`, no source.
+- [~] **S17.A — Tiered dataset build + audit** *(chat-agent lead)*: extend the phrasing layer (`eval/qa/generate.py`) to emit 5 tiered
+  variants per base item (`base_id` link, `phrasing_tier` field, `id=<base>--t<tier>`); reuse each base's `generating_intent`/gold/
+  sources from the existing 150 (tiers 1–4 share gold verbatim; tier 5 = refusal). LLM phrasing on **node1** with hard guards
+  (entity name/ID survives verbatim in tiers 1–4 → still resolves to the same record; **anti-gloss guard** on tiers 1–4 — only the
+  hinted tier may expand an acronym, from a pinned glossary e.g. CSA→"Credit Support Annex"; tier 5 inverse — concept grep-verified
+  **absent** from corpus + SYNONYMS). **Audit** → `eval/qa/review/s17_audit.{md,json}`: 750 records / 5-per-base / paired; tiers 1–4 gold==base; entity-key survival; tier-5 absence verified; well_formed==template; corpus_hash `85e1250b` preserved; sample-judge vague/lazy answerability.
+- [ ] **S17.B — Dual-harness benchmark + robustness curve + report** *(chat-agent + evaluation)*: add **refusal scoring** to `reward.py`
+  (`refusal_correct` for the unanswerable tier: insufficient_context=true → 1, fabricated → 0) + `phrasing_tier` aggregation in
+  `score.py`; run **single-pass vs agentic over all 750 on node1** (llama3:8b), log to MLflow `tabcl-qa-eval` tagged by tier+backend;
+  produce the **per-tier robustness curve** (combined reward + refusal accuracy, single-pass vs agentic) with bootstrap CIs (evaluation);
+  add the phrasing-robustness section + curve to `report.{md,tex}` and regenerate the PDF.
+- **Gate [S17]:** `dataset_tiered.jsonl` (750, paired, audited — tiers 1–4 gold-pinned + entity-key-preserved, tier 5 verified corpus-absent,
+  corpus_hash preserved) + `pytest eval/qa/tests` green; both single-pass & agentic runs over all tiers logged to MLflow; a per-tier
+  single-pass-vs-agentic **robustness curve** (with refusal accuracy on the unanswerable tier) in the report; PDF recompiled clean. Heavy LLM gen + scoring on node1.
+- *Status 2026-06-25: **PLANNED + Stage A LAUNCHED.** Forks resolved by user (5th unanswerable tier; 750 items; hint=term-only). chat-agent-expert dispatched to build the tiered generator + generate + audit `dataset_tiered.jsonl`; PM verifies the audit before authorizing the node1 dual-harness run (Stage B).*
 
 ## Verification gates
 - S0: `conda run -n tabcl python -c "import tabicl"`; toy predict on GPU; `manage-expert` produces an agent file + populated `experts/<name>/entries/*.md`.
@@ -598,3 +628,20 @@ before any node1 rebuild.
   still a 0.00 wall. **S15 gate MET.** Then **launched S16** (QA-dataset quality audit, read-only): 3 experts dispatched in
   parallel (chat-agent S16.1 node1 LLM-judge; finance-data S16.2+S16.3 raw-xlsx + cross-corpus; evaluation S16.4
   consistency) → PM synthesizes `eval/qa/review/{REVIEW.md,review.json}`. No `dataset.jsonl` mutation.
+- 2026-06-25: **S16 DONE — QA-dataset quality audit complete (read-only; gate MET).** 3 experts ran concurrently; PM
+  synthesized `eval/qa/review/{REVIEW.md,review.json}` (+ 4 partials `s16_{1..4}_*.json`). **Headline: the dataset's gold
+  answers are accurate and internally consistent — independently confirmed** (S16.2 raw-`.xlsx` re-read bypassing
+  canonicalization = **0/150 mismatches over 208 cells**, so the prior circular "0/150" is *real*; S16.4 = 0 cross-item
+  contradictions / 0 stale extracts / ISO+bool uniform). **The only genuine defect class is question-phrasing
+  constraint-drift** (S16.1: 105/150 LLM-rephrased — *corrects the earlier "~28" estimate* — of which **22 drifted**, **3
+  high** where "CSA" was glossed into corpus-absent concepts; root cause = `_phrase_with_llm` guards param values not
+  acronyms/field-nouns). **Two representativeness limits** bound what the benchmark can claim (not its correctness): **76%
+  single-source** / 85% of single-fact items fragile + all 38 counterparty facts uncorroborable (S16.3), and the **bool
+  class is 100% positive** (S16.4). Genuine defect rollup **3 high / 5 med / 14 low; 128/150 fully clean**. Note: S16.1's
+  llama3:8b judge proved **unreliable** (47% pass, own false positives) → used for aggregate only; a larger node1 judge
+  (gemma2:9b/qwen2.5:32b) would be needed for trustworthy per-item phrasing verdicts. **Remediation deferred (diagnose-only
+  per user):** ranked S16 backlog → **(1 HIGH)** revert/repin the 7 CSA-gloss items + add an acronym/code anti-gloss guard
+  to `_phrase_with_llm`; **(2 MED)** rebalance counterparty Qs to the ~20 cross-listed LEIs + add deliberate-contradiction
+  items if corroboration/conflict is a goal; **(3 MED)** sample some `bool=N` items to de-degenerate the bool metric;
+  **(4–5 LOW)** cut paraphrase noise / document single-sourcing as a design property. **A separate gated remediation sprint
+  (S17) would action 1–3 — NOT started (out of S16's read-only scope; awaits user go-ahead).**

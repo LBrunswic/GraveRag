@@ -5,7 +5,21 @@ diverse synthetic `.xlsx` generation, and small openly-licensed real public samp
 
 ## Summary (what this expert currently knows)
 _Seeded from project research; deepened via seek_knowledge (2026-06-22); corpus built (2026-06-22);
-S11 realism pass (2026-06-23); doc/KB refresh after audit finding D (2026-06-24)._
+S11 realism pass (2026-06-23); doc/KB refresh after audit finding D (2026-06-24); CUAD+MAUD legal
+samples onboarded (2026-06-25)._
+- **CUAD + MAUD LEGAL SAMPLES VENDORED (2026-06-25).** Two CC BY 4.0 Atticus Project legal datasets
+  flattened to tidy spreadsheets (closes realism-backlog #1 "thin legal text"). **CUAD** →
+  `scripts/fetch_cuad.py` + `data/cuad/legal_clause_table.{csv,xlsx}` (sheet `cuad_clauses`):
+  **410 rows × 5 cols** `contract_id, contract_title, clause_category, clause_text, governing_law`;
+  one row per (contract, clause_category), all 41 categories (~10 each), 211 distinct contracts,
+  governing_law back-filled from same contract (96% filled), clause_text 100%, key unique, 276 KB.
+  **MAUD** → `scripts/fetch_maud.py` + `data/maud/deal_point_table.{csv,xlsx}` (sheet `maud_deal_points`):
+  **400 rows × 5 cols** `agreement_id, deal_point, answer, clause_text, governing_law`; one row per
+  (agreement, deal_point) from `data_type=='main'`, all 144 deal points, 142 distinct agreements,
+  answer + clause_text 100%, `governing_law` empty by design (no source field → float64 NaN), 324 KB.
+  Direct raw-zip downloads (`raw.githubusercontent.com/TheAtticusProject/{cuad,maud}/main/data.zip`,
+  no HF auth), house-style fetchers (`--zip-cache` reuse, deterministic, .csv+.xlsx). Source shapes,
+  unique-key derivation, ontology-alignment notes in the 2026-06-25 CUAD/MAUD entry.
 - **DEMO CORPUS BUILT (2026-06-22) + S11 REALISM PASS (2026-06-23).** Generator
   `scripts/gen_synthetic_corpus.py` (deterministic, `--seed/--out/--n-workbooks`; **`--n-workbooks 24`
   floors to 22** workbooks via build-plan family ratios). Synthetic sizing at seed 42: **22 multi-sheet
@@ -51,10 +65,14 @@ S11 realism pass (2026-06-23); doc/KB refresh after audit finding D (2026-06-24)
   instead (corpus already has `ticker`/`primary_exchange`).
 - **License finalization (corpus is redistribution-clean):** **FIGI/OpenFIGI = MIT / public-good, no
   restriction or attribution** → minted synthetic FIGIs carry **zero** obligation. **SEC EDGAR = public
-  domain** (US-gov work; datahub tags ODC-PDDL) — our vendored real sample, safe. **CUAD = CC BY 4.0**
-  (attribution required) — we don't vendor it, so no obligation *unless* a CUAD sample is later added (then
-  credit The Atticus Project in MANIFEST/README). ISIN/CUSIP/LEI as *algorithms* are open; only the real
-  *mapping databases* are licensed, and we mint synthetic IDs.
+  domain** (US-gov work; datahub tags ODC-PDDL) — our vendored real sample, safe. **CUAD AND MAUD = CC BY 4.0**
+  (attribution required) — **NOW VENDORED (2026-06-25) → attribution obligation is LIVE**; the
+  `data/cuad/README.md` + `data/maud/README.md` carry the required credit line *"Contains data from
+  CUAD/MAUD © The Atticus Project, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."*
+  (still TODO: mirror that credit into `data/MANIFEST.md`). Note: both Atticus GitHub repos report
+  `license: None` via the GitHub API (no SPDX LICENSE file); the CC BY 4.0 grant is stated on
+  atticusprojectai.org + the HF dataset cards, not a repo LICENSE file. ISIN/CUSIP/LEI as *algorithms* are
+  open; only the real *mapping databases* are licensed, and we mint synthetic IDs.
 - **Conventions**: day-count 30/360 (US corp/muni), ACT/360 (MM/floating), ACT/365F (GBP), ACT/ACT ISDA
   (govt/ISDA float). Post-LIBOR float indices: SOFR/€STR/SONIA/TONA/SARON. CSA Para-13 terms: Threshold,
   MTA (cap €500k), Independent Amount, eligible collateral + haircuts, base ccy. Governing law: English /
@@ -62,10 +80,42 @@ S11 realism pass (2026-06-23); doc/KB refresh after audit finding D (2026-06-24)
 - **Library stack**: Faker/mimesis (atomic fields, text) + numpy/pandas (correlated numerics) +
   python-stdnum (IDs) for rules-based generation (preferred for the demo). SDV (GaussianCopula/CTGAN/TVAE,
   multi-table HMASynthesizer) only when learning joint distributions from a real seed.
+- **CORPUS-EXPANSION CANDIDATES (web-verified 2026-06-25):** new openly-licensed datasets to grow the corpus.
+  **Top 5 redistribution-clean picks:** (1) **GLEIF LEI Golden Copy = CC0** (real LEIs/legal names/jurisdictions →
+  upgrades counterparty/ISDA; XML/CSV/JSON, AWS Open Data mirror); (2) **JerBouma FinanceDatabase = MIT**
+  (300k symbols w/ ticker/sector/exchange/ISIN/CUSIP/FIGI → upgrades instrument-static); (3) **Enron email
+  corpus = public domain** (the one large clean desk-chat corpus → free-text/slang tone + QA gold); (4) **DTCC
+  PPD swap tape** (real OTC-swap transactions → blotter+term_sheet; *no named license* — regulatory public
+  disclosure under CFTC Part 43/SEC Reg SBSR, notional-capped → vendor a tiny attributed slice only); (5) **CFTC
+  Glossary = public domain** (jargon/acronym dictionary → abbreviation map + definitional QA). Runners-up:
+  **FpML examples** (FpML Public License, permissive → real term-sheet XML structure), **GLEIF ISIN-LEI = CC0**
+  (join key), **FIX Orchestra/QuickFIX dicts = Apache-2.0** (FIX-tag jargon: IOC/FOK/GTC/Iceberg…),
+  **Financial PhraseBank** (Kaggle mirror CC0; news-register prose). **License TRAPS:** Investopedia = copyrighted
+  (never scrape); **FinRAD = CC BY-NC-SA + Investopedia-sourced** (NC+SA+3rd-party → unsuitable); **LOBSTER**
+  sample derives from Nasdaq-licensed ITCH (link, don't vendor); **OpenFIGI** won't return ISIN/CUSIP/SEDOL;
+  **CME/Bloomberg/LSEG (RIC/SEDOL master)** glossaries+DBs proprietary. Details + URLs in the 2026-06-25 entry.
+- **GLOSSARY FAMILY ONBOARDED (2026-06-25):** definitional-jargon dataset under **`data/glossary/`** (separate
+  from the RAG corpus; not in MANIFEST). (1) **`cftc_glossary.{csv,xlsx}`** = full **CFTC Glossary**, columns
+  `term,definition,source`(const "CFTC Glossary"), xlsx sheet **`cftc_glossary`**, **691 unique terms**
+  (def len 20/176/1701), **public domain** (US-gov 17 U.S.C. §105). Scraper **`scripts/fetch_cftc_glossary.py`**
+  parses the single HTML page with **stdlib `urllib`+`re`+`html.unescape`** (no bs4/lxml in env), writes BOTH
+  csv+xlsx, retry+UA. (2) **`slang_map.csv`** = hand-authored **CC0** desk/retail/abbrev lingo, columns
+  `slang,meaning,register`, **60 rows** (24 abbrev/24 desk/12 retail). README + licenses vendored. Use = QA gold
+  for definitional questions + acronym-expansion / phrasing injection. Detail in the 2026-06-25 entry.
 - **Real samples (license-verified)**: **SEC EDGAR Financial Statement Data Sets** — US-gov / public
   domain (datahub labels ODC-PDDL-1.0), 4 tab-delimited tables sub/num/tag/pre → **recommended real
   sample** (redistribution-safe, easy to slice small). FinQA & ConvFinQA tables = **MIT**. **CUAD =
   CC BY 4.0 (attribution required) — NOT CC0** (correction: charter/earlier summary said CC0).
+- **SECOND REAL SAMPLE ADDED (2026-06-25): SEC Mutual Fund Prospectus Risk/Return Summary (FUND FEE table).**
+  Public domain (17 U.S.C. §105). **Exact ZIP URL has an embedded slash + `_rr1` suffix:**
+  `.../files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/<YYYY>q<Q>_rr1.zip` (2024q4 = 200,
+  ~39 MB). Members are **`.tsv`** (sub/num/txt/tag/lab/cal). Fetcher `scripts/fetch_fund_fee.py` (mirrors
+  `fetch_real_sample.py`: same UA, head-slice streaming, csv+xlsx, `--zip-cache`) pivots `num.tsv` fee tags →
+  one row per **share class** keyed by `(adsh, series, class)`, joins `sub.tsv` for registrant name →
+  `data/fund_fee/fund_fee_table.{csv,xlsx}` (sheet `fund_fee`), **400 rows × 11 cols, ~47/30 KB**, 129 trusts.
+  All `*OverAssets` fee tags are `uom=pure` **decimals**; only `ExpenseExampleYear01` is **USD dollars**.
+  `NetExpenses ≈ Expenses + FeeWaiver` (waiver negative). Dataset has **no readable series/class names** (S/C
+  numbers only). Details + tag inventory + ontology hooks in the 2026-06-25 onboarding entry.
 
 ## Open questions
 - ~~SEC zip URL + User-Agent from tabcl env.~~ RESOLVED: `https://www.sec.gov/files/dera/data/financial-statement-data-sets/<q>.zip`
@@ -92,8 +142,9 @@ S11 realism pass (2026-06-23); doc/KB refresh after audit finding D (2026-06-24)
 - Note: `pandas` attribute access `df.product` collides with `DataFrame.product()` — always use
   `df["product"]` when filtering the term-sheet `product` column.
 - **REALISM BACKLOG (open, flagged by audit 2026-06-24 — record-only, not yet fixed):**
-  1. **Thin legal text** — only short CSA `clause_text`/`para13` snippets; **no CUAD clause sample vendored**.
-     A small CUAD CC BY 4.0 slice (credit The Atticus Project) would add real long-form legal language.
+  1. ~~**Thin legal text** — only short CSA `clause_text`/`para13` snippets; no CUAD clause sample vendored.~~
+     **RESOLVED 2026-06-25:** vendored CUAD (410-row clause table) **and** MAUD (400-row deal-point table),
+     both CC BY 4.0, in `data/cuad/` + `data/maud/` with real long-form legal spans + categorical answers.
   2. **No FX positions** — FX trades exist in the blotter but the positions/P&L family has no FX line items
      (positions pool is built from term-sheet + COMMOD instruments only).
   3. **CDS running coupon stored in `fixed_rate`, not `coupon`** — semantically a premium leg; downstream
@@ -107,3 +158,8 @@ S11 realism pass (2026-06-23); doc/KB refresh after audit finding D (2026-06-24)
 | 2026-06-22 | Trading-floor schemas, synthetic data generation, real public samples | entries/trading-floor-schemas-and-synthetic-data--2026-06-22.md | high |
 | 2026-06-23 | RIC/SEDOL formats + mint advisability; corpus license-attribution finalization (CUAD/EDGAR/FIGI) | entries/ric-sedol-minting-and-licenses--2026-06-23.md | high |
 | 2026-06-23 | S11 realism pass (desk conditioning, CDS/FRN leg economics, COMMOD desk, EUR-bond cohort, SEDOL→GB-ISIN); corpus recounts + MANIFEST drift fix (audit D) | entries/s11-realism-pass-and-corpus-recount--2026-06-23.md | high |
+| 2026-06-25 | Corpus-EXPANSION candidate datasets (web-verified): markets/reference data (GLEIF LEI CC0, FinanceDatabase MIT, DTCC PPD swap tape, FpML examples, FIX/QuickFIX dicts, ISIN-LEI, LOBSTER, OpenFIGI) + slang/jargon (Enron PD, CFTC glossary PD, Financial PhraseBank, WSB slang, FinRAD trap) + license traps + top-5 shortlist | entries/corpus-expansion-datasets-markets-and-slang--2026-06-25.md | high |
+| 2026-06-25 | CUAD + MAUD legal datasets onboarded as tabular real samples (CC BY 4.0): source raw-zip URLs, CUAD SQuAD-JSON + MAUD long-CSV shapes, unique-key derivation, fetch scripts, vendored READMEs, ontology-alignment notes | entries/cuad-maud-legal-onboarding--2026-06-25.md | high |
+| 2026-06-25 | Glossary family onboarded: CFTC Glossary (691 terms, public domain, stdlib scraper) + hand-authored CC0 slang_map (60 rows); schemas/licenses/file paths for ontology registration | entries/cftc-glossary-and-slang-map-onboarded--2026-06-25.md | high |
+| 2026-06-25 | SEC Mutual Fund Risk/Return FEE table onboarded (2nd real sample): exact `_rr1.zip` URL, `.tsv` members, fee-tag inventory (pure-decimal vs USD), share-class pivot; fetcher + 400-row csv/xlsx + ontology hooks | entries/sec-rr-fund-fee-onboarding--2026-06-25.md | high |
+| 2026-06-25 | GLEIF LEI register onboarded (real CC0 sample): `scripts/fetch_gleif.py` → `data/gleif/entity_register.{csv,xlsx}` (500 rows, sheet `EntityRegister`); verified live API mechanics — record shape, parent-LEI sub-resource GET, deep-pagination cap, `sort=lei` diversification, `filter[entity.jurisdiction]` balancing | entries/gleif-lei-onboarded--2026-06-25.md | high |

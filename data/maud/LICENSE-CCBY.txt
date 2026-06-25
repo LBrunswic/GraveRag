@@ -1,0 +1,17 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+This directory contains a small sample derived from MAUD (Merger Agreement
+Understanding Dataset), (c) The Atticus Project, licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0). MAUD is curated from
+the American Bar Association 2021 Public Target Deal Points Study.
+
+Required attribution:
+  Contains data from MAUD (c) The Atticus Project, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/).
+
+Source: https://github.com/TheAtticusProject/maud
+Paper:  Wang et al. - "MAUD: An Expert-Annotated Legal NLP Dataset for Merger
+        Agreement Understanding" (arXiv:2301.00876).
+
+Use within TabCL: test-only - never train/finetune (evaluation only).

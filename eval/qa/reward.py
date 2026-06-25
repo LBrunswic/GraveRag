@@ -149,6 +149,17 @@ def combined_reward(answer_score: float, source_f1: float) -> float:
     return W_ANSWER * answer_score + W_SOURCE * source_f1
 
 
+def is_refusal_gold(gold: Any) -> bool:
+    """True iff the gold answer is the unanswerable/refusal tier (S17).
+
+    The unanswerable phrasing tier sets ``gold_answer = {"insufficient_context": true}``
+    with no gold sources: the only correct response is a REFUSAL. (A ``table`` gold is
+    also a dict but carries ``columns``/``rows`` and no truthy ``insufficient_context``,
+    so it is never mistaken for a refusal.)
+    """
+    return isinstance(gold, dict) and bool(gold.get("insufficient_context"))
+
+
 # --------------------------------------------------------------------------- #
 # extract the predicted value from a ChatAnswer (by the QAItem answer_type)
 # --------------------------------------------------------------------------- #
@@ -216,8 +227,44 @@ def score_item(qa: QAItem | dict, response: dict) -> RewardResult:
     cited_uids = [c.get("row_uid") for c in citations if c.get("row_uid")]
     insufficient = bool(answer.get("insufficient_context", False))
 
+    detail: dict[str, Any] = {}
+
+    # ----------------------------------------------------------------------- #
+    # S17 unanswerable/refusal tier: gold is {"insufficient_context": true} with no
+    # gold sources. A correct REFUSAL (model insufficient_context=true) scores
+    # answer=1.0; any confident/fabricated answer scores 0.0. Source-F1 follows the
+    # IR convention prf1(cited, gold=∅): a correct refusal cites nothing -> (∅,∅) ->
+    # 1.0 (so refusal items don't tank source metrics); citing any row -> 0.0. The
+    # generate.py guard (no citations on non-empty context -> insufficient_context)
+    # makes "fabricate-but-cite-nothing" unreachable through the real pipeline.
+    # ----------------------------------------------------------------------- #
+    if is_refusal_gold(gold):
+        ascore = 1.0 if insufficient else 0.0
+        ap = ar = af = ascore
+        sf = 1.0 if not cited_uids else 0.0
+        sp = sr = sf
+        detail.update({
+            "pred": "REFUSAL" if insufficient else extract_prediction(answer, atype),
+            "gold": "REFUSAL", "refusal_gold": True,
+            "answer_pr": {"p": ap, "r": ar, "f1": af},
+            "source_pr": {"p": sp, "r": sr, "f1": sf},
+            "cited_uids": cited_uids,
+        })
+        answer_correct = insufficient                       # refused correctly
+        combined = combined_reward(ascore, sf)
+        grounded = answer_correct                            # clean refusal == grounded
+        return RewardResult(
+            qa_id=qa["id"], answer_type=atype, family=qa.get("family", ""),
+            difficulty=qa.get("difficulty", ""), answer_score=ascore,
+            answer_correct=answer_correct, source_precision=sp, source_recall=sr,
+            source_f1=sf, combined_reward=combined, grounded_correct=grounded,
+            insufficient_context=insufficient,
+            phrasing_tier=qa.get("phrasing_tier", ""), base_id=qa.get("base_id", ""),
+            is_refusal=True, detail=detail,
+        )
+
     pred = extract_prediction(answer, atype)
-    detail: dict[str, Any] = {"pred": pred, "gold": gold}
+    detail.update({"pred": pred, "gold": gold})
 
     if atype == "number":
         ascore = score_number(pred, gold, float(qa.get("tolerance") or 0.0))
@@ -260,12 +307,15 @@ def score_item(qa: QAItem | dict, response: dict) -> RewardResult:
         combined_reward=combined,
         grounded_correct=grounded,
         insufficient_context=insufficient,
+        phrasing_tier=qa.get("phrasing_tier", ""),
+        base_id=qa.get("base_id", ""),
+        is_refusal=False,
         detail=detail,
     )
 
 
 __all__ = [
     "score_number", "score_date", "score_bool", "score_list", "score_table",
-    "score_text", "score_sources", "combined_reward", "extract_prediction",
-    "score_item", "W_ANSWER", "W_SOURCE", "CORRECT_BAR",
+    "score_text", "score_sources", "combined_reward", "is_refusal_gold",
+    "extract_prediction", "score_item", "W_ANSWER", "W_SOURCE", "CORRECT_BAR",
 ]

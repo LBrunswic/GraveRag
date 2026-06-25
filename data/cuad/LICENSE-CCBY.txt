@@ -1,0 +1,16 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+This directory contains a small sample derived from CUAD v1 (Contract
+Understanding Atticus Dataset), (c) The Atticus Project, licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Required attribution:
+  Contains data from CUAD (c) The Atticus Project, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/).
+
+Source: https://github.com/TheAtticusProject/cuad
+Paper:  Hendrycks, Burns, Chen, Ball - "CUAD: An Expert-Annotated NLP Dataset
+        for Legal Contract Review" (arXiv:2103.06268).
+
+Use within TabCL: test-only - never train/finetune (evaluation only).

@@ -21,3 +21,11 @@
 [2026-06-25] SEEK.SCOPE | agent=chat-agent-expert topic=local-answerer-panel-format-extraction | trigger=/project-manager seek-knowledge
 [2026-06-25] SEEK.SEARCH | sources=13 kept=13 | trigger=/project-manager seek-knowledge
 [2026-06-25] SEEK.APPEND | agent=chat-agent-expert added=1 file=experts/chat-agent/entries/local-answerer-panel-format-extraction--2026-06-25.md confidence=high | trigger=/project-manager seek-knowledge
+[2026-06-25] QA.PROGRAMMATIC | tests=24/0 backends=4/0 venv=ok | trigger=/project-manager sprint
+[2026-06-25] QA.SEMANTIC | edges=9/1/1 deep=0 score=2 | trigger=/project-manager sprint
+[2026-06-25] QA.REPORT | pass=33 fail=1 deviations=3 deep=0 verdict=drift | trigger=/project-manager sprint
+[2026-06-25] EVALUATE | qa=33/1 deviations=3 deep=0 justified=yes | trigger=/project-manager sprint
+[2026-06-25] PLAN.BOARD | deferred_drained=0 proposals=1 reviews=0(S18 unchanged; 5 owner reviews on record) | trigger=/project-manager sprint
+[2026-06-25] PLAN.SELECT | objectives_changed=0 stage_items=4 bold=yes | trigger=/project-manager sprint
+[2026-06-25] PLAN.RECORD | plan_items=4 changes_logged=1 | trigger=/project-manager sprint
+[2026-06-25] PLAN | objectives_changed=0 items=4 deferred_drained=0 bold=yes | trigger=/project-manager sprint
