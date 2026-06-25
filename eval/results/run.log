@@ -1,0 +1,17 @@
+[eval] warming up models ...
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 16562.20it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 4554.34it/s]
+[eval] i_fts                done  (mean latency 0.097s)
+[eval] ii_dense             done  (mean latency 0.090s)
+[eval] iii_hybrid           done  (mean latency 0.089s)
+[eval] iv_hybrid_tabicl     done  (mean latency 0.232s)
+[eval] s_hybrid_nofilter    done  (mean latency 0.089s)
+[eval] wrote /home/maxbrain/TabCL/eval/results/metrics.json + metrics.md
+
+=== aggregate (mean) ===
+config                    P@5   P@10    MRR  nDCG@10  lat(s)
+i_fts                   0.833  0.807  0.830    0.833   0.097
+ii_dense                0.738  0.705  0.765    0.734   0.090
+iii_hybrid              0.800  0.764  0.848    0.799   0.089
+iv_hybrid_tabicl        0.800  0.733  0.842    0.777   0.232
+s_hybrid_nofilter       0.481  0.469  0.568    0.482   0.089

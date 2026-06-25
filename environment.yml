@@ -1,0 +1,45 @@
+# TabCL conda environment (fully-local RAG over financial/legal spreadsheets).
+# Create:  conda env create -f environment.yml
+# Update:  conda env update -f environment.yml --prune
+# GPU: built/tested on an RTX 4090 Laptop (16 GB), CUDA via the bundled torch wheel.
+name: tabcl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # --- TabICLv2 + core ML ---
+      - torch                  # 2.12.x ships bundled CUDA (cu130); CUDA verified available
+      - tabicl                 # 2.1.1 — released v2 weights auto-download (jingang/TabICL)
+      - wandb                  # imported unconditionally by tabicl.train._run (run with WANDB_MODE=offline; --wandb_log False)
+      - xgboost                # required by tabicl.prior._tree_scm (mix_scm synthetic prior) for training
+      - scikit-learn
+      - numpy
+      - pandas
+      # --- spreadsheet ingestion ---
+      - openpyxl
+      - python-calamine        # fast .xlsx/.xls/.ods reader
+      - skrub                  # TableVectorizer + type inference
+      - python-stdnum          # ISIN/CUSIP/LEI check digits for synthetic IDs
+      - faker                  # synthetic field generation
+      # --- retrieval / RAG ---
+      - sentence-transformers  # bge-m3 embedder + bge-reranker-v2-m3 CrossEncoder
+      - lancedb                # 0.33.x embedded vector store (hybrid: vector + native FTS + filters)
+      - rank-bm25
+      - pyarrow
+      # --- query parsing (local LLM) ---
+      - ollama                 # python client; daemon runs locally (llama3.2:3b for query->JSON)
+      # --- serving ---
+      - fastapi
+      - uvicorn[standard]
+      - pydantic
+      # --- experiment tracking (Sprint 7) ---
+      # Pinned to the latest 2.x: 3.2.0+ adds telemetry-by-default (egress to
+      # config.mlflow-telemetry.io); 2.22.5 is fully offline + has proxied-artifact
+      # serving. NOTE: mlflow caps pandas<3 / pyarrow<20 / protobuf<7 — installing it
+      # downgrades those (verified the torch/lancedb/RAG stack still imports & serves).
+      - mlflow==2.22.5
+# External setup dependencies (not pip-installable here):
+#   - Ollama daemon (installed at /usr/local/bin/ollama) + `ollama pull llama3.2:3b`
+#   - One-time online warm-up to populate the project-local HF cache ($HF_HOME=./.hfcache)

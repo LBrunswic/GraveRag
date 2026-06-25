@@ -1,0 +1,2828 @@
+{
+  "corpus_hash_local": "85e1250b97c4b0b6",
+  "corpus_hash_dataset": "85e1250b97c4b0b6",
+  "hash_match": true,
+  "n_items": 150,
+  "n_rephrased": 105,
+  "n_template_phrased": 45,
+  "n_constraint_drift": 7,
+  "n_programmatic_defects": 0,
+  "items": [
+    {
+      "id": "qa-0000-lookup_cp_ia",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "hard",
+      "generating_intent": "lookup_cp_ia",
+      "question": "What is the independent percentage that applies to Belvedere Capital?",
+      "template_question": "What independent amount percentage applies to Belvedere Capital?",
+      "params": {
+        "counterparty_name": "Belvedere Capital"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0001-lookup_blotter_currency",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_currency",
+      "question": "What is the currency of trade TRD-2026-001378?",
+      "template_question": "What currency is trade TRD-2026-001378 in?",
+      "params": {
+        "trade_id": "TRD-2026-001378"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0002-lookup_cp_threshold",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_threshold",
+      "question": "What is the CSA threshold for Drachen Investment Bank?",
+      "template_question": "What is the CSA threshold for Drachen Investment Bank?",
+      "params": {
+        "counterparty_name": "Drachen Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0003-lookup_ts_law",
+      "family": "term_sheet",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_law",
+      "question": "What is the governing law for term sheet TS-0065?",
+      "template_question": "Which law governs term sheet TS-0065?",
+      "params": {
+        "instrument_id": "TS-0065"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0004-ft_blotter_comment",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "ft_blotter_comment",
+      "question": "What is the comment associated with the trade ID TRD-2026-001229?",
+      "template_question": "What comment is recorded for trade TRD-2026-001229?",
+      "params": {
+        "trade_id": "TRD-2026-001229"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0005-lookup_ins_figi",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ins_figi",
+      "question": "What is the FIGI of instrument INS-0053?",
+      "template_question": "What is the FIGI of instrument INS-0053?",
+      "params": {
+        "instrument_id": "INS-0053"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0006-ft_cp_clause",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "hard",
+      "generating_intent": "ft_cp_clause",
+      "question": "What is the content of the CSA (Canadian Securities Administrator) clause specifically related to Northgate Investment Bank?",
+      "template_question": "What does the CSA clause for Northgate Investment Bank say?",
+      "params": {
+        "counterparty_name": "Northgate Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": [
+        {
+          "type": "constraint_drift",
+          "severity": "medium",
+          "detail": "CSA (Credit Support Annex) mis-glossed as 'canadian securities'"
+        }
+      ]
+    },
+    {
+      "id": "qa-0007-lookup_blotter_maturity",
+      "family": "blotter",
+      "answer_type": "date",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_maturity",
+      "question": "What is the maturity date for trade TRD-2025-000664?",
+      "template_question": "What is the maturity date of trade TRD-2025-000664?",
+      "params": {
+        "trade_id": "TRD-2025-000664"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0008-lookup_pos_upnl",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "hard",
+      "generating_intent": "lookup_pos_upnl",
+      "question": "What is the unrealized PnL of TS-0066 in the RATES book as of 2026-05-29?",
+      "template_question": "What is the unrealized PnL of TS-0066 in the RATES book as of 2026-05-29?",
+      "params": {
+        "book": "RATES",
+        "instrument_id": "TS-0066",
+        "as_of_date": "2026-05-29"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0009-lookup_cp_netting",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_netting",
+      "question": "Is close-out netting applicable to Northgate Capital?",
+      "template_question": "Does close-out netting apply for Northgate Capital?",
+      "params": {
+        "counterparty_name": "Northgate Capital"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0010-list_ins_by_sector_ccy",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_sector_ccy",
+      "question": "What are the instrument IDs for all sovereign instruments that are denominated in British Pounds (GBP)?",
+      "template_question": "List the instrument IDs of Sovereign instruments denominated in GBP.",
+      "params": {
+        "sector": "Sovereign",
+        "currency": "GBP"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0011-lookup_ts_effective",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_effective",
+      "question": "What is the effective date of the term sheet with identifier TS-0201?",
+      "template_question": "What is the effective date of term sheet TS-0201?",
+      "params": {
+        "instrument_id": "TS-0201"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0012-lookup_cp_agreement",
+      "family": "counterparty",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_agreement",
+      "question": "What is the ISDA agreement date for Onyx Holdings?",
+      "template_question": "What is the ISDA agreement date for Onyx Holdings?",
+      "params": {
+        "counterparty_name": "Onyx Holdings"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0013-lookup_ins_cusip",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ins_cusip",
+      "question": "What is the CUSIP number for the instrument with identifier INS-0053?",
+      "template_question": "What is the CUSIP of instrument INS-0053?",
+      "params": {
+        "instrument_id": "INS-0053"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0014-lookup_ts_spread",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_spread",
+      "question": "What is the spread in basis points for the term sheet TS-0147?",
+      "template_question": "What is the spread in basis points on term sheet TS-0147?",
+      "params": {
+        "instrument_id": "TS-0147"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0015-table_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ins_by_assetclass_exch",
+      "question": "What are the instrument IDs, ISINs, and tickers for every FX instrument listed on the Taipei Exchange (XTSE)?",
+      "template_question": "For all FX instruments on XTSE, give the instrument ID, ISIN and ticker of each.",
+      "params": {
+        "asset_class": "FX",
+        "primary_exchange": "XTSE"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0016-lookup_ts_notional",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ts_notional",
+      "question": "What is the notional amount for the term sheet TS-0193?",
+      "template_question": "What is the notional of term sheet TS-0193?",
+      "params": {
+        "instrument_id": "TS-0193"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0017-lookup_ts_effective",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_effective",
+      "question": "What is the effective date of the term sheet with ID TS-0013?",
+      "template_question": "What is the effective date of term sheet TS-0013?",
+      "params": {
+        "instrument_id": "TS-0013"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0018-list_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_assetclass_exch",
+      "question": "List the tickers of RATES instruments listed on XASX.",
+      "template_question": "List the tickers of RATES instruments listed on XASX.",
+      "params": {
+        "asset_class": "RATES",
+        "primary_exchange": "XASX"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0019-table_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ins_by_assetclass_exch",
+      "question": "For all RATES instruments on XTSE, give the instrument ID, ISIN and ticker of each.",
+      "template_question": "For all RATES instruments on XTSE, give the instrument ID, ISIN and ticker of each.",
+      "params": {
+        "asset_class": "RATES",
+        "primary_exchange": "XTSE"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0020-lookup_cp_netting",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_netting",
+      "question": "Is close-out netting applicable to Helvetia Trading Ltd?",
+      "template_question": "Does close-out netting apply for Helvetia Trading Ltd?",
+      "params": {
+        "counterparty_name": "Helvetia Trading Ltd"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0021-lookup_ts_notional",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ts_notional",
+      "question": "What is the notional value of term sheet TS-0231?",
+      "template_question": "What is the notional of term sheet TS-0231?",
+      "params": {
+        "instrument_id": "TS-0231"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0022-lookup_ins_cusip",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ins_cusip",
+      "question": "What is the CUSIP of the instrument with identifier INS-0051?",
+      "template_question": "What is the CUSIP of instrument INS-0051?",
+      "params": {
+        "instrument_id": "INS-0051"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0023-lookup_cp_agreement",
+      "family": "counterparty",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_agreement",
+      "question": "What is the ISDA agreement date for Halcyon Investment Bank?",
+      "template_question": "What is the ISDA agreement date for Halcyon Investment Bank?",
+      "params": {
+        "counterparty_name": "Halcyon Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0024-lookup_ins_assetclass",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ins_assetclass",
+      "question": "What is the asset class of instrument INS-0075?",
+      "template_question": "What asset class is instrument INS-0075?",
+      "params": {
+        "instrument_id": "INS-0075"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0025-lookup_ts_spread",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_spread",
+      "question": "What is the spread in basis points for the term sheet TS-0105?",
+      "template_question": "What is the spread in basis points on term sheet TS-0105?",
+      "params": {
+        "instrument_id": "TS-0105"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0026-ft_blotter_comment",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "ft_blotter_comment",
+      "question": "What is the comment associated with trade ID TRD-2025-000240?",
+      "template_question": "What comment is recorded for trade TRD-2025-000240?",
+      "params": {
+        "trade_id": "TRD-2025-000240"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0027-lookup_blotter_maturity",
+      "family": "blotter",
+      "answer_type": "date",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_maturity",
+      "question": "What is the maturity date for the trade with ID TRD-2024-000083?",
+      "template_question": "What is the maturity date of trade TRD-2024-000083?",
+      "params": {
+        "trade_id": "TRD-2024-000083"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0028-lookup_ts_effective",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_effective",
+      "question": "What is the effective date for term sheet TS-0049?",
+      "template_question": "What is the effective date of term sheet TS-0049?",
+      "params": {
+        "instrument_id": "TS-0049"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0029-lookup_blotter_price",
+      "family": "blotter",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_blotter_price",
+      "question": "What is the price or rate associated with trade ID TRD-2024-001409?",
+      "template_question": "What price or rate was booked for trade TRD-2024-001409?",
+      "params": {
+        "trade_id": "TRD-2024-001409"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0030-ft_pos_commentary",
+      "family": "positions",
+      "answer_type": "text",
+      "difficulty": "hard",
+      "generating_intent": "ft_pos_commentary",
+      "question": "What desk commentary is recorded for TS-0082 in the CREDIT book as of 2026-05-29?",
+      "template_question": "What desk commentary is recorded for TS-0082 in the CREDIT book as of 2026-05-29?",
+      "params": {
+        "book": "CREDIT",
+        "instrument_id": "TS-0082",
+        "as_of_date": "2026-05-29"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0031-lookup_ins_figi",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ins_figi",
+      "question": "What is the FIGI of instrument INS-0044?",
+      "template_question": "What is the FIGI of instrument INS-0044?",
+      "params": {
+        "instrument_id": "INS-0044"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0032-lookup_cp_netting",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_netting",
+      "question": "Is close-out netting applicable to Tanaka Holdings?",
+      "template_question": "Does close-out netting apply for Tanaka Holdings?",
+      "params": {
+        "counterparty_name": "Tanaka Holdings"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0033-lookup_cp_csa",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_csa",
+      "question": "Does Halcyon Holdings have a Custodial Account in place?",
+      "template_question": "Is a CSA in place for Halcyon Holdings?",
+      "params": {
+        "counterparty_name": "Halcyon Holdings"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": [
+        {
+          "type": "constraint_drift",
+          "severity": "high",
+          "detail": "CSA (Credit Support Annex) mis-glossed as 'custodial account' and acronym 'CSA' dropped entirely — asks about a concept absent from the corpus"
+        }
+      ]
+    },
+    {
+      "id": "qa-0034-list_ins_by_sector_ccy",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_sector_ccy",
+      "question": "What are the instrument IDs for all bank instruments that have an exchange rate currency of EUR?",
+      "template_question": "List the instrument IDs of Bank instruments denominated in EUR.",
+      "params": {
+        "sector": "Bank",
+        "currency": "EUR"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0035-list_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_assetclass_exch",
+      "question": "List the tickers of GOVT instruments listed on XASX.",
+      "template_question": "List the tickers of GOVT instruments listed on XASX.",
+      "params": {
+        "asset_class": "GOVT",
+        "primary_exchange": "XASX"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0036-lookup_ts_notional",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ts_notional",
+      "question": "What is the notional of the term sheet with ID TS-0095?",
+      "template_question": "What is the notional of term sheet TS-0095?",
+      "params": {
+        "instrument_id": "TS-0095"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0037-lookup_blotter_price",
+      "family": "blotter",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_blotter_price",
+      "question": "What is the price or rate associated with trade ID TRD-2023-001059?",
+      "template_question": "What price or rate was booked for trade TRD-2023-001059?",
+      "params": {
+        "trade_id": "TRD-2023-001059"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0038-lookup_cp_ia",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "hard",
+      "generating_intent": "lookup_cp_ia",
+      "question": "What is the independent percentage that applies to Northgate Capital?",
+      "template_question": "What independent amount percentage applies to Northgate Capital?",
+      "params": {
+        "counterparty_name": "Northgate Capital"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0039-table_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ins_by_assetclass_exch",
+      "question": "What are the instrument IDs, ISINs, and tickers for every FX instrument listed on the XASX?",
+      "template_question": "For all FX instruments on XASX, give the instrument ID, ISIN and ticker of each.",
+      "params": {
+        "asset_class": "FX",
+        "primary_exchange": "XASX"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0040-lookup_ts_fixed_rate",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_fixed_rate",
+      "question": "What is the fixed interest rate percentage on the term sheet with identifier TS-0077?",
+      "template_question": "What is the fixed rate (in percent) on term sheet TS-0077?",
+      "params": {
+        "instrument_id": "TS-0077"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0041-list_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_assetclass_exch",
+      "question": "List the tickers of FX instruments listed on XASX.",
+      "template_question": "List the tickers of FX instruments listed on XASX.",
+      "params": {
+        "asset_class": "FX",
+        "primary_exchange": "XASX"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0042-lookup_ts_maturity",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ts_maturity",
+      "question": "What is the maturity date for term sheet TS-0211?",
+      "template_question": "What is the maturity date of term sheet TS-0211?",
+      "params": {
+        "instrument_id": "TS-0211"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0043-lookup_ts_spread",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_spread",
+      "question": "What is the spread in basis points for term sheet TS-0199?",
+      "template_question": "What is the spread in basis points on term sheet TS-0199?",
+      "params": {
+        "instrument_id": "TS-0199"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0044-lookup_blotter_counterparty",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_blotter_counterparty",
+      "question": "What is the identity of the party involved in trade TRD-2025-000253?",
+      "template_question": "Who is the counterparty on trade TRD-2025-000253?",
+      "params": {
+        "trade_id": "TRD-2025-000253"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0045-lookup_cp_isda",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_isda",
+      "question": "What is the governing ISDA Master Agreement version for Halcyon Holdings?",
+      "template_question": "Which ISDA Master Agreement version governs Halcyon Holdings?",
+      "params": {
+        "counterparty_name": "Halcyon Holdings"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0046-lookup_ts_maturity",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ts_maturity",
+      "question": "What is the maturity date for term sheet TS-0009?",
+      "template_question": "What is the maturity date of term sheet TS-0009?",
+      "params": {
+        "instrument_id": "TS-0009"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0047-lookup_cp_mta",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_mta",
+      "question": "What is the minimum transfer amount for Tanaka Holdings?",
+      "template_question": "What is the minimum transfer amount for Tanaka Holdings?",
+      "params": {
+        "counterparty_name": "Tanaka Holdings"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0048-lookup_ins_assetclass",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ins_assetclass",
+      "question": "What is the asset class of instrument INS-0044?",
+      "template_question": "What asset class is instrument INS-0044?",
+      "params": {
+        "instrument_id": "INS-0044"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0049-ft_blotter_comment",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "ft_blotter_comment",
+      "question": "What is the comment associated with trade ID TRD-2025-000879?",
+      "template_question": "What comment is recorded for trade TRD-2025-000879?",
+      "params": {
+        "trade_id": "TRD-2025-000879"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0050-lookup_ts_maturity",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ts_maturity",
+      "question": "What is the maturity date for term sheet TS-0122?",
+      "template_question": "What is the maturity date of term sheet TS-0122?",
+      "params": {
+        "instrument_id": "TS-0122"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0051-lookup_ts_maturity",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ts_maturity",
+      "question": "What is the maturity date for the term sheet with ID TS-0174?",
+      "template_question": "What is the maturity date of term sheet TS-0174?",
+      "params": {
+        "instrument_id": "TS-0174"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0052-lookup_cp_mta",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_mta",
+      "question": "What is the lowest amount that can be transferred to Meridian Securities?",
+      "template_question": "What is the minimum transfer amount for Meridian Securities?",
+      "params": {
+        "counterparty_name": "Meridian Securities"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0053-lookup_pos_mv",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_pos_mv",
+      "question": "What is the market value of TS-0026 in the GOVT book as of 2026-03-31?",
+      "template_question": "What is the market value of TS-0026 in the GOVT book as of 2026-03-31?",
+      "params": {
+        "book": "GOVT",
+        "instrument_id": "TS-0026",
+        "as_of_date": "2026-03-31"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0054-table_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ins_by_assetclass_exch",
+      "question": "What are the instrument IDs, ISINs, and tickers for all CREDIT instruments listed on the XNAS exchange?",
+      "template_question": "For all CREDIT instruments on XNAS, give the instrument ID, ISIN and ticker of each.",
+      "params": {
+        "asset_class": "CREDIT",
+        "primary_exchange": "XNAS"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0055-table_ts_by_product_ccy",
+      "family": "term_sheet",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ts_by_product_ccy",
+      "question": "What are the instrument IDs, fixed rates, and maturity dates for all BASIS_SWAP term sheets denominated in EUR?",
+      "template_question": "For all BASIS_SWAP term sheets in EUR, give the instrument ID, fixed rate and maturity date of each.",
+      "params": {
+        "product": "BASIS_SWAP",
+        "currency": "EUR"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0056-table_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ins_by_assetclass_exch",
+      "question": "What are the instrument IDs, ISINs, and tickers for all RATES instruments listed on the XASX?",
+      "template_question": "For all RATES instruments on XASX, give the instrument ID, ISIN and ticker of each.",
+      "params": {
+        "asset_class": "RATES",
+        "primary_exchange": "XASX"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0057-lookup_blotter_price",
+      "family": "blotter",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_blotter_price",
+      "question": "What is the price or rate associated with trade ID TRD-2023-000087?",
+      "template_question": "What price or rate was booked for trade TRD-2023-000087?",
+      "params": {
+        "trade_id": "TRD-2023-000087"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0058-ft_cp_clause",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "hard",
+      "generating_intent": "ft_cp_clause",
+      "question": "What is the CSA clause for Tanaka Holdings?",
+      "template_question": "What does the CSA clause for Tanaka Holdings say?",
+      "params": {
+        "counterparty_name": "Tanaka Holdings"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0059-lookup_cp_sector",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_cp_sector",
+      "question": "In which sector is Cavendish Investment Bank located?",
+      "template_question": "What sector is Cavendish Investment Bank in?",
+      "params": {
+        "counterparty_name": "Cavendish Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0060-ft_pos_commentary",
+      "family": "positions",
+      "answer_type": "text",
+      "difficulty": "hard",
+      "generating_intent": "ft_pos_commentary",
+      "question": "What desk commentary is recorded for TS-0138 in the RATES book as of 2026-05-29?",
+      "template_question": "What desk commentary is recorded for TS-0138 in the RATES book as of 2026-05-29?",
+      "params": {
+        "book": "RATES",
+        "instrument_id": "TS-0138",
+        "as_of_date": "2026-05-29"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0061-lookup_ts_effective",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_effective",
+      "question": "What is the effective date of the term sheet with identifier TS-0011?",
+      "template_question": "What is the effective date of term sheet TS-0011?",
+      "params": {
+        "instrument_id": "TS-0011"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0062-lookup_blotter_notional",
+      "family": "blotter",
+      "answer_type": "number",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_notional",
+      "question": "What is the notional of the trade with ID TRD-2023-000473?",
+      "template_question": "What is the notional of trade TRD-2023-000473?",
+      "params": {
+        "trade_id": "TRD-2023-000473"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0063-list_blotter_by_book_cpty_date",
+      "family": "blotter",
+      "answer_type": "list",
+      "difficulty": "hard",
+      "generating_intent": "list_blotter_by_book_cpty_date",
+      "question": "What are the trade IDs that have been booked under the RATES table where the account is Drachen Investment Bank and the transaction date is 2023-04-10?",
+      "template_question": "List the trade IDs booked in RATES facing Drachen Investment Bank on 2023-04-10.",
+      "params": {
+        "book": "RATES",
+        "counterparty_name": "Drachen Investment Bank",
+        "trade_date": "2023-04-10"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0064-lookup_cp_csa",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_csa",
+      "question": "Does Halcyon Investment Bank have a Centralized Securities Agreement?",
+      "template_question": "Is a CSA in place for Halcyon Investment Bank?",
+      "params": {
+        "counterparty_name": "Halcyon Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": [
+        {
+          "type": "constraint_drift",
+          "severity": "high",
+          "detail": "CSA (Credit Support Annex) mis-glossed as 'centralized securities' and acronym 'CSA' dropped entirely — asks about a concept absent from the corpus"
+        }
+      ]
+    },
+    {
+      "id": "qa-0065-list_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_assetclass_exch",
+      "question": "List the tickers of GOVT instruments listed on XLON.",
+      "template_question": "List the tickers of GOVT instruments listed on XLON.",
+      "params": {
+        "asset_class": "GOVT",
+        "primary_exchange": "XLON"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0066-lookup_cp_threshold",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_threshold",
+      "question": "What is the CSA threshold for Granite Investment Bank?",
+      "template_question": "What is the CSA threshold for Granite Investment Bank?",
+      "params": {
+        "counterparty_name": "Granite Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0067-list_ins_by_sector_ccy",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_sector_ccy",
+      "question": "List the instrument IDs of Pension Fund instruments denominated in JPY.",
+      "template_question": "List the instrument IDs of Pension Fund instruments denominated in JPY.",
+      "params": {
+        "sector": "Pension Fund",
+        "currency": "JPY"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0068-lookup_ts_payfreq",
+      "family": "term_sheet",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_payfreq",
+      "question": "What is the payment frequency for the term sheet with identifier TS-0229?",
+      "template_question": "What is the payment frequency of term sheet TS-0229?",
+      "params": {
+        "instrument_id": "TS-0229"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0069-lookup_cp_mta",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_mta",
+      "question": "what is the minimum transfer amount for halcyon holdings?",
+      "template_question": "What is the minimum transfer amount for Halcyon Holdings?",
+      "params": {
+        "counterparty_name": "Halcyon Holdings"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0070-lookup_ts_fixed_rate",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_fixed_rate",
+      "question": "What is the fixed interest rate percentage for term sheet TS-0094?",
+      "template_question": "What is the fixed rate (in percent) on term sheet TS-0094?",
+      "params": {
+        "instrument_id": "TS-0094"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0071-lookup_cp_netting",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_netting",
+      "question": "Is close-out netting applicable to Kestrel Securities?",
+      "template_question": "Does close-out netting apply for Kestrel Securities?",
+      "params": {
+        "counterparty_name": "Kestrel Securities"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0072-list_ins_by_sector_ccy",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_sector_ccy",
+      "question": "List the instrument IDs of Insurer instruments denominated in CAD.",
+      "template_question": "List the instrument IDs of Insurer instruments denominated in CAD.",
+      "params": {
+        "sector": "Insurer",
+        "currency": "CAD"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0073-lookup_cp_threshold",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_threshold",
+      "question": "What is the CSA threshold for Northgate Investment Bank?",
+      "template_question": "What is the CSA threshold for Northgate Investment Bank?",
+      "params": {
+        "counterparty_name": "Northgate Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0074-lookup_ins_exchange",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ins_exchange",
+      "question": "What is the primary exchange code for instrument INS-0077?",
+      "template_question": "What is the primary exchange (MIC) of instrument INS-0077?",
+      "params": {
+        "instrument_id": "INS-0077"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0075-lookup_cp_csa",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_csa",
+      "question": "Does Meridian Securities have a Custodial Account (CSA) set up?",
+      "template_question": "Is a CSA in place for Meridian Securities?",
+      "params": {
+        "counterparty_name": "Meridian Securities"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": [
+        {
+          "type": "constraint_drift",
+          "severity": "medium",
+          "detail": "CSA (Credit Support Annex) mis-glossed as 'custodial account'"
+        }
+      ]
+    },
+    {
+      "id": "qa-0076-table_ts_by_product_ccy",
+      "family": "term_sheet",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ts_by_product_ccy",
+      "question": "For all CDS term sheets in CAD, give the instrument ID, fixed rate and maturity date of each.",
+      "template_question": "For all CDS term sheets in CAD, give the instrument ID, fixed rate and maturity date of each.",
+      "params": {
+        "product": "CDS",
+        "currency": "CAD"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0077-lookup_ts_notional",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ts_notional",
+      "question": "What is the notional value of the term sheet with identifier TS-0138?",
+      "template_question": "What is the notional of term sheet TS-0138?",
+      "params": {
+        "instrument_id": "TS-0138"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0078-lookup_pos_qty",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_pos_qty",
+      "question": "What quantity of TS-0237 is held in the GOVT book as of 2026-03-31?",
+      "template_question": "What quantity of TS-0237 is held in the GOVT book as of 2026-03-31?",
+      "params": {
+        "book": "GOVT",
+        "instrument_id": "TS-0237",
+        "as_of_date": "2026-03-31"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0079-lookup_pos_qty",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_pos_qty",
+      "question": "What quantity of TS-0107 is held in the GOVT book as of 2026-06-19?",
+      "template_question": "What quantity of TS-0107 is held in the GOVT book as of 2026-06-19?",
+      "params": {
+        "book": "GOVT",
+        "instrument_id": "TS-0107",
+        "as_of_date": "2026-06-19"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0080-lookup_cp_agreement",
+      "family": "counterparty",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_agreement",
+      "question": "What is the ISDA agreement date for Cavendish Investment Bank?",
+      "template_question": "What is the ISDA agreement date for Cavendish Investment Bank?",
+      "params": {
+        "counterparty_name": "Cavendish Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0081-list_ts_by_product_ccy",
+      "family": "term_sheet",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ts_by_product_ccy",
+      "question": "List the instrument IDs of all FIXED_BOND term sheets denominated in AUD.",
+      "template_question": "List the instrument IDs of all FIXED_BOND term sheets denominated in AUD.",
+      "params": {
+        "product": "FIXED_BOND",
+        "currency": "AUD"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0082-lookup_ins_isin",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ins_isin",
+      "question": "What is the ISIN for instrument INS-0029?",
+      "template_question": "What is the ISIN of instrument INS-0029?",
+      "params": {
+        "instrument_id": "INS-0029"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0083-ft_blotter_comment",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "ft_blotter_comment",
+      "question": "What comment is associated with the trade ID TRD-2025-000245?",
+      "template_question": "What comment is recorded for trade TRD-2025-000245?",
+      "params": {
+        "trade_id": "TRD-2025-000245"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0084-lookup_pos_upnl",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "hard",
+      "generating_intent": "lookup_pos_upnl",
+      "question": "What is the unrealized PnL of TS-0156 in the RATES book as of 2026-06-19?",
+      "template_question": "What is the unrealized PnL of TS-0156 in the RATES book as of 2026-06-19?",
+      "params": {
+        "book": "RATES",
+        "instrument_id": "TS-0156",
+        "as_of_date": "2026-06-19"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0085-list_blotter_by_book_cpty_date",
+      "family": "blotter",
+      "answer_type": "list",
+      "difficulty": "hard",
+      "generating_intent": "list_blotter_by_book_cpty_date",
+      "question": "List the trade IDs booked in EQ facing Albion Investment Bank on 2024-07-22.",
+      "template_question": "List the trade IDs booked in EQ facing Albion Investment Bank on 2024-07-22.",
+      "params": {
+        "book": "EQ",
+        "counterparty_name": "Albion Investment Bank",
+        "trade_date": "2024-07-22"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0086-lookup_ins_ticker",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ins_ticker",
+      "question": "What is the ticker symbol for the instrument with ID INS-0114?",
+      "template_question": "What is the ticker of instrument INS-0114?",
+      "params": {
+        "instrument_id": "INS-0114"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0087-lookup_cp_sector",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_cp_sector",
+      "question": "In what sector is Halcyon Investment Bank located?",
+      "template_question": "What sector is Halcyon Investment Bank in?",
+      "params": {
+        "counterparty_name": "Halcyon Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0088-list_ts_by_law_ccy",
+      "family": "term_sheet",
+      "answer_type": "list",
+      "difficulty": "hard",
+      "generating_intent": "list_ts_by_law_ccy",
+      "question": "List the instrument IDs of term sheets in AUD governed by New York law.",
+      "template_question": "List the instrument IDs of term sheets in AUD governed by New York law.",
+      "params": {
+        "governing_law": "New York law",
+        "currency": "AUD"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0089-lookup_cp_csa",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_csa",
+      "question": "Is a CSA in place for Aurora Asset Mgmt?",
+      "template_question": "Is a CSA in place for Aurora Asset Mgmt?",
+      "params": {
+        "counterparty_name": "Aurora Asset Mgmt"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0090-lookup_blotter_maturity",
+      "family": "blotter",
+      "answer_type": "date",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_maturity",
+      "question": "What is the maturity date for trade ID TRD-2023-001581?",
+      "template_question": "What is the maturity date of trade TRD-2023-001581?",
+      "params": {
+        "trade_id": "TRD-2023-001581"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0091-lookup_cp_ia",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "hard",
+      "generating_intent": "lookup_cp_ia",
+      "question": "What is the independent percentage that applies to Albion Investment Bank?",
+      "template_question": "What independent amount percentage applies to Albion Investment Bank?",
+      "params": {
+        "counterparty_name": "Albion Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0092-lookup_blotter_maturity",
+      "family": "blotter",
+      "answer_type": "date",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_maturity",
+      "question": "What is the maturity date for trade TRD-2023-000955?",
+      "template_question": "What is the maturity date of trade TRD-2023-000955?",
+      "params": {
+        "trade_id": "TRD-2023-000955"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0093-lookup_cp_country",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_cp_country",
+      "question": "Where is the Brunswick Bank headquartered?",
+      "template_question": "In which country is Brunswick Bank domiciled?",
+      "params": {
+        "counterparty_name": "Brunswick Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0094-list_ins_by_sector_ccy",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_sector_ccy",
+      "question": "What are the instrument IDs of all Asset Manager instruments that have a currency equal to 'USD'?",
+      "template_question": "List the instrument IDs of Asset Manager instruments denominated in USD.",
+      "params": {
+        "sector": "Asset Manager",
+        "currency": "USD"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0095-lookup_blotter_status",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_status",
+      "question": "What is the status of the trade with ID TRD-2024-000196?",
+      "template_question": "What is the status of trade TRD-2024-000196?",
+      "params": {
+        "trade_id": "TRD-2024-000196"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0096-lookup_ins_assetclass",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ins_assetclass",
+      "question": "What is the asset class of instrument INS-0050?",
+      "template_question": "What asset class is instrument INS-0050?",
+      "params": {
+        "instrument_id": "INS-0050"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0097-lookup_ins_isin",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ins_isin",
+      "question": "What is the ISIN for the instrument with identifier INS-0102?",
+      "template_question": "What is the ISIN of instrument INS-0102?",
+      "params": {
+        "instrument_id": "INS-0102"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0098-lookup_ts_maturity",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ts_maturity",
+      "question": "What is the maturity date for the term sheet with ID TS-0030?",
+      "template_question": "What is the maturity date of term sheet TS-0030?",
+      "params": {
+        "instrument_id": "TS-0030"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0099-lookup_pos_mv",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_pos_mv",
+      "question": "What is the market value of TS-0169 in the GOVT book as of 2026-06-19?",
+      "template_question": "What is the market value of TS-0169 in the GOVT book as of 2026-06-19?",
+      "params": {
+        "book": "GOVT",
+        "instrument_id": "TS-0169",
+        "as_of_date": "2026-06-19"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0100-lookup_pos_mv",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_pos_mv",
+      "question": "What is the market value of TS-0210 in the RATES book as of 2026-05-29?",
+      "template_question": "What is the market value of TS-0210 in the RATES book as of 2026-05-29?",
+      "params": {
+        "book": "RATES",
+        "instrument_id": "TS-0210",
+        "as_of_date": "2026-05-29"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0101-lookup_cp_country",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_cp_country",
+      "question": "Where is Lyonnaise Funds plc headquartered?",
+      "template_question": "In which country is Lyonnaise Funds plc domiciled?",
+      "params": {
+        "counterparty_name": "Lyonnaise Funds plc"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0102-lookup_ins_ticker",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ins_ticker",
+      "question": "What is the ticker symbol for the instrument with ID INS-0089?",
+      "template_question": "What is the ticker of instrument INS-0089?",
+      "params": {
+        "instrument_id": "INS-0089"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0103-lookup_cp_netting",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_netting",
+      "question": "Is close-out netting applicable to Albion Investment Bank?",
+      "template_question": "Does close-out netting apply for Albion Investment Bank?",
+      "params": {
+        "counterparty_name": "Albion Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0104-list_blotter_by_book_cpty_date",
+      "family": "blotter",
+      "answer_type": "list",
+      "difficulty": "hard",
+      "generating_intent": "list_blotter_by_book_cpty_date",
+      "question": "What are the trade IDs that were booked under the RATES table where the counterpart is Kestrel Bank and the date is 2025-09-03?",
+      "template_question": "List the trade IDs booked in RATES facing Kestrel Bank on 2025-09-03.",
+      "params": {
+        "book": "RATES",
+        "counterparty_name": "Kestrel Bank",
+        "trade_date": "2025-09-03"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0105-list_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_assetclass_exch",
+      "question": "What are the ticker symbols for all credit securities that are traded on the NASDAQ OMX Stock Market (XNAS)?",
+      "template_question": "List the tickers of CREDIT instruments listed on XNAS.",
+      "params": {
+        "asset_class": "CREDIT",
+        "primary_exchange": "XNAS"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0106-lookup_blotter_notional",
+      "family": "blotter",
+      "answer_type": "number",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_notional",
+      "question": "What is the notional value of trade TRD-2026-001220?",
+      "template_question": "What is the notional of trade TRD-2026-001220?",
+      "params": {
+        "trade_id": "TRD-2026-001220"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0107-lookup_blotter_notional",
+      "family": "blotter",
+      "answer_type": "number",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_notional",
+      "question": "What is the notional value of the trade with the ID TRD-2023-001856?",
+      "template_question": "What is the notional of trade TRD-2023-001856?",
+      "params": {
+        "trade_id": "TRD-2023-001856"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0108-list_ts_by_product_ccy",
+      "family": "term_sheet",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ts_by_product_ccy",
+      "question": "List the instrument IDs of all BASIS_SWAP term sheets denominated in GBP.",
+      "template_question": "List the instrument IDs of all BASIS_SWAP term sheets denominated in GBP.",
+      "params": {
+        "product": "BASIS_SWAP",
+        "currency": "GBP"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0109-lookup_ts_payfreq",
+      "family": "term_sheet",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_payfreq",
+      "question": "What is the payment frequency for the term sheet with ID TS-0094?",
+      "template_question": "What is the payment frequency of term sheet TS-0094?",
+      "params": {
+        "instrument_id": "TS-0094"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0110-lookup_blotter_notional",
+      "family": "blotter",
+      "answer_type": "number",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_notional",
+      "question": "What is the notional value of trade TRD-2024-000135?",
+      "template_question": "What is the notional of trade TRD-2024-000135?",
+      "params": {
+        "trade_id": "TRD-2024-000135"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0111-lookup_pos_mv",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_pos_mv",
+      "question": "What is the market value of TS-0156 in the RATES book as of 2026-06-19?",
+      "template_question": "What is the market value of TS-0156 in the RATES book as of 2026-06-19?",
+      "params": {
+        "book": "RATES",
+        "instrument_id": "TS-0156",
+        "as_of_date": "2026-06-19"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0112-lookup_ts_effective",
+      "family": "term_sheet",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_effective",
+      "question": "What is the effective date of the term sheet with identifier TS-0039?",
+      "template_question": "What is the effective date of term sheet TS-0039?",
+      "params": {
+        "instrument_id": "TS-0039"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0113-lookup_pos_upnl",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "hard",
+      "generating_intent": "lookup_pos_upnl",
+      "question": "What is the unrealized PnL for instrument TS-0217 in the RATES book on 2026-06-19?",
+      "template_question": "What is the unrealized PnL of TS-0217 in the RATES book as of 2026-06-19?",
+      "params": {
+        "book": "RATES",
+        "instrument_id": "TS-0217",
+        "as_of_date": "2026-06-19"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0114-lookup_blotter_counterparty",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_blotter_counterparty",
+      "question": "What is the identity of the party involved in trade TRD-2025-000723?",
+      "template_question": "Who is the counterparty on trade TRD-2025-000723?",
+      "params": {
+        "trade_id": "TRD-2025-000723"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0115-lookup_ts_law",
+      "family": "term_sheet",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_law",
+      "question": "What is the applicable law for term sheet TS-0240?",
+      "template_question": "Which law governs term sheet TS-0240?",
+      "params": {
+        "instrument_id": "TS-0240"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0116-ft_pos_commentary",
+      "family": "positions",
+      "answer_type": "text",
+      "difficulty": "hard",
+      "generating_intent": "ft_pos_commentary",
+      "question": "What desk commentary is recorded for 'TS-0126' in the 'GOVT' book on 2026-05-29?",
+      "template_question": "What desk commentary is recorded for TS-0126 in the GOVT book as of 2026-05-29?",
+      "params": {
+        "book": "GOVT",
+        "instrument_id": "TS-0126",
+        "as_of_date": "2026-05-29"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0117-list_ins_by_sector_ccy",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_sector_ccy",
+      "question": "What are the instrument IDs for all bank instruments that are denominated in British Pounds (GBP)?",
+      "template_question": "List the instrument IDs of Bank instruments denominated in GBP.",
+      "params": {
+        "sector": "Bank",
+        "currency": "GBP"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0118-list_blotter_by_book_cpty_date",
+      "family": "blotter",
+      "answer_type": "list",
+      "difficulty": "hard",
+      "generating_intent": "list_blotter_by_book_cpty_date",
+      "question": "List the trade IDs booked in GOVT facing Tanaka Funds plc on 2023-09-13.",
+      "template_question": "List the trade IDs booked in GOVT facing Tanaka Funds plc on 2023-09-13.",
+      "params": {
+        "book": "GOVT",
+        "counterparty_name": "Tanaka Funds plc",
+        "trade_date": "2023-09-13"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0119-lookup_ts_fixed_rate",
+      "family": "term_sheet",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_fixed_rate",
+      "question": "What is the fixed interest rate percentage for term sheet TS-0047?",
+      "template_question": "What is the fixed rate (in percent) on term sheet TS-0047?",
+      "params": {
+        "instrument_id": "TS-0047"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0120-lookup_cp_csa",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_csa",
+      "question": "Does Belvedere Capital have a Custodial Account (CSA) in place?",
+      "template_question": "Is a CSA in place for Belvedere Capital?",
+      "params": {
+        "counterparty_name": "Belvedere Capital"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": [
+        {
+          "type": "constraint_drift",
+          "severity": "medium",
+          "detail": "CSA (Credit Support Annex) mis-glossed as 'custodial account'"
+        }
+      ]
+    },
+    {
+      "id": "qa-0121-lookup_blotter_currency",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_currency",
+      "question": "What currency is the trade with ID TRD-2024-000634 denominated in?",
+      "template_question": "What currency is trade TRD-2024-000634 in?",
+      "params": {
+        "trade_id": "TRD-2024-000634"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0122-lookup_ins_exchange",
+      "family": "instrument",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_ins_exchange",
+      "question": "What is the primary exchange MIC for instrument INS-0060?",
+      "template_question": "What is the primary exchange (MIC) of instrument INS-0060?",
+      "params": {
+        "instrument_id": "INS-0060"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0123-lookup_blotter_price",
+      "family": "blotter",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_blotter_price",
+      "question": "What is the price or rate that was booked for the trade with ID TRD-2024-001178?",
+      "template_question": "What price or rate was booked for trade TRD-2024-001178?",
+      "params": {
+        "trade_id": "TRD-2024-001178"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0124-list_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ins_by_assetclass_exch",
+      "question": "What are the ticker symbols for all credit instruments that are traded on the Xeterna Securities Exchange (XTSE)?",
+      "template_question": "List the tickers of CREDIT instruments listed on XTSE.",
+      "params": {
+        "asset_class": "CREDIT",
+        "primary_exchange": "XTSE"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0125-lookup_cp_csa",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_csa",
+      "question": "Does Albion Investment Bank have a Collective Security Agreement?",
+      "template_question": "Is a CSA in place for Albion Investment Bank?",
+      "params": {
+        "counterparty_name": "Albion Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": [
+        {
+          "type": "constraint_drift",
+          "severity": "high",
+          "detail": "CSA (Credit Support Annex) mis-glossed as 'collective security' and acronym 'CSA' dropped entirely — asks about a concept absent from the corpus"
+        }
+      ]
+    },
+    {
+      "id": "qa-0126-lookup_cp_agreement",
+      "family": "counterparty",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_agreement",
+      "question": "What is the ISDA agreement date for Granite Investment Bank?",
+      "template_question": "What is the ISDA agreement date for Granite Investment Bank?",
+      "params": {
+        "counterparty_name": "Granite Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0127-lookup_cp_agreement",
+      "family": "counterparty",
+      "answer_type": "date",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_agreement",
+      "question": "What is the ISDA agreement date for Westbridge Advisors?",
+      "template_question": "What is the ISDA agreement date for Westbridge Advisors?",
+      "params": {
+        "counterparty_name": "Westbridge Advisors"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0128-lookup_pos_upnl",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "hard",
+      "generating_intent": "lookup_pos_upnl",
+      "question": "What is the unrealized PnL of TS-0105 in the RATES book as of 2026-06-19?",
+      "template_question": "What is the unrealized PnL of TS-0105 in the RATES book as of 2026-06-19?",
+      "params": {
+        "book": "RATES",
+        "instrument_id": "TS-0105",
+        "as_of_date": "2026-06-19"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0129-lookup_cp_mta",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_mta",
+      "question": "What is the minimum transfer amount for Northgate Capital?",
+      "template_question": "What is the minimum transfer amount for Northgate Capital?",
+      "params": {
+        "counterparty_name": "Northgate Capital"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0130-lookup_ts_law",
+      "family": "term_sheet",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_ts_law",
+      "question": "What is the applicable law for the term sheet TS-0172?",
+      "template_question": "Which law governs term sheet TS-0172?",
+      "params": {
+        "instrument_id": "TS-0172"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0131-lookup_cp_ia",
+      "family": "counterparty",
+      "answer_type": "number",
+      "difficulty": "hard",
+      "generating_intent": "lookup_cp_ia",
+      "question": "What is the independent amount percentage applicable to Lyonnaise Funds plc?",
+      "template_question": "What independent amount percentage applies to Lyonnaise Funds plc?",
+      "params": {
+        "counterparty_name": "Lyonnaise Funds plc"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0132-table_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ins_by_assetclass_exch",
+      "question": "What are the GOVT instruments listed on XLON, including their corresponding instrument IDs, ISIN codes, and tickers?",
+      "template_question": "For all GOVT instruments on XLON, give the instrument ID, ISIN and ticker of each.",
+      "params": {
+        "asset_class": "GOVT",
+        "primary_exchange": "XLON"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0133-lookup_cp_netting",
+      "family": "counterparty",
+      "answer_type": "bool",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_netting",
+      "question": "Is close-out netting applicable to Halcyon Investment Bank?",
+      "template_question": "Does close-out netting apply for Halcyon Investment Bank?",
+      "params": {
+        "counterparty_name": "Halcyon Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0134-ft_pos_commentary",
+      "family": "positions",
+      "answer_type": "text",
+      "difficulty": "hard",
+      "generating_intent": "ft_pos_commentary",
+      "question": "What desk commentary is recorded for TS-0033 in the GOVT book on 2026-05-29?",
+      "template_question": "What desk commentary is recorded for TS-0033 in the GOVT book as of 2026-05-29?",
+      "params": {
+        "book": "GOVT",
+        "instrument_id": "TS-0033",
+        "as_of_date": "2026-05-29"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0135-ft_cp_clause",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "hard",
+      "generating_intent": "ft_cp_clause",
+      "question": "What does the CSA clause for Aurora Asset Mgmt say?",
+      "template_question": "What does the CSA clause for Aurora Asset Mgmt say?",
+      "params": {
+        "counterparty_name": "Aurora Asset Mgmt"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0136-list_blotter_by_book_cpty_date",
+      "family": "blotter",
+      "answer_type": "list",
+      "difficulty": "hard",
+      "generating_intent": "list_blotter_by_book_cpty_date",
+      "question": "List the trade IDs booked in RATES facing Solstice Funds plc on 2023-04-14.",
+      "template_question": "List the trade IDs booked in RATES facing Solstice Funds plc on 2023-04-14.",
+      "params": {
+        "book": "RATES",
+        "counterparty_name": "Solstice Funds plc",
+        "trade_date": "2023-04-14"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0137-lookup_pos_qty",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_pos_qty",
+      "question": "What quantity of TS-0140 is held in the CREDIT book as of 2026-03-31?",
+      "template_question": "What quantity of TS-0140 is held in the CREDIT book as of 2026-03-31?",
+      "params": {
+        "book": "CREDIT",
+        "instrument_id": "TS-0140",
+        "as_of_date": "2026-03-31"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0138-table_ts_by_product_ccy",
+      "family": "term_sheet",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ts_by_product_ccy",
+      "question": "For all BASIS_SWAP term sheets in GBP, give the instrument ID, fixed rate and maturity date of each.",
+      "template_question": "For all BASIS_SWAP term sheets in GBP, give the instrument ID, fixed rate and maturity date of each.",
+      "params": {
+        "product": "BASIS_SWAP",
+        "currency": "GBP"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0139-list_blotter_by_book_cpty_date",
+      "family": "blotter",
+      "answer_type": "list",
+      "difficulty": "hard",
+      "generating_intent": "list_blotter_by_book_cpty_date",
+      "question": "List the trade IDs booked in CREDIT facing Albion Investment Bank on 2023-01-16.",
+      "template_question": "List the trade IDs booked in CREDIT facing Albion Investment Bank on 2023-01-16.",
+      "params": {
+        "book": "CREDIT",
+        "counterparty_name": "Albion Investment Bank",
+        "trade_date": "2023-01-16"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0140-lookup_blotter_status",
+      "family": "blotter",
+      "answer_type": "text",
+      "difficulty": "easy",
+      "generating_intent": "lookup_blotter_status",
+      "question": "What is the status of the trade with ID TRD-2024-002003?",
+      "template_question": "What is the status of trade TRD-2024-002003?",
+      "params": {
+        "trade_id": "TRD-2024-002003"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0141-table_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ins_by_assetclass_exch",
+      "question": "For all GOVT instruments on XASX, give the instrument ID, ISIN and ticker of each.",
+      "template_question": "For all GOVT instruments on XASX, give the instrument ID, ISIN and ticker of each.",
+      "params": {
+        "asset_class": "GOVT",
+        "primary_exchange": "XASX"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0142-lookup_cp_isda",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "medium",
+      "generating_intent": "lookup_cp_isda",
+      "question": "What is the governing ISDA Master Agreement version for Drachen Investment Bank?",
+      "template_question": "Which ISDA Master Agreement version governs Drachen Investment Bank?",
+      "params": {
+        "counterparty_name": "Drachen Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0143-ft_cp_clause",
+      "family": "counterparty",
+      "answer_type": "text",
+      "difficulty": "hard",
+      "generating_intent": "ft_cp_clause",
+      "question": "Can you please look up the specific terms of the CSA (Canadian Securities Administrator) clause that applies to Solstice Investment Bank?",
+      "template_question": "What does the CSA clause for Solstice Investment Bank say?",
+      "params": {
+        "counterparty_name": "Solstice Investment Bank"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": [
+        {
+          "type": "constraint_drift",
+          "severity": "medium",
+          "detail": "CSA (Credit Support Annex) mis-glossed as 'canadian securities'"
+        }
+      ]
+    },
+    {
+      "id": "qa-0144-list_ts_by_product_ccy",
+      "family": "term_sheet",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ts_by_product_ccy",
+      "question": "What are the instrument IDs for all credit default swap (CDS) term sheets that are denominated in Canadian dollars (CAD)?",
+      "template_question": "List the instrument IDs of all CDS term sheets denominated in CAD.",
+      "params": {
+        "product": "CDS",
+        "currency": "CAD"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0145-table_ins_by_assetclass_exch",
+      "family": "instrument",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ins_by_assetclass_exch",
+      "question": "What are the instrument IDs, ISINs, and tickers for every EQUITY instrument listed on XTKS?",
+      "template_question": "For all EQUITY instruments on XTKS, give the instrument ID, ISIN and ticker of each.",
+      "params": {
+        "asset_class": "EQUITY",
+        "primary_exchange": "XTKS"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0146-table_ts_by_product_ccy",
+      "family": "term_sheet",
+      "answer_type": "table",
+      "difficulty": "hard",
+      "generating_intent": "table_ts_by_product_ccy",
+      "question": "What are the instrument IDs, fixed rates, and maturity dates for all FIXED_BOND term sheets denominated in AUD?",
+      "template_question": "For all FIXED_BOND term sheets in AUD, give the instrument ID, fixed rate and maturity date of each.",
+      "params": {
+        "product": "FIXED_BOND",
+        "currency": "AUD"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0147-list_ts_by_product_ccy",
+      "family": "term_sheet",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ts_by_product_ccy",
+      "question": "What are the instrument IDs for all FRN term sheets that are denominated in Swiss Francs (CHF)?",
+      "template_question": "List the instrument IDs of all FRN term sheets denominated in CHF.",
+      "params": {
+        "product": "FRN",
+        "currency": "CHF"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0148-list_ts_by_product_ccy",
+      "family": "term_sheet",
+      "answer_type": "list",
+      "difficulty": "medium",
+      "generating_intent": "list_ts_by_product_ccy",
+      "question": "What are the instrument IDs for all BASIS_SWAP term sheets that have an exchange rate denominated in Euros?",
+      "template_question": "List the instrument IDs of all BASIS_SWAP term sheets denominated in EUR.",
+      "params": {
+        "product": "BASIS_SWAP",
+        "currency": "EUR"
+      },
+      "param_note": "",
+      "is_rephrased": true,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    },
+    {
+      "id": "qa-0149-lookup_pos_qty",
+      "family": "positions",
+      "answer_type": "number",
+      "difficulty": "medium",
+      "generating_intent": "lookup_pos_qty",
+      "question": "What quantity of TS-0222 is held in the RATES book as of 2026-05-29?",
+      "template_question": "What quantity of TS-0222 is held in the RATES book as of 2026-05-29?",
+      "params": {
+        "book": "RATES",
+        "instrument_id": "TS-0222",
+        "as_of_date": "2026-05-29"
+      },
+      "param_note": "",
+      "is_rephrased": false,
+      "anchor_ok": true,
+      "missing_anchors": [],
+      "programmatic_defects": [],
+      "drift": []
+    }
+  ]
+}

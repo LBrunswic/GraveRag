@@ -1,0 +1,553 @@
+{
+  "seed": 42,
+  "n_workbooks": 22,
+  "total_rows": 4916,
+  "files": [
+    {
+      "file": "blotter_rates_01.xlsx",
+      "size_bytes": 41844,
+      "variant": {
+        "case": "asis",
+        "date_fmt": "iso",
+        "shuffle": false,
+        "comma_numbers": true,
+        "miss_rate": 0.11511055118835568,
+        "syn_idx": 3
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        },
+        {
+          "sheet": "Positions",
+          "family": "positions",
+          "rows": 130,
+          "cols": 13,
+          "desc": "Positions & P&L: as-of snapshot per book x instrument (notional, MtM, uPnL/rPnL, DV01/CS01/delta, desk commentary)."
+        }
+      ]
+    },
+    {
+      "file": "blotter_credit_02.xlsx",
+      "size_bytes": 35253,
+      "variant": {
+        "case": "title",
+        "date_fmt": "eu",
+        "shuffle": false,
+        "comma_numbers": true,
+        "miss_rate": 0.05900367136667696,
+        "syn_idx": 3
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        },
+        {
+          "sheet": "TermSheets",
+          "family": "term_sheet",
+          "rows": 28,
+          "cols": 21,
+          "desc": "Swap/bond term sheet: product, effective/maturity dates, fixed/float legs, day-counts, spread, ISIN/CUSIP, governing law."
+        }
+      ]
+    },
+    {
+      "file": "blotter_fx_03.xlsx",
+      "size_bytes": 30431,
+      "variant": {
+        "case": "title",
+        "date_fmt": "us",
+        "shuffle": true,
+        "comma_numbers": false,
+        "miss_rate": 0.10773280977186239,
+        "syn_idx": 0
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        }
+      ]
+    },
+    {
+      "file": "blotter_eq_04.xlsx",
+      "size_bytes": 41651,
+      "variant": {
+        "case": "snake",
+        "date_fmt": "iso",
+        "shuffle": false,
+        "comma_numbers": false,
+        "miss_rate": 0.12900330752703348,
+        "syn_idx": 0
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        },
+        {
+          "sheet": "Positions",
+          "family": "positions",
+          "rows": 130,
+          "cols": 13,
+          "desc": "Positions & P&L: as-of snapshot per book x instrument (notional, MtM, uPnL/rPnL, DV01/CS01/delta, desk commentary)."
+        }
+      ]
+    },
+    {
+      "file": "blotter_govt_05.xlsx",
+      "size_bytes": 30641,
+      "variant": {
+        "case": "asis",
+        "date_fmt": "eu",
+        "shuffle": true,
+        "comma_numbers": false,
+        "miss_rate": 0.12133224195657256,
+        "syn_idx": 3
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        }
+      ]
+    },
+    {
+      "file": "blotter_commod_06.xlsx",
+      "size_bytes": 35012,
+      "variant": {
+        "case": "snake",
+        "date_fmt": "eu",
+        "shuffle": false,
+        "comma_numbers": false,
+        "miss_rate": 0.06709708093187236,
+        "syn_idx": 0
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        },
+        {
+          "sheet": "TermSheets",
+          "family": "term_sheet",
+          "rows": 28,
+          "cols": 21,
+          "desc": "Swap/bond term sheet: product, effective/maturity dates, fixed/float legs, day-counts, spread, ISIN/CUSIP, governing law."
+        }
+      ]
+    },
+    {
+      "file": "blotter_rates_07.xlsx",
+      "size_bytes": 41665,
+      "variant": {
+        "case": "asis",
+        "date_fmt": "iso",
+        "shuffle": false,
+        "comma_numbers": false,
+        "miss_rate": 0.1095468283155499,
+        "syn_idx": 2
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        },
+        {
+          "sheet": "Positions",
+          "family": "positions",
+          "rows": 130,
+          "cols": 13,
+          "desc": "Positions & P&L: as-of snapshot per book x instrument (notional, MtM, uPnL/rPnL, DV01/CS01/delta, desk commentary)."
+        }
+      ]
+    },
+    {
+      "file": "blotter_credit_08.xlsx",
+      "size_bytes": 30642,
+      "variant": {
+        "case": "upper",
+        "date_fmt": "iso",
+        "shuffle": true,
+        "comma_numbers": false,
+        "miss_rate": 0.1067350070099983,
+        "syn_idx": 3
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        }
+      ]
+    },
+    {
+      "file": "blotter_fx_09.xlsx",
+      "size_bytes": 31300,
+      "variant": {
+        "case": "upper",
+        "date_fmt": "native",
+        "shuffle": true,
+        "comma_numbers": false,
+        "miss_rate": 0.05606873259143735,
+        "syn_idx": 3
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        }
+      ]
+    },
+    {
+      "file": "blotter_eq_10.xlsx",
+      "size_bytes": 46382,
+      "variant": {
+        "case": "snake",
+        "date_fmt": "native",
+        "shuffle": true,
+        "comma_numbers": false,
+        "miss_rate": 0.14053162651188084,
+        "syn_idx": 3
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 210,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        },
+        {
+          "sheet": "Positions",
+          "family": "positions",
+          "rows": 130,
+          "cols": 13,
+          "desc": "Positions & P&L: as-of snapshot per book x instrument (notional, MtM, uPnL/rPnL, DV01/CS01/delta, desk commentary)."
+        },
+        {
+          "sheet": "TermSheets",
+          "family": "term_sheet",
+          "rows": 28,
+          "cols": 21,
+          "desc": "Swap/bond term sheet: product, effective/maturity dates, fixed/float legs, day-counts, spread, ISIN/CUSIP, governing law."
+        }
+      ]
+    },
+    {
+      "file": "term_sheets_01.xlsx",
+      "size_bytes": 15062,
+      "variant": {
+        "case": "snake",
+        "date_fmt": "mon",
+        "shuffle": true,
+        "comma_numbers": true,
+        "miss_rate": 0.12620322469123518,
+        "syn_idx": 1
+      },
+      "sheets": [
+        {
+          "sheet": "TermSheet",
+          "family": "term_sheet",
+          "rows": 80,
+          "cols": 21,
+          "desc": "Swap/bond term sheet: product, effective/maturity dates, fixed/float legs, day-counts, spread, ISIN/CUSIP, governing law."
+        }
+      ]
+    },
+    {
+      "file": "term_sheets_02.xlsx",
+      "size_bytes": 15354,
+      "variant": {
+        "case": "snake",
+        "date_fmt": "iso",
+        "shuffle": true,
+        "comma_numbers": true,
+        "miss_rate": 0.08518403214629389,
+        "syn_idx": 3
+      },
+      "sheets": [
+        {
+          "sheet": "TermSheet",
+          "family": "term_sheet",
+          "rows": 80,
+          "cols": 21,
+          "desc": "Swap/bond term sheet: product, effective/maturity dates, fixed/float legs, day-counts, spread, ISIN/CUSIP, governing law."
+        }
+      ]
+    },
+    {
+      "file": "term_sheets_03.xlsx",
+      "size_bytes": 14885,
+      "variant": {
+        "case": "upper",
+        "date_fmt": "iso",
+        "shuffle": false,
+        "comma_numbers": false,
+        "miss_rate": 0.1296943638307716,
+        "syn_idx": 0
+      },
+      "sheets": [
+        {
+          "sheet": "TermSheet",
+          "family": "term_sheet",
+          "rows": 80,
+          "cols": 21,
+          "desc": "Swap/bond term sheet: product, effective/maturity dates, fixed/float legs, day-counts, spread, ISIN/CUSIP, governing law."
+        }
+      ]
+    },
+    {
+      "file": "positions_pnl_01.xlsx",
+      "size_bytes": 38800,
+      "variant": {
+        "case": "asis",
+        "date_fmt": "eu",
+        "shuffle": false,
+        "comma_numbers": false,
+        "miss_rate": 0.12780739073220188,
+        "syn_idx": 2
+      },
+      "sheets": [
+        {
+          "sheet": "PositionsPnL",
+          "family": "positions",
+          "rows": 433,
+          "cols": 13,
+          "desc": "Positions & P&L: as-of snapshot per book x instrument (notional, MtM, uPnL/rPnL, DV01/CS01/delta, desk commentary)."
+        }
+      ]
+    },
+    {
+      "file": "positions_pnl_02.xlsx",
+      "size_bytes": 38982,
+      "variant": {
+        "case": "upper",
+        "date_fmt": "native",
+        "shuffle": false,
+        "comma_numbers": false,
+        "miss_rate": 0.13924968805974175,
+        "syn_idx": 0
+      },
+      "sheets": [
+        {
+          "sheet": "PositionsPnL",
+          "family": "positions",
+          "rows": 433,
+          "cols": 13,
+          "desc": "Positions & P&L: as-of snapshot per book x instrument (notional, MtM, uPnL/rPnL, DV01/CS01/delta, desk commentary)."
+        }
+      ]
+    },
+    {
+      "file": "positions_pnl_03.xlsx",
+      "size_bytes": 39194,
+      "variant": {
+        "case": "title",
+        "date_fmt": "eu",
+        "shuffle": true,
+        "comma_numbers": false,
+        "miss_rate": 0.13454558810312622,
+        "syn_idx": 1
+      },
+      "sheets": [
+        {
+          "sheet": "PositionsPnL",
+          "family": "positions",
+          "rows": 434,
+          "cols": 13,
+          "desc": "Positions & P&L: as-of snapshot per book x instrument (notional, MtM, uPnL/rPnL, DV01/CS01/delta, desk commentary)."
+        }
+      ]
+    },
+    {
+      "file": "counterparty_isda_register_01.xlsx",
+      "size_bytes": 7919,
+      "variant": {
+        "case": "asis",
+        "date_fmt": "native",
+        "shuffle": false,
+        "comma_numbers": false,
+        "miss_rate": 0.06231814834352091,
+        "syn_idx": 2
+      },
+      "sheets": [
+        {
+          "sheet": "Counterparties",
+          "family": "counterparty",
+          "rows": 21,
+          "cols": 18,
+          "desc": "Counterparty/ISDA/CSA register: name, LEI, rating, ISDA version, governing law, CSA threshold/MTA/IA, clause text."
+        }
+      ]
+    },
+    {
+      "file": "counterparty_isda_register_02.xlsx",
+      "size_bytes": 7960,
+      "variant": {
+        "case": "title",
+        "date_fmt": "mon",
+        "shuffle": false,
+        "comma_numbers": false,
+        "miss_rate": 0.14209256308815527,
+        "syn_idx": 1
+      },
+      "sheets": [
+        {
+          "sheet": "ISDA_CSA",
+          "family": "counterparty",
+          "rows": 21,
+          "cols": 18,
+          "desc": "Counterparty/ISDA/CSA register: name, LEI, rating, ISDA version, governing law, CSA threshold/MTA/IA, clause text."
+        }
+      ]
+    },
+    {
+      "file": "market_reference_static_01.xlsx",
+      "size_bytes": 10276,
+      "variant": {
+        "case": "snake",
+        "date_fmt": "us",
+        "shuffle": true,
+        "comma_numbers": false,
+        "miss_rate": 0.0851464620994227,
+        "syn_idx": 0
+      },
+      "sheets": [
+        {
+          "sheet": "Instruments",
+          "family": "instrument",
+          "rows": 65,
+          "cols": 10,
+          "desc": "Market-reference/instrument-static lookup: ticker, ISIN, CUSIP, FIGI, asset class, exchange, currency, issuer LEI."
+        }
+      ]
+    },
+    {
+      "file": "market_reference_static_02.xlsx",
+      "size_bytes": 10285,
+      "variant": {
+        "case": "asis",
+        "date_fmt": "iso",
+        "shuffle": true,
+        "comma_numbers": false,
+        "miss_rate": 0.06594143624255897,
+        "syn_idx": 2
+      },
+      "sheets": [
+        {
+          "sheet": "Instruments",
+          "family": "instrument",
+          "rows": 65,
+          "cols": 10,
+          "desc": "Market-reference/instrument-static lookup: ticker, ISIN, CUSIP, FIGI, asset class, exchange, currency, issuer LEI."
+        }
+      ]
+    },
+    {
+      "file": "trade_pack_alpha.xlsx",
+      "size_bytes": 36945,
+      "variant": {
+        "case": "upper",
+        "date_fmt": "native",
+        "shuffle": true,
+        "comma_numbers": true,
+        "miss_rate": 0.10647939103227848,
+        "syn_idx": 1
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 120,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        },
+        {
+          "sheet": "TermSheets",
+          "family": "term_sheet",
+          "rows": 40,
+          "cols": 21,
+          "desc": "Swap/bond term sheet: product, effective/maturity dates, fixed/float legs, day-counts, spread, ISIN/CUSIP, governing law."
+        },
+        {
+          "sheet": "Positions",
+          "family": "positions",
+          "rows": 80,
+          "cols": 13,
+          "desc": "Positions & P&L: as-of snapshot per book x instrument (notional, MtM, uPnL/rPnL, DV01/CS01/delta, desk commentary)."
+        },
+        {
+          "sheet": "Counterparties",
+          "family": "counterparty",
+          "rows": 20,
+          "cols": 18,
+          "desc": "Counterparty/ISDA/CSA register: name, LEI, rating, ISDA version, governing law, CSA threshold/MTA/IA, clause text."
+        }
+      ]
+    },
+    {
+      "file": "trade_pack_beta.xlsx",
+      "size_bytes": 31534,
+      "variant": {
+        "case": "title",
+        "date_fmt": "native",
+        "shuffle": false,
+        "comma_numbers": false,
+        "miss_rate": 0.11811883458259571,
+        "syn_idx": 0
+      },
+      "sheets": [
+        {
+          "sheet": "Blotter",
+          "family": "blotter",
+          "rows": 120,
+          "cols": 18,
+          "desc": "Trade blotter: one row per trade (trade_id, book, instrument_type, notional, ccy, counterparty+LEI, status, free-text comments)."
+        },
+        {
+          "sheet": "Static",
+          "family": "instrument",
+          "rows": 40,
+          "cols": 10,
+          "desc": "Market-reference/instrument-static lookup: ticker, ISIN, CUSIP, FIGI, asset class, exchange, currency, issuer LEI."
+        },
+        {
+          "sheet": "Positions",
+          "family": "positions",
+          "rows": 80,
+          "cols": 13,
+          "desc": "Positions & P&L: as-of snapshot per book x instrument (notional, MtM, uPnL/rPnL, DV01/CS01/delta, desk commentary)."
+        }
+      ]
+    }
+  ]
+}

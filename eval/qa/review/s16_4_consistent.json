@@ -1,0 +1,89 @@
+{
+  "dimension": "consistent",
+  "n_items": 150,
+  "corpus_hash": "85e1250b97c4b0b6",
+  "method": "Programmatic, no-LLM, read-only on dataset.jsonl, run on laptop in the tabcl env. Corpus reloaded via eval.qa.execute.load_records (CPU, 7492 rows) and corpus_hash recomputed == 85e1250b97c4b0b6, confirming the dataset is in sync with the corpus on disk; per-uid canonical fields joined to each item. (1) WITHIN-ITEM gold->source re-verify: for every item, the gold_answer was checked recoverable from its OWN gold_source_extract text (the serialized rows the model is grounded on), typed by answer_type. number: compared gold to the authoritative canonical field value (gold==canonical, by-construction) AND to the value as actually SERIALIZED (rag.embed.text_serializer applies ,.0f rounding to {notional,market_value,spread_bps,dv01,value_num}); flagged if the rounded/shown value falls outside the item's tolerance, plus a fallback scan that some number in the text is within tol. date: ISO substring present. bool: canonical Y/N token parse_bool == gold. list/table: every gold member/cell present in the concatenated extract (numeric cells matched with tolerance to absorb _fmt_amount rounding). text: gold substring / >=0.6 token overlap. (2) CROSS-ITEM entity-conflict: each item keyed by (op-class, asked-attribute=target_field/columns, entity-signature=key_fields values for lookups or filter_fields values for list/table, read from the canonical source rows); any group with the same entity+attribute but differing typed gold = contradiction; also the strongest direct signal: same gold_source_uid + same target_field with differing gold. (3) FORMAT: dates all ISO YYYY-MM-DD (+ scan extracts for DD/MM/YYYY, datetimes, Excel serials); units uniform per number field (% vs bps vs decimal, currency code vs symbol); bool tokens uniform; list ordering (op_list_field sorts -> uniform). (4) CROSS-SOURCE agreement among an item's OWN >=2 listed sources: all sources must share identical values on the grouping/filter fields (complementary rows fine, contradictory grouping = defect) and carry unique key-column values. ROBUSTNESS: every gold_source_extract verified byte-identical to a fresh serialize_record() of its source row (0 stale), and the entity grouping produced 150 distinct groups (non-vacuous).",
+  "severity_rubric": {
+    "high": "Changes the correct answer or makes the item unscorable/misleading: gold disagrees with its own source row, two items give contradictory gold for the same entity+field, or a format error makes the typed scorer reject a genuinely correct response. The item cannot be graded fairly.",
+    "medium": "A real defect that biases a metric or confuses interpretation while the answer stays roughly right: a value recoverable from the source only OUTSIDE the stated tolerance (e.g. aggressive serialization rounding), a non-uniform unit/scale/format across items of the same field, or a set-composition skew that systematically inflates a per-type score. The item is still gradable but the measurement is distorted.",
+    "low": "Cosmetic / by-design fragility with no effect on the correct answer or the aggregate metric: minor stylistic non-uniformity, soft-scored free-text drift, or an advisory coverage note. Safe to leave; fix opportunistically."
+  },
+  "counts": {
+    "clean": 150,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "advisory_set_level": 1,
+    "counts_note": "clean/high/medium/low tally PER-ITEM consistency only: all 150 items are individually internally-coherent, mutually non-contradictory and well-formatted -> 0 per-item consistency defects. The single advisory below is a SET-LEVEL/cross-dimension finding (bool class 100% positive) spanning 12 items; it is NOT subtracted from clean because every one of those 12 items is itself perfectly consistent. Severity low (borderline medium on metric-impact, but per-item answers are all correct and ownership is the representativeness dimension).",
+    "by_defect_type": {
+      "gold_absent_from_source": 0,
+      "cross_item_contradiction": 0,
+      "format_inconsistency": 0,
+      "multisource_disagreement": 0,
+      "bool_class_all_positive_advisory": 1
+    },
+    "by_family": {
+      "counterparty": {"n": 38, "defects": 0},
+      "term_sheet": {"n": 35, "defects": 0},
+      "instrument": {"n": 33, "defects": 0},
+      "blotter": {"n": 28, "defects": 0},
+      "positions": {"n": 16, "defects": 0}
+    },
+    "by_answer_type": {
+      "text": {"n": 42, "defects": 0},
+      "number": {"n": 41, "defects": 0},
+      "list": {"n": 24, "defects": 0},
+      "date": {"n": 19, "defects": 0},
+      "bool": {"n": 12, "defects": 0, "advisory": "all 12 golds True (100% positive)"},
+      "table": {"n": 12, "defects": 0}
+    }
+  },
+  "metrics": {
+    "n_gold_not_in_own_source": 0,
+    "n_serialization_rounding_out_of_tol": 0,
+    "n_stale_extracts": 0,
+    "n_cross_item_entity_conflicts": 0,
+    "n_conflict_clusters": 0,
+    "n_same_uid_same_field_conflicts": 0,
+    "n_duplicate_entity_attribute_groups": 0,
+    "n_format_inconsistencies": 0,
+    "n_multisource_disagreements": 0,
+    "n_multisource_items": 36,
+    "date_iso_rate": 1.0,
+    "n_date_items": 19,
+    "n_noniso_date_tokens_in_extracts": 0,
+    "bool_token_uniform": true,
+    "bool_tokens_observed": {"Y": 12},
+    "n_bool_items": 12,
+    "bool_positive_rate": 1.0,
+    "currency_unit_uses_iso_code_not_symbol": true,
+    "n_currency_symbol_units": 0,
+    "mixed_unit_fields": {},
+    "rate_field_scale_bands": {
+      "fixed_rate": [1.055, 3.883],
+      "independent_amount_pct": [0.0, 1.0],
+      "spread_bps": [3.0, 69.0]
+    }
+  },
+  "defects": [
+    {
+      "item_id": ["qa-0006-lookup_cp_csa", "qa-0026-lookup_cp_netting", "qa-0030-lookup_cp_netting", "qa-0039-lookup_cp_csa", "qa-0047-lookup_cp_netting", "qa-0070-lookup_cp_csa", "qa-0085-lookup_cp_netting", "qa-0096-lookup_cp_csa", "qa-0102-lookup_cp_netting", "qa-0114-lookup_cp_csa", "qa-0140-lookup_cp_netting", "qa-0145-lookup_cp_csa"],
+      "severity": "low",
+      "defect_type": "format_inconsistency",
+      "detail": "SET-LEVEL / cross-dimension advisory (NOT a per-item inconsistency). All 12 bool items have gold True (6 lookup_cp_csa + 6 lookup_cp_netting; every sampled source row carries token 'Y'). The corpus DOES contain negatives (csa_in_place: 9x 'N', netting: 3x 'N') but none were sampled, so the bool class is 100% positive. Each individual item is perfectly consistent (token Y -> gold True, uniform Y/N tokens), hence it is not counted in clean/high/medium/low. The hazard is a MEASUREMENT one: a constant 'Yes' predictor scores answer_score=1.0 on every bool item and bool balanced-accuracy is degenerate (only one class present). Borderline low/medium by the rubric (it biases the bool sub-metric) but graded low here because no answer is wrong/unscorable and the primary owner is the representativeness/coverage dimension, not consistency.",
+      "evidence": {"bool_intents": {"lookup_cp_csa": 6, "lookup_cp_netting": 6}, "gold_distribution": {"True": 12, "False": 0}, "source_tokens": {"Y": 12, "N": 0}, "corpus_negatives_available": {"csa_in_place_N": 9, "netting_N": 3}}
+    }
+  ],
+  "structural_findings": {
+    "why_zero_within_item": "gold is correct-by-construction: eval.qa.execute derives the typed gold from the same canonicalized records that eval.qa.add_source_extracts serializes (via the identical rag.embed.text_serializer) into gold_source_extract. I verified the design held end-to-end: 0/186 extracts diverge from a fresh serialize_record(), and the only failure mode that COULD break it -- _fmt_amount ,.0f rounding pushing a value outside tolerance -- does not occur (spread_bps golds are all integer {3,4,69}; notional/market_value are all >=3.6M so sub-1.0 rounding is far inside the 1e-4 relative tolerance; unrealized_pnl/threshold/price/fixed_rate are serialized verbatim).",
+    "why_zero_cross_item": "Intra-dataset contradictions are structurally precluded: lookup ops gate on a corpus-unique key (len(rows)==1), and list/table ops require 1:1 key uniqueness within the filtered group, so each gold maps to exactly one logical fact; the sampler also produced 150 distinct (op, attribute, entity) signatures (no entity+field is asked twice), leaving no opportunity for two items to disagree.",
+    "why_zero_multisource": "All 36 multi-source items are list/table aggregations whose sources are complementary by construction; I confirmed every multi-source item's listed sources share identical values on their grouping/filter fields and carry unique key-column values (0 filter-field disagreements, 0 duplicate-key rows).",
+    "scoped_out": "Deeper cross-CORPUS corroboration (same business entity duplicated across different workbooks/families with conflicting cells -- e.g. an instrument_id whose ISIN differs between its term_sheet and instrument rows) is owned by finance-data-expert (S16.3) and is NOT covered here; this report only checks agreement among an item's OWN listed sources and contradictions among the 150 items as generated."
+  },
+  "summary": "The dataset is exceptionally consistent on all four dimensions: 0 items where the gold is unrecoverable from its own serialized source, 0 cross-item entity contradictions (the most damning defect class), 0 format inconsistencies, and 0 multi-source disagreements. dates are 100% ISO, bool tokens are uniformly Y/N, units are uniform per field and use ISO currency codes (no symbols), and all 186 source extracts byte-match live serialization (no stale extracts). This cleanliness is largely structural -- gold is derived by-construction from the same canonical rows that are serialized into the extract, and corpus-unique-key gating precludes intra-dataset contradictions -- so dimensions 1 & 4 mainly confirm the serializer/rounding never breaks that guarantee (it doesn't). The one real finding is cross-dimension and set-level: the bool class is 100% positive (12/12 True), which leaves any bool metric degenerate even though every bool item is itself perfectly consistent.",
+  "remediation": [
+    {"rank": 1, "severity": "low", "action": "Add bool NEGATIVES: regenerate/augment so lookup_cp_csa and lookup_cp_netting sample some 'N' source rows (the corpus has 9 csa-N + 3 netting-N available), targeting roughly balanced True/False among the 12 bool items.", "rationale": "Restores a usable bool metric: today a constant 'Yes' predictor scores 1.0 and bool balanced-accuracy is undefined (single class). Owned by the representativeness/coverage dimension and data-curation-expert; flagged here because it is the only measurement-affecting finding the consistency pass surfaced.", "owner_handoff": "representativeness-dimension / data-curation-expert"},
+    {"rank": 2, "severity": "low", "action": "No consistency remediation required for the other 3 dimensions; keep the by-construction guarantee intact. If the corpus or serializer is ever changed, re-run this check (it is the cheap guard that catches stale extracts and rounding-out-of-tolerance regressions).", "rationale": "0 within-item, 0 cross-item, 0 format, 0 multi-source defects; the only failure modes are regressions in the serializer (rounding) or a desynced corpus_hash, both of which this script detects.", "owner_handoff": "evaluation-expert (regression guard)"},
+    {"rank": 3, "severity": "low", "action": "Defer cross-CORPUS entity-corroboration (same entity, conflicting cells across different workbooks) to finance-data-expert's S16.3 pass and have the PM merge any contradictions it finds into this dimension's conflict count.", "rationale": "Out of scope here by design; only the union of within-dataset (this report) and cross-corpus (S16.3) gives the complete contradiction picture.", "owner_handoff": "finance-data-expert (S16.3) + PM merge"}
+  ]
+}

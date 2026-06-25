@@ -1,0 +1,18 @@
+% Manual preamble additions injected via `pandoc -H preamble.tex` (the established
+% TabCL report build). Pandoc generates the rest of report.tex from report.md.
+%
+% TikZ for the Section-2 architecture diagram (Fig 1); booktabs for the tables;
+% \lt / \gt so literal angle brackets in the body resolve under pdflatex.
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage{booktabs}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+
+% --- Unicode glyph fallbacks: utf8 inputenc (pdflatex) lacks these math glyphs ---
+\usepackage{newunicodechar}
+\newunicodechar{−}{\ensuremath{-}}          % U+2212 MINUS SIGN
+\newunicodechar{→}{\ensuremath{\rightarrow}} % U+2192 RIGHTWARDS ARROW
+\newunicodechar{×}{\ensuremath{\times}}      % U+00D7 MULTIPLICATION SIGN
+\newunicodechar{·}{\ensuremath{\cdot}}       % U+00B7 MIDDLE DOT
+\newunicodechar{€}{\texteuro}                % U+20AC EURO SIGN

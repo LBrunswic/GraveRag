@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TabCL — hybrid RAG over spreadsheets</title>
+<style>
+  :root {
+    --bg: #0f1320; --panel: #161c2d; --panel2: #1d2440; --line: #2a3354;
+    --fg: #e7ecf6; --muted: #93a0c0; --accent: #6ea8fe; --accent2: #7ee0c0;
+    --warn: #ffcf6e; --pill: #243056;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--fg);
+  }
+  header {
+    padding: 22px 28px 14px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #131a2c, #0f1320);
+  }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: .2px; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 22px 28px 60px; }
+  .searchbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  #q {
+    flex: 1 1 420px; min-width: 280px; padding: 12px 14px; font-size: 15px;
+    color: var(--fg); background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  #q:focus { border-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  button {
+    padding: 12px 18px; font-size: 15px; font-weight: 600; cursor: pointer;
+    color: #0b1020; background: var(--accent); border: 0; border-radius: 10px;
+  }
+  button:disabled { opacity: .55; cursor: default; }
+  .controls { display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
+              margin-top: 12px; color: var(--muted); font-size: 14px; }
+  .controls label { display: flex; gap: 7px; align-items: center; cursor: pointer; }
+  .controls select { background: var(--panel); color: var(--fg);
+                     border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+  .examples { margin-top: 12px; color: var(--muted); font-size: 13px; }
+  .examples button {
+    background: none; border: 0; padding: 0; margin: 0 14px 0 0;
+    font: inherit; color: var(--accent); cursor: pointer; text-decoration: none;
+  }
+  .examples button:hover { text-decoration: underline; }
+
+  .meta {
+    margin: 20px 0 8px; padding: 12px 14px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 10px; font-size: 13px;
+  }
+  .meta .row { margin: 4px 0; }
+  .label { color: var(--muted); margin-right: 6px; }
+  .pill {
+    display: inline-block; padding: 2px 9px; margin: 2px 5px 2px 0; border-radius: 999px;
+    background: var(--pill); border: 1px solid var(--line); font-size: 12px; color: var(--fg);
+  }
+  .pill b { color: var(--accent2); }
+  .pill .op { color: var(--warn); }
+  .sem { color: var(--fg); font-style: italic; }
+
+  .stats { color: var(--muted); font-size: 13px; margin: 14px 0 6px; }
+  ul.cards { list-style: none; margin: 0; padding: 0; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; margin: 12px 0;
+  }
+  .card .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .rank { color: var(--accent); font-weight: 700; font-size: 13px; }
+  .fam { color: var(--accent2); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+  h3.fam { margin: 0; font-weight: 400; }
+  .prov { color: var(--muted); font-size: 12px; margin: 6px 0 8px; }
+  .prov code { background: var(--panel2); padding: 1px 6px; border-radius: 6px; color: var(--fg); }
+  .fields { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0; }
+  .field { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px;
+           padding: 3px 9px; font-size: 12.5px; }
+  .field .k { color: var(--muted); }
+  .field .v { color: var(--fg); font-weight: 600; }
+  .text { color: var(--muted); font-size: 12.5px; margin-top: 6px; word-break: break-word; }
+  .scores { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; }
+  .score { font-size: 11.5px; padding: 2px 8px; border-radius: 6px;
+           background: #11182b; border: 1px solid var(--line); color: var(--muted); }
+  .score b { color: var(--fg); }
+  .score.tabicl { border-color: #3a5; }
+  .err { color: #ff8a8a; }
+  #error:not(:empty) {
+    margin: 14px 0; padding: 12px 14px; background: var(--panel);
+    border: 1px solid #5a2a2a; border-radius: 10px; font-size: 13px;
+  }
+  .spin { color: var(--accent); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TabCL · hybrid RAG over a spreadsheet corpus</h1>
+  <p>bge-m3 dense + native FTS &rarr; RRF fuse &rarr; bge-reranker-v2-m3 cross-encode, with an
+     ablatable TabICL within-table channel. Free-text query &rarr; structured filters via local llama3.2:3b. Fully offline.</p>
+</header>
+
+<div class="wrap">
+  <search>
+    <form id="searchform" class="searchbar">
+      <label for="q" class="visually-hidden">Search the spreadsheet corpus</label>
+      <input id="q" name="q" type="search" autocomplete="off"
+             placeholder="e.g. USD interest-rate swaps maturing in 2027 with notional over 50M"
+             value="USD interest-rate swaps maturing in 2027 with notional over 50M" />
+      <button id="go" type="submit">Search</button>
+    </form>
+  </search>
+
+  <div class="controls">
+    <label><input type="checkbox" id="useTabicl" /> use TabICL channel</label>
+    <label><input type="checkbox" id="useReranker" checked /> cross-encoder rerank</label>
+    <label><input type="checkbox" id="useLlm" checked /> LLM query parse</label>
+    <label>k
+      <select id="k">
+        <option>5</option><option selected>10</option><option>20</option><option>50</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="examples">
+    Try:
+    <button type="button" data-q="USD interest-rate swaps maturing in 2027 with notional over 50M">USD IRS &gt;50M, 2027</button>
+    <button type="button" data-q="credit default swaps under English law">CDS English law</button>
+    <button type="button" data-q="EUR positions with market value over 10 million">EUR positions &gt;10M</button>
+    <button type="button" data-q="settled FX forwards with counterparty Goldman">settled FX fwd Goldman</button>
+  </div>
+
+  <div id="meta"></div>
+  <div id="stats" class="stats" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="error" class="err" role="alert"></div>
+  <div id="results" aria-busy="false"></div>
+</div>
+
+<footer>TabCL demo · localhost:8000 · results show provenance (file / sheet / row) and a per-channel score breakdown</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// Build a DOM node safely. props: {class, text, ...attrs}; children: nodes/strings.
+// Untrusted values go in as text/attributes only — never parsed as HTML.
+function el(tag, props, ...children) {
+  const node = document.createElement(tag);
+  if (props) {
+    for (const [k, v] of Object.entries(props)) {
+      if (v == null) continue;
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else node.setAttribute(k, v);
+    }
+  }
+  for (const c of children.flat()) {
+    if (c == null || c === false) continue;
+    node.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return node;
+}
+
+const fmtScore = (v) =>
+  (v === null || v === undefined || Number.isNaN(v)) ? "—" : String(v);
+
+// --- meta panel: parsed filters -----------------------------------------
+function filtersNode(filters) {
+  if (!filters || !filters.length) return el("span", {class: "label", text: "none"});
+  const frag = document.createDocumentFragment();
+  filters.forEach((f, i) => {
+    if (i) frag.append(" ");
+    frag.append(el("span", {class: "pill"},
+      el("b", {text: String(f.field ?? "")}),
+      " ",
+      el("span", {class: "op", text: String(f.op ?? "")}),
+      " ",
+      String(f.value ?? "")
+    ));
+  });
+  return frag;
+}
+
+// --- result cards --------------------------------------------------------
+// surface the most informative fields first
+const FIELD_ORDER = ["instrument","currency","notional","maturity_date","maturity_year",
+  "counterparty_name","status","book","governing_law","market_value","fixed_rate",
+  "isin","cusip","company_name","tag","value_num"];
+
+function fieldChips(fields) {
+  const keys = Object.keys(fields || {});
+  if (!keys.length) return null;
+  keys.sort((a, b) => {
+    const ia = FIELD_ORDER.indexOf(a), ib = FIELD_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  const box = el("div", {class: "fields"});
+  for (const k of keys.slice(0, 12)) {
+    box.append(el("span", {class: "field"},
+      el("span", {class: "k", text: k + ":"}),
+      " ",
+      el("span", {class: "v", text: String(fields[k] ?? "")})
+    ));
+  }
+  return box;
+}
+
+function scoreChips(s) {
+  if (!s) return null;
+  const items = [
+    ["hybrid RRF", s.hybrid_rrf, ""],
+    ["TabICL sim", s.tabicl_sim, "tabicl"],
+    ["fused RRF", s.fused_rrf, ""],
+    ["cross-enc", s.cross, ""],
+  ];
+  const box = el("div",
+    {class: "scores", role: "group", "aria-label": "retrieval score breakdown"});
+  for (const [name, v, cls] of items) {
+    box.append(el("span", {class: cls ? "score " + cls : "score"},
+      name + " ", el("b", {text: fmtScore(v)})));
+  }
+  return box;
+}
+
+function resultCard(row) {
+  const p = row.provenance || {};
+  const card = el("li", {class: "card"},
+    el("div", {class: "top"},
+      el("span", {class: "rank", text: "#" + String(row.rank ?? "")}),
+      el("h3", {class: "fam"},
+        String(row.table_family ?? "") + " · " + String(row.table_id ?? ""))
+    ),
+    el("div", {class: "prov"},
+      el("span", {"aria-hidden": "true"}, "📄"), " ",
+      el("code", {text: String(p.file ?? "")}), " · sheet ",
+      el("code", {text: String(p.sheet ?? "")}), " · row ",
+      el("code", {text: String(p.row ?? "")})
+    )
+  );
+  const chips = fieldChips(row.fields);
+  if (chips) card.append(chips);
+  card.append(el("div", {class: "text", text: String(row.text ?? "")}));
+  const scores = scoreChips(row.scores);
+  if (scores) card.append(scores);
+  return card;
+}
+
+function renderResults(data) {
+  const r = data.results || [];
+  $("#stats").textContent =
+    `${r.length} result(s) · device=${data.device} · TabICL channel ${data.use_tabicl ? "on" : "off"}`;
+  const results = $("#results");
+  results.replaceChildren();
+  if (!r.length) {
+    results.append(el("div", {class: "card", text: "No matching rows."}));
+    return;
+  }
+  const list = el("ul", {class: "cards", role: "list"});
+  for (const row of r) list.append(resultCard(row));
+  results.append(list);
+}
+
+// --- search --------------------------------------------------------------
+let inFlight = null;
+
+// Extract a readable message from a failed response without assuming JSON:
+// FastAPI sends {detail: ...}, but uvicorn/proxy errors may be text or empty.
+async function errorMessage(resp) {
+  let detail = "";
+  try {
+    const ct = (resp.headers.get("content-type") || "").toLowerCase();
+    if (ct.includes("application/json")) {
+      const j = await resp.json();
+      detail = (j && (j.detail ?? j.message)) ?? "";
+      if (detail && typeof detail !== "string") detail = JSON.stringify(detail);
+    } else {
+      detail = (await resp.text()).trim();
+    }
+  } catch (_) { /* empty / unreadable / malformed body — fall through */ }
+  detail = String(detail || "").slice(0, 500);
+  return detail || resp.statusText || ("HTTP " + resp.status);
+}
+
+async function runSearch() {
+  const query = $("#q").value.trim();
+  if (!query) { $("#q").focus(); return; }
+
+  // Cancel any in-flight search so a slow earlier response can't clobber a
+  // newer one (and so a re-submit doesn't race).
+  if (inFlight) inFlight.abort();
+  const controller = new AbortController();
+  inFlight = controller;
+
+  $("#meta").replaceChildren();
+  $("#error").textContent = "";
+  $("#results").replaceChildren();
+  $("#results").setAttribute("aria-busy", "true");
+  $("#stats").textContent = "Searching… (query parse + embed + hybrid + rerank)";
+
+  const body = {
+    query,
+    k: parseInt($("#k").value, 10),
+    use_tabicl: $("#useTabicl").checked,
+    use_reranker: $("#useReranker").checked,
+    use_llm: $("#useLlm").checked,
+  };
+
+  try {
+    const t0 = performance.now();
+    const resp = await fetch("/search", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    if (!resp.ok) throw new Error(await errorMessage(resp));
+    const data = await resp.json();
+    const ms = Math.round(performance.now() - t0);
+    $("#meta").replaceChildren(
+      el("div", {class: "row"},
+        el("span", {class: "label", text: "parsed filters:"}), " ",
+        filtersNode(data.parsed_filters)),
+      el("div", {class: "row"},
+        el("span", {class: "label", text: "semantic string:"}), " ",
+        el("span", {class: "sem", text: String(data.semantic_string ?? "")})),
+      el("div", {class: "row"},
+        el("span", {class: "label", text: "latency:"}), " " + ms + " ms")
+    );
+    renderResults(data);
+  } catch (e) {
+    if (e && e.name === "AbortError") return;   // superseded by a newer search
+    $("#stats").textContent = "";
+    $("#error").textContent = "Error: " + ((e && e.message) || e);
+  } finally {
+    if (inFlight === controller) {              // only the latest request cleans up
+      inFlight = null;
+      $("#results").setAttribute("aria-busy", "false");
+    }
+  }
+}
+
+$("#searchform").addEventListener("submit", (e) => { e.preventDefault(); runSearch(); });
+document.querySelectorAll(".examples button").forEach((b) =>
+  b.addEventListener("click", () => { $("#q").value = b.dataset.q; runSearch(); }));
+</script>
+</body>
+</html>

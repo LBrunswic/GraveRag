@@ -1,0 +1,2417 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Manual preamble additions injected via `pandoc -H preamble.tex` (the established
+% TabCL report build). Pandoc generates the rest of report.tex from report.md.
+%
+% TikZ for the Section-2 architecture diagram (Fig 1); booktabs for the tables;
+% \lt / \gt so literal angle brackets in the body resolve under pdflatex.
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage{booktabs}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+
+% --- Unicode glyph fallbacks: utf8 inputenc (pdflatex) lacks these math glyphs ---
+\usepackage{newunicodechar}
+\newunicodechar{−}{\ensuremath{-}}          % U+2212 MINUS SIGN
+\newunicodechar{→}{\ensuremath{\rightarrow}} % U+2192 RIGHTWARDS ARROW
+\newunicodechar{×}{\ensuremath{\times}}      % U+00D7 MULTIPLICATION SIGN
+\newunicodechar{·}{\ensuremath{\cdot}}       % U+00B7 MIDDLE DOT
+\newunicodechar{€}{\texteuro}                % U+20AC EURO SIGN
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={TabCL --- A Fully-Local Tabular Foundation-Model RAG: Implementation Report},
+  pdfauthor={TabCL Project},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{TabCL --- A Fully-Local Tabular Foundation-Model RAG:
+Implementation Report}
+\author{TabCL Project}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{introduction}
+
+TabCL is a fully local, offline-capable system that lets a user
+\textbf{free-text search a corpus of messy financial/legal spreadsheets}
+and get back ranked rows with full provenance (file / sheet / row) and a
+per-channel score breakdown. It is built around \textbf{TabICLv2}
+(arXiv:2602.11139, SODA/Inria), an in-context tabular foundation model,
+used two ways: (i) we reproduce its headline benchmark claim with the
+\emph{released} weights, and (ii) we train our own scaled-down
+TabICLv2-family models from scratch on synthetic data and serve them as
+a method demo. On top of TabICLv2 we build a \textbf{hybrid retrieval
+pipeline} --- structured pre-filters parsed from the query, a dense
+text-embedding channel, a lexical (BM25) channel, an optional TabICL
+row-embedding channel, reciprocal-rank-fusion, and a cross-encoder
+reranker --- over a \textbf{7,492-row} trading-floor corpus
+(deterministic synthetic workbooks plus a license-clean SEC EDGAR
+sample).
+
+This report documents the \textbf{implementation}. Section 2 details the
+TabICLv2 \textbf{neural-network architecture}. Sections 3--4 explain
+\textbf{how tables are represented} --- both the in-context tabular
+encoding fed to the model and the row-embedding extracted for retrieval
+--- and the \textbf{data-symmetry handling} (row-permutation invariance,
+column-permutation equivariance, and the positional-encoding choices)
+that underpins it. Section 5 covers how we train the small models;
+Section 6 reports results (benchmark reproduction, zero-shot accuracy
+spread on real data, model-size scaling with statistical significance,
+and the retrieval ablation); Section 7 describes the hybrid RAG system;
+and Section 8 gives the honest limitations of a method demo at a
+fraction of SOTA scale.
+
+\subsection{System stack (for
+orientation)}\label{system-stack-for-orientation}
+
+Everything runs on one host and is offline after a one-time model
+warm-up. The text embedder is \texttt{BAAI/bge-m3} (1024-d); the
+reranker is \texttt{BAAI/bge-reranker-v2-m3}; query parsing uses a local
+\texttt{llama3.2:3b} via Ollama (with a deterministic regex fallback);
+the vector store is embedded \textbf{LanceDB} (dense vector + native
+full-text + typed scalar columns + an optional per-row TabICL vector).
+Serving is a \textbf{FastAPI} app exposing \texttt{/search},
+\texttt{/predict}, and (Phase 2) \texttt{/retrieve} and \texttt{/chat};
+experiment tracking is \textbf{MLflow} on a separate 24 GB compute host.
+Training, the size sweep, and the real-data benchmark all run on that
+compute host; the laptop drives orchestration and serves the demo.
+
+\section{TabICLv2 Architecture}\label{tabiclv2-architecture}
+
+TabICLv2 is a transformer-based tabular foundation model that makes
+predictions by \emph{in-context learning} (ICL): a labelled support set
+and an unlabelled query set are fed together through a single forward
+pass, and the model emits predictions for the query rows without any
+gradient step. The released checkpoints
+(\texttt{tabicl-classifier-v2-20260212.ckpt},
+\texttt{tabicl-regressor-v2-20260212.ckpt}) wrap the raw PyTorch module
+\texttt{tabicl.\_model.tabicl.TabICL}
+(\texttt{external/tabicl/src/tabicl/\_model/tabicl.py}), which composes
+three sequential stages (assembled at \texttt{tabicl.py:229-277},
+chained in the forward at \texttt{tabicl.py:334-345}):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Column-wise embedding} --- \texttt{ColEmbedding}
+  (\texttt{embedding.py}): a distribution-aware, target-aware,
+  \emph{shared} Set Transformer that turns every scalar cell into an
+  \(E\)-dimensional vector while accounting for the statistics of its
+  column.
+\item
+  \textbf{Row-wise interaction} --- \texttt{RowInteraction}
+  (\texttt{interaction.py}): a per-row transformer with learnable CLS
+  tokens and rotary position encoding (RoPE) that mixes a row's feature
+  embeddings into a single fixed-width \textbf{row embedding}.
+\item
+  \textbf{Dataset-wise in-context learning} --- \texttt{ICLearning}
+  (\texttt{learning.py}): a transformer over the row embeddings of the
+  whole table that performs the actual ICL prediction.
+\end{enumerate}
+
+The factorisation column \(\rightarrow\) row \(\rightarrow\) dataset is
+what gives TabICL its symmetry properties (Section 4) and lets it accept
+tables of arbitrary width \(H\), arbitrary length \(T\), and arbitrary
+class count.
+
+\subsection{Notation and tensor
+shapes}\label{notation-and-tensor-shapes}
+
+A batch of tables is \(X \in \mathbb{R}^{B \times T \times H}\) (\(B\)
+tables, \(T\) rows, \(H\) feature columns); the first
+\texttt{train\_size} rows carry labels
+\(y_{\text{train}} \in \mathbb{R}^{B \times \text{train\_size}}\). The
+pipeline transforms shapes as
+
+\[
+\underbrace{(B,T,H)}_{\text{table}}
+\;\xrightarrow{\;\text{ColEmbedding}\;}\;
+\underbrace{(B,T,H{+}C,E)}_{\text{per-cell embeddings}}
+\;\xrightarrow{\;\text{RowInteraction}\;}\;
+\underbrace{(B,T,C{\cdot}E)}_{\text{row embeddings}}
+\;\xrightarrow{\;\text{ICLearning}\;}\;
+\underbrace{(B,\text{test\_size},\text{out\_dim})}_{\text{predictions}}
+\]
+
+where \(E\) = \texttt{embed\_dim}, \(C\) = \texttt{row\_num\_cls}
+(number of CLS tokens), and \texttt{out\_dim} = \texttt{max\_classes}
+for classification or \texttt{num\_quantiles} for regression.
+
+\subsection{\texorpdfstring{Stage 1 --- \texttt{ColEmbedding}
+(distribution-aware,
+column-wise)}{Stage 1 --- ColEmbedding (distribution-aware, column-wise)}}\label{stage-1-colembedding-distribution-aware-column-wise}
+
+Each column is processed independently and \emph{identically} by one
+shared network, so the module sees a column as an unordered \textbf{set}
+of its \(T\) cell values.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Per-cell projection.} Every scalar cell is linearly lifted to
+  \(E\) dimensions by a single shared
+  \texttt{SkippableLinear(1,\ embed\_dim)} (\texttt{embedding.py:152},
+  applied at \texttt{:370}). When feature grouping is on, the input
+  dimension is \texttt{feature\_group\_size} instead of 1 (Section 3).
+\item
+  \textbf{Distribution-aware encoding.} The \(T\) projected cells of a
+  column are passed through a \texttt{SetTransformer}
+  (\texttt{encoders.py:208}) of \texttt{col\_num\_blocks} \emph{induced
+  self-attention blocks} (ISAB), each using \texttt{col\_num\_inds}
+  learnable inducing points (\texttt{embedding.py:154-166}). The
+  inducing points form an \(O(T)\) bottleneck that summarises the
+  column's empirical distribution; the output therefore encodes each
+  cell \emph{relative to its column's statistics} rather than as a raw
+  number.
+\item
+  \textbf{Target awareness.} With \texttt{col\_target\_aware=True}
+  (released default), the label of each support row is embedded ---
+  \texttt{OneHotAndLinear(max\_classes,\ embed\_dim)} for
+  classification, \texttt{Linear(1,\ embed\_dim)} for regression
+  (\texttt{embedding.py:168-172}) --- and \textbf{added to the support
+  rows' projected cells before the Set Transformer}
+  (\texttt{embedding.py:387}). Query rows receive no target. The column
+  embeddings are thus conditioned on the support labels.
+\item
+  \textbf{CLS slots reserved.}
+  \texttt{reserve\_cls\_tokens\ =\ row\_num\_cls} extra slots are padded
+  onto the feature axis with the sentinel value \(-100\)
+  (\texttt{embedding.py:467,\ :484}; reserved via
+  \texttt{tabicl.py:244}). These placeholders are overwritten by
+  learnable CLS tokens in Stage 2, avoiding a later concatenation. Hence
+  the feature axis grows from \(H\) to \(H+C\).
+\end{itemize}
+
+The output is the per-cell embedding tensor \((B, T, H{+}C, E)\). The
+released model uses \texttt{col\_affine=False} (\texttt{tabicl.py:152}),
+so the embedding is the Set Transformer output directly; the alternative
+affine mode would instead emit per-column weights/biases \(W,b\) and
+return \(\text{features}\times W + b\) (\texttt{embedding.py:412-415}).
+
+\subsection{\texorpdfstring{Stage 2 --- \texttt{RowInteraction}
+(context-aware,
+row-wise)}{Stage 2 --- RowInteraction (context-aware, row-wise)}}\label{stage-2-rowinteraction-context-aware-row-wise}
+
+\texttt{RowInteraction} (\texttt{interaction.py:16}) operates on one row
+at a time, treating the \(H+C\) token embeddings of that row as a short
+sequence.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Learnable CLS tokens.} \(C\) = \texttt{row\_num\_cls}
+  learnable vectors \texttt{cls\_tokens} \(\in \mathbb{R}^{C \times E}\)
+  (\texttt{interaction.py:103}) are written into the \(C\) reserved
+  slots (\texttt{interaction.py:193-194}, inference \texttt{:235-236}).
+\item
+  \textbf{Per-row transformer with RoPE.} The sequence passes through an
+  \texttt{Encoder} (\texttt{interaction.py:88-101}) of
+  \texttt{row\_num\_blocks} standard pre-norm multi-head attention
+  blocks, with \textbf{rotary position encoding applied to the
+  within-row token axis} (\texttt{use\_rope=True}, base
+  \texttt{row\_rope\_base}).
+\item
+  \textbf{CLS-query final block.} All blocks but the last run full
+  self-attention; the \textbf{last block uses only the CLS tokens as
+  queries} while keys/values are the full \(H+C\) sequence
+  (\texttt{q\ =\ embeddings{[}...,\ :num\_cls,\ :{]}},
+  \texttt{k\ =\ v\ =\ embeddings}, \texttt{interaction.py:160-162}).
+  This pools the whole row into the \(C\) CLS outputs.
+\item
+  \textbf{Aggregation to a row embedding.} The CLS outputs are
+  layer-normalised (\texttt{out\_ln},
+  \texttt{interaction.py:106,\ :164}) and \textbf{flattened}:
+\end{itemize}
+
+\[
+r_i \;=\; \operatorname{concat}\bigl(\text{cls}_1, \dots, \text{cls}_C\bigr)
+\;\in\; \mathbb{R}^{C\cdot E},
+\qquad \text{(\texttt{interaction.py:166}, } \texttt{flatten(-2)} \text{)}.
+\]
+
+The output \((B, T, C{\cdot}E)\) is the table's stack of fixed-width
+\textbf{row embeddings}. This is the tensor harvested by the
+embedding-extraction hook (Section on embeddings): it is produced
+\emph{before} \texttt{icl\_predictor} and \emph{before} the ICL stage
+injects labels, but note that for support rows it already encodes the
+target via Stage 1's target-aware column embedding. With the released
+config (\(E=128\), \(C=4\)) the row embedding is
+\(C\cdot E = 512\)-dimensional.
+
+\subsection{\texorpdfstring{Stage 3 --- \texttt{ICLearning}
+(dataset-wise in-context
+learning)}{Stage 3 --- ICLearning (dataset-wise in-context learning)}}\label{stage-3-iclearning-dataset-wise-in-context-learning}
+
+\texttt{ICLearning} (\texttt{learning.py:16}) consumes the row
+embeddings \(R \in \mathbb{R}^{B \times T \times (C\cdot E)}\) and
+performs the prediction.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Working dimension}
+  \texttt{d\_model\ =\ embed\_dim\ *\ row\_num\_cls} (\(= C\cdot E\),
+  set at \texttt{tabicl.py:193}).
+\item
+  \textbf{Label injection (second target injection).} Support-row labels
+  are embedded (\texttt{OneHotAndLinear} / \texttt{Linear},
+  \texttt{learning.py:108-111}) and added to the support row embeddings:
+  \(R[:, :\text{train\_size}]\mathrel{+}= \text{enc}(y_{\text{train}})\)
+  (\texttt{learning.py:268}).
+\item
+  \textbf{In-context transformer.} \(R\) passes through an
+  \texttt{Encoder} of \texttt{icl\_num\_blocks} blocks
+  (\texttt{learning.py:93}). Crucially this encoder has \textbf{no
+  positional encoding over the sample axis} (\texttt{use\_rope} defaults
+  to \texttt{False}), and query rows attend only to the first
+  \texttt{train\_size} (support) positions (\texttt{train\_size=}
+  masking, \texttt{learning.py:270}). The context is therefore an
+  unordered set of labelled examples.
+\item
+  \textbf{Decoder.} An MLP head
+  \texttt{Linear(d\_model,\ 2·d\_model)\ →\ GELU\ →\ Linear(2·d\_model,\ out\_dim)}
+  (\texttt{learning.py:113}) emits logits (classification) or quantiles
+  (regression) for the query rows.
+\item
+  \textbf{Many classes.} When a dataset has more than
+  \texttt{max\_classes} classes, the column stage uses \emph{mixed-radix
+  ensembling} (\texttt{embedding.py:389-410}) and the ICL stage uses
+  \emph{hierarchical} (tree-structured) classification
+  (\texttt{learning.py:\_grouping}, \texttt{\_fit\_hierarchical}).
+\end{itemize}
+
+\subsection{Architecture knobs}\label{architecture-knobs}
+
+All hyper-parameters are constructor arguments of \texttt{TabICL}
+(\texttt{tabicl.py:144-191}). The released defaults and our scaled-down
+values:
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Knob & Meaning & Released (v2) & Ours (small) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{embed\_dim} (\(E\)) & column/row model width & 128 & 64 \\
+\texttt{col\_num\_blocks} & ISAB blocks in ColEmbedding & 3 & 2 \\
+\texttt{col\_nhead} & heads in ColEmbedding & 8 & 4 \\
+\texttt{col\_num\_inds} & inducing points (ISAB) & 128 & 64 \\
+\texttt{col\_feature\_group} & feature grouping mode & \texttt{"same"} &
+\texttt{False} \\
+\texttt{col\_target\_aware} & inject labels in col stage & \texttt{True}
+& \texttt{True} \\
+\texttt{row\_num\_blocks} & blocks in RowInteraction & 3 & 2 \\
+\texttt{row\_nhead} & heads in RowInteraction & 8 & 4 \\
+\texttt{row\_num\_cls} (\(C\)) & CLS tokens / row & 4 & 4 \\
+\texttt{row\_rope\_base} & RoPE base (row tokens) & 100000 & 100000 \\
+\texttt{icl\_num\_blocks} & blocks in ICLearning & 12 & 4 \\
+\texttt{icl\_nhead} & heads in ICLearning & 8 & 4 \\
+\texttt{ff\_factor} & FFN expansion (all stages) & 2 & 2 \\
+\texttt{norm\_first} & pre-norm transformers & \texttt{True} &
+\texttt{True} \\
+row embedding dim \(C\cdot E\) & & \textbf{512} & \textbf{256} \\
+\end{longtable}
+
+\texttt{col\_ssmax} / \texttt{icl\_ssmax} default to
+\texttt{"qassmax-mlp-elementwise"} (a query-aware \emph{scalable
+softmax} that rescales attention logits with sequence length, applied in
+the first attention layer of each ISAB / in the ICL encoder).
+
+\subsection{Parameter budgets}\label{parameter-budgets}
+
+Counts below are exact (built with
+\texttt{tabicl\_train/count\_params.py}, which mirrors
+\texttt{SmallTrainer.build\_model}; the released figure is the runtime
+trainable-parameter count of the loaded checkpoint).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\texttt{embed\_dim}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+blocks (col/row/icl)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+row-emb dim
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Trainable params
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Released v2 (anchor) & 128 & 3 / 3 / 12 & 512 & \textbf{27,552,250} \\
+Ours --- small (\texttt{step-3000}, demo) & 64 & 2 / 2 / 4 & 256 &
+\textbf{2,571,882} \\
+Sweep --- tiny & 32 & 2 / 2 / 3 & 128 & \textbf{535,194} \\
+Sweep --- small (\texttt{p2019690}) & 64 & 2 / 2 / 3 & 256 &
+\textbf{2,019,690} \\
+Sweep --- mid & 96 & 2 / 2 / 6 & 384 & \textbf{8,093,914} \\
+Sweep --- large & 128 & 2 / 2 / 9 & 512 & \textbf{20,756,106} \\
+\end{longtable}
+
+The ICL transformer dominates the budget at larger widths (it operates
+at \(d_{\text{model}} = C\cdot E\) with \texttt{icl\_num\_blocks}
+blocks), which is why the size sweep mainly scales \texttt{embed\_dim}
+and \texttt{icl\_num\_blocks} (Section 5).
+
+\subsection{The factorised pipeline at a
+glance}\label{the-factorised-pipeline-at-a-glance}
+
+Figure 1 shows the three stages of one forward pass and the two points
+where support labels are injected, together with the dashed
+\emph{row-embedding hook} reused by the retrieval system (Section:
+retrieval table representation).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small, >=stealth, node distance=1.0cm and 1.15cm,
+  box/.style={draw, rounded corners, align=center, minimum height=1.25cm, minimum width=2.5cm, fill=blue!5},
+  io/.style={draw, align=center, minimum height=1.25cm, minimum width=1.7cm, fill=black!6},
+  tap/.style={draw, rounded corners, align=center, minimum height=1.0cm, minimum width=2.5cm, fill=orange!12},
+  ann/.style={font=\footnotesize\itshape, text=black!55, align=center}]
+  \node[io]            (in)  {Table $X$\\$(T\times H)$\\$+\,y_{\text{train}}$};
+  \node[box, right=of in]  (col) {\textbf{ColEmbedding}\\shared Set\\Transformer (ISAB)};
+  \node[box, right=of col] (row) {\textbf{RowInteraction}\\per-row Tx\\$+$ RoPE, CLS};
+  \node[box, right=of row] (icl) {\textbf{ICLearning}\\in-context\\transformer};
+  \node[io, right=of icl]  (out) {Query\\predictions};
+  \draw[->] (in)  -- (col);
+  \draw[->] (col) -- node[above, font=\footnotesize]{$(T,H{+}C,E)$} (row);
+  \draw[->] (row) -- node[above, font=\footnotesize]{$r_i\!\in\!\mathbb{R}^{C\cdot E}$} (icl);
+  \draw[->] (icl) -- (out);
+  \node[ann, above=0.1cm of col] {$+\,y$ (support)};
+  \node[ann, above=0.1cm of icl] {$+\,y$ (support)};
+  \node[ann, below=0.12cm of col, text width=2.7cm] {column-equivariant;\\row set-invariant};
+  \node[ann, below=0.12cm of row, text width=2.7cm] {RoPE on tokens;\\CLS pooling};
+  \node[ann, below=0.12cm of icl, text width=2.7cm] {set over samples\\(no sample PE)};
+  \node[tap, above=1.0cm of row] (hook) {row embedding\\($C\cdot E=512$) hook};
+  \draw[->, dashed] (row) -- (hook);
+\end{tikzpicture}
+\caption{TabICLv2's factorised forward pass: column-wise embedding $\rightarrow$ row-wise
+interaction $\rightarrow$ dataset-wise in-context learning. Support-row labels are injected
+twice (column and ICL stages). The dashed tap marks the row-embedding hook the RAG channel
+reuses.}
+\label{fig:arch}
+\end{figure}
+
+\section{Representing a Table for the Model: the In-Context
+Channel}\label{representing-a-table-for-the-model-the-in-context-channel}
+
+TabICLv2 never consumes a row as a flat feature vector. Instead, a table
+is encoded through the column \(\rightarrow\) row factorisation so that
+the model can ingest any width, length, and column type while remaining
+(approximately) symmetric to the orderings that carry no information
+(Section 4). This subsection traces a single table
+\(X \in \mathbb{R}^{T \times H}\) (one batch element) from raw cells to
+the per-row vector that the in-context transformer reads. All references
+are to \texttt{external/tabicl/src/tabicl/\_model/}.
+
+\subsection{1. Per-cell linear
+projection}\label{per-cell-linear-projection}
+
+Every scalar cell \(x_{ij}\) (row \(i\), column \(j\)) is lifted to the
+model width \(E\) = \texttt{embed\_dim} by \textbf{one shared}
+projection \texttt{in\_linear\ =\ SkippableLinear(in\_dim,\ embed\_dim)}
+(\texttt{embedding.py:152}, applied at \texttt{:370}):
+
+\[
+e_{ij} \;=\; W_{\text{in}}\, \phi(x_{ij}) + b_{\text{in}} \;\in\; \mathbb{R}^{E},
+\qquad W_{\text{in}} \in \mathbb{R}^{E \times \text{in\_dim}}.
+\]
+
+\texttt{in\_dim} is \(1\) when feature grouping is off (our small model)
+and \texttt{feature\_group\_size} (\(=3\)) when it is on (released
+model, Section 4 below). The \emph{same} weights are used for every cell
+of every column --- there are no per-column parameters anywhere in the
+model.
+
+\subsection{2. Column standardisation and the distribution-aware
+embedding}\label{column-standardisation-and-the-distribution-aware-embedding}
+
+Two complementary mechanisms make the embedding ``distribution-aware'':
+
+\textbf{(a) Preprocessing in the sklearn wrapper.} Before a tensor ever
+reaches the raw \texttt{TabICL} module,
+\texttt{TabICLClassifier}/\texttt{TabICLRegressor} run their
+\texttt{EnsembleGenerator} preprocessing: categorical columns are
+ordinal/one-hot encoded, missing values imputed, and numeric columns
+power-transformed and standardised. (Our reproduction harness mirrors
+this --- ordinal-encode categoricals, median-impute NaNs --- see
+\texttt{experts/tabicl/entries/benchmark-repro-subset-\/-2026-06-22.md}.)
+This is per-column normalisation external to the network.
+
+\textbf{(b) Set-Transformer conditioning inside the network.} The \(T\)
+projected cells of one column are treated as an unordered set and passed
+through a \texttt{SetTransformer} (\texttt{encoders.py:208}) of
+\texttt{col\_num\_blocks} induced self-attention blocks with
+\texttt{col\_num\_inds} inducing points (\texttt{embedding.py:154-166}).
+The inducing points act as an \(O(T)\) bottleneck that aggregates the
+column's empirical distribution and broadcasts it back to every cell.
+Consequently the embedding of a cell encodes its value \emph{relative to
+the rest of its column} (its rank/spread within that column) rather than
+as a raw magnitude --- the model learns column statistics on the fly,
+for a column it has never seen, with no per-column weights. With
+\texttt{col\_affine=False} (released default, \texttt{tabicl.py:152})
+the Set-Transformer output \textbf{is} the embedding; the affine variant
+would instead emit per-cell scale/shift \(W,b\) and return
+\(\text{features}\times W + b\) (\texttt{embedding.py:412-415}).
+
+\subsection{3. Target-aware embedding}\label{target-aware-embedding}
+
+With \texttt{col\_target\_aware=True} (released default), label
+information enters already at the column stage. The support labels are
+embedded --- \texttt{OneHotAndLinear(max\_classes,\ embed\_dim)} for
+classification, \texttt{Linear(1,\ embed\_dim)} for regression
+(\texttt{embedding.py:168-172}) --- and \textbf{added to the support
+cells before the Set Transformer} (\texttt{embedding.py:381-388}):
+
+\[
+e_{ij} \;\leftarrow\; e_{ij} + \operatorname{enc}_y(y_i)
+\quad\text{for support rows } i < \text{train\_size}.
+\]
+
+Query rows receive no target term, so their cell embeddings are
+conditioned only on the support set's labels (through the shared
+inducing points), not on their own unknown label. This is the first of
+two label injections --- the second happens in the ICL stage
+(\texttt{learning.py:268}). When a dataset has more classes than
+\texttt{max\_classes} (\(=10\)), target-aware embedding switches to
+\emph{mixed-radix ensembling}: the label is written in a balanced
+mixed-radix base, the Set Transformer is run once per digit, and the
+outputs are averaged (\texttt{embedding.py:389-410}).
+
+\subsection{\texorpdfstring{4. Feature grouping
+(\texttt{col\_feature\_group})}{4. Feature grouping (col\_feature\_group)}}\label{feature-grouping-col_feature_group}
+
+Feature grouping bundles several columns into one token so the column
+axis is shorter and groups of correlated features can be co-embedded.
+\texttt{feature\_grouping} (\texttt{embedding.py:206-242}) supports
+three modes:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{False}} (our small model): no grouping; each column is
+  its own token, \texttt{in\_dim\ =\ 1}, output shape \((B,T,H,1)\) via
+  \texttt{unsqueeze} (\texttt{embedding.py:222-223}).
+\item
+  \textbf{\texttt{"same"} / \texttt{True}} (released model):
+  \emph{circular-permutation} grouping. For group size \(s\) =
+  \texttt{feature\_group\_size} (\(=3\)) the \(k\)-th member of a group
+  is the column at offset \(2^k \bmod H\), so the output keeps \(H\)
+  groups (\texttt{embedding.py:231-234}); \texttt{in\_dim\ =\ s}.
+\item
+  \textbf{\texttt{"valid"}}: pad the column axis to a multiple of \(s\)
+  and reshape into \(\lceil
+  H/s\rceil\) disjoint groups (\texttt{embedding.py:235-240}).
+\end{itemize}
+
+Grouping changes only the per-cell projection's input width and the
+number of tokens; the rest of the pipeline is unchanged. (Our small
+models disable grouping --- required by the v1 trainer --- see Section
+5; the released weights use \texttt{"same"}.)
+
+\subsection{\texorpdfstring{5. From feature embeddings to the
+\(C\cdot E\) row
+vector}{5. From feature embeddings to the C\textbackslash cdot E row vector}}\label{from-feature-embeddings-to-the-ccdot-e-row-vector}
+
+After Stage 1, a row is a sequence of \(H+C\) token embeddings: \(H\)
+(or \(G\), with grouping) feature tokens plus \(C\) =
+\texttt{row\_num\_cls} reserved CLS slots (padded with \(-100\) at
+\texttt{embedding.py:467,\ :484}). \texttt{RowInteraction}
+(\texttt{interaction.py}) collapses this sequence into the row
+embedding:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Overwrite the \(C\) reserved slots with learnable CLS vectors
+  \texttt{cls\_tokens} \(\in \mathbb{R}^{C\times E}\)
+  (\texttt{interaction.py:103}, \texttt{:193-194}).
+\item
+  Run \texttt{row\_num\_blocks} pre-norm attention blocks over the
+  \(H+C\) tokens, with RoPE on the token axis
+  (\texttt{interaction.py:88-101}); all but the last block do full
+  self-attention, so the CLS tokens absorb information from every
+  feature.
+\item
+  In the final block, \textbf{only the CLS tokens query} the full
+  sequence (\texttt{q\ =\ embeddings{[}...,\ :num\_cls,\ :{]}},
+  \texttt{interaction.py:160-162}), producing \(C\) pooled vectors.
+\item
+  Layer-normalise (\texttt{out\_ln}, \texttt{:164}) and flatten:
+\end{enumerate}
+
+\[
+\boxed{\,r_i \;=\; \operatorname{concat}\bigl(\text{cls}_1,\dots,\text{cls}_C\bigr)
+\;\in\; \mathbb{R}^{C\cdot E}\,}
+\qquad(\texttt{interaction.py:166}).
+\]
+
+For the released config \(C{\cdot}E = 4\times128 = 512\); for our small
+model \(4\times64 = 256\). The stack \(\{r_i\}_{i=1}^{T}\) --- one
+fixed-width vector per row, \emph{independent of how many columns the
+table had} --- is exactly the sequence the in-context transformer
+consumes (Stage 3). It is also the tensor exposed by the embedding hook
+on \texttt{row\_interactor}: the canonical TabICL ``row embedding''.
+Because \(r_i\) is built from a shared, context-conditioned
+(support-set-aware) encoding, these vectors are
+\textbf{context-dependent and only comparable within one fitted table},
+not across tables (see
+\texttt{experts/tabicl/entries/row-embedding-aggregation-nestimators-\/-2026-06-23.md}).
+
+\section{Representing a Table Row for
+Retrieval}\label{representing-a-table-row-for-retrieval}
+
+The retrieval index is \textbf{row-level}: the atomic unit returned to a
+query is a single spreadsheet row, carrying full provenance (file,
+sheet, row index, table family). Each ingested and canonicalized row is
+materialized into \emph{three} parallel representations that are stored
+side-by-side in one LanceDB record:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  a \textbf{typed scalar projection} (currency, instrument, notional,
+  ISO maturity date, status, \ldots{} ) used for exact structured
+  pre-filters (see Section 7);
+\item
+  a \textbf{dense text embedding} of a templated serialization of the
+  row --- the cross-table-comparable global semantic channel;
+\item
+  an \textbf{optional TabICL row embedding} --- a per-table,
+  context-dependent embedding used only as a within-table
+  neighbour-expansion signal.
+\end{enumerate}
+
+This section describes (2) and (3): the two \emph{vector} views of a
+row, why both exist, and how they fundamentally differ. The scalar
+projection is covered with the filter machinery in Section 7.
+
+\subsubsection{3b.1 Text serialization and the dense
+channel}\label{b.1-text-serialization-and-the-dense-channel}
+
+The dense channel is produced by
+\texttt{rag/embed/text\_serializer.py::serialize\_record}. Rather than
+embedding raw cells, each row is rendered into a compact,
+self-describing \texttt{key:\ value} string joined by
+\texttt{\textbar{}}. The template is deliberately uniform across all six
+families so that the resulting vectors are \textbf{comparable across
+heterogeneous tables}:
+
+\begin{verbatim}
+<table_family> <sheet>. | notional: <amount> <ccy> | maturing <ISO-date> |
+  <label>: <value> | ... | <free text appended verbatim>
+\end{verbatim}
+
+A real serialized term-sheet row looks like:
+
+\begin{verbatim}
+term_sheet TermSheet. | notional: 150,000,000 USD | maturing 2027-01-29 |
+  instrument: IRS | float index: SOFR | tenor: 10Y | governing law: New York | ...
+\end{verbatim}
+
+The construction encodes several design decisions
+(\texttt{serialize\_record}, lines 53-90):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Family + sheet prefix.} The string leads with
+  \texttt{f"\{record{[}\textquotesingle{}table\_family\textquotesingle{}{]}\}\ \{record{[}\textquotesingle{}sheet\textquotesingle{}{]}\}."}
+  so the embedding carries coarse table context (a blotter row, a term
+  sheet, an EDGAR fact) --- this is what lets a single global index
+  route a free-text query toward the right kind of table without a
+  separate router model.
+\item
+  \textbf{Amount and currency travel together.} \texttt{notional} is
+  formatted with thousands separators and immediately followed by its
+  currency code (\texttt{"notional:\ 150,000,000\ USD"}), so BM25 can
+  match \texttt{USD} and the embedder sees the magnitude and
+  denomination as one unit. The \emph{authoritative} numeric value lives
+  separately in the \texttt{notional} float scalar column --- the text
+  is for semantics, the scalar is for \texttt{\textgreater{}\ 50M}
+  predicates.
+\item
+  \textbf{ISO dates.} Maturity is emitted as
+  \texttt{"maturing\ 2027-01-29"}; all dates are ISO-normalized at
+  ingest, so a \texttt{2027} token is lexically matchable and the
+  parallel date scalar column supports lexical range filters.
+\item
+  \textbf{Ordered, labelled fields.} A fixed \texttt{\_FIELD\_ORDER}
+  gives a stable, human-readable column ordering; large monetary fields
+  (\texttt{market\_value}, \texttt{dv01}, \texttt{spread\_bps},
+  \texttt{value\_num}) are comma-formatted; any remaining canonical
+  fields are appended generically.
+\item
+  \textbf{Free text appended verbatim.} \texttt{comments},
+  \texttt{desk\_commentary}, and \texttt{clause\_text} are appended
+  last, unmodified, so semantic terms (e.g.~``novation'',
+  ``compression'') reach the dense and lexical channels --- these terms
+  exist only in free-text columns and drive the free-text query class.
+\end{itemize}
+
+The serialized string is embedded with \textbf{bge-m3}
+(\texttt{BAAI/bge-m3}, \texttt{EMB\_MODEL\_NAME}/\texttt{EMB\_DIM} in
+\texttt{text\_serializer.py}): a multilingual model producing a
+\textbf{1024-dimensional} vector, \textbf{L2-normalized} at encode time
+(\texttt{embed\_texts} passes \texttt{normalize\_embeddings=True}, so
+cosine similarity reduces to a dot product). The same model embeds the
+query's semantic string at search time, making this the single
+\textbf{cross-table-comparable global index} --- any row's text vector
+can be meaningfully compared to any other row's.
+
+\subsubsection{3b.2 The TabICL row-embedding
+channel}\label{b.2-the-tabicl-row-embedding-channel}
+
+The second vector view is the optional TabICL channel, implemented in
+isolation in \texttt{rag/embed/tabicl\_adapter.py}. It is the
+\emph{only} file that touches TabICL internals, and it is wrapped so
+that any private-API drift simply disables the channel (returns no
+embeddings) without affecting the rest of the system.
+
+For each \emph{physical} table (\texttt{table\_id\ =\ file::sheet}), the
+adapter:
+
+\begin{itemize}
+\tightlist
+\item
+  builds a per-table feature matrix from the row's numeric and
+  categorical fields (\texttt{\_build\_feature\_matrix}) and derives a
+  deterministic pseudo-label from a low-cardinality categorical, falling
+  back to notional quantile bins (\texttt{\_build\_pseudo\_labels});
+\item
+  fits a \texttt{TabICLClassifier(n\_estimators=1,\ random\_state=0)} on
+  that table as its own \textbf{frozen in-context-learning context} ---
+  a single deterministic forward pass, no training of weights;
+\item
+  registers a \textbf{forward hook on
+  \texttt{clf.model\_.row\_interactor}} (\texttt{\_extract\_one\_table},
+  line 156) and reads the query-segment output of the column-then-row
+  set-transformer stage. This is the \textbf{CLS aggregation taken
+  \emph{before} the ICL predictor head}, of shape \texttt{(B,\ T,\ C*E)}
+  with \texttt{C=4}, \texttt{E=128}, i.e.~a \textbf{512-dimensional} row
+  embedding (\texttt{TABICL\_DIM\ =\ 512});
+\item
+  L2-normalizes each vector for within-table cosine comparison.
+\end{itemize}
+
+The critical property --- documented at the top of
+\texttt{tabicl\_adapter.py} and confirmed by the ablation --- is that
+\textbf{these embeddings are NOT cross-table comparable}. TabICL's
+column embedder is target-aware and standardizes against the per-table
+train context, so a vector's geometry only has meaning \emph{relative to
+the other rows of the same table}. Every vector is therefore tagged with
+its \texttt{table\_id}, and at query time it is compared \textbf{only
+within the same table}. The retrieval pipeline uses it strictly as a
+within-table ``more-like-the-top-hit'' neighbour expansion
+(\texttt{pipeline.py::\_tabicl\_expand}, which constrains every
+nearest-neighbour search with
+\texttt{where("table\_id\ =\ \textquotesingle{}...\textquotesingle{}\ AND\ has\_tabicl\ =\ true")}),
+never as a global index. This is the structural reason it cannot be the
+retrieval backbone, and (Section 7) the empirical reason it is off by
+default.
+
+\subsubsection{3b.3 Why two channels, and how they
+differ}\label{b.3-why-two-channels-and-how-they-differ}
+
+The two vector views answer different questions and are intentionally
+not interchangeable. The dense text channel is the \emph{global semantic
+backbone}: it is what makes a free-text query find the relevant rows
+anywhere in the corpus. The TabICL channel is a \emph{local structural
+signal}: given a row already known to be relevant, it can surface
+structurally-similar rows \emph{in the same table}. Their properties
+contrast sharply:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+property
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+dense text (bge-m3)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TabICL row embedding
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+source & serialized \texttt{key:\ value} string &
+\texttt{row\_interactor} CLS hook (pre-predictor) \\
+dimension & 1024 & 512 \\
+normalization & L2 (cosine) & L2 (cosine, within-table only) \\
+comparability & \textbf{cross-table / global} & \textbf{per-table only}
+(context-dependent) \\
+built from & text semantics + free text & numeric + categorical feature
+matrix \\
+role in retrieval & core global channel & optional within-table
+neighbour expansion \\
+default state & always on & \textbf{off} (ablation toggle) \\
+\end{longtable}
+
+Keeping the channels separate, rather than concatenating them, is
+deliberate: a 512-d vector whose coordinates are only meaningful
+per-table cannot be fused into a global nearest-neighbour index without
+corrupting it. By storing TabICL as its own column with a
+\texttt{has\_tabicl} flag and only ever searching it under a
+\texttt{table\_id} predicate, the system preserves the dense channel's
+global comparability while still being able to A/B-measure whether the
+structural signal adds anything. Section 7 reports that, on this corpus,
+it does not --- so the production path runs on the dense text channel
+plus structured filters alone.
+
+\section{Data-Symmetry Handling}\label{data-symmetry-handling}
+
+A tabular dataset carries two orderings that are \emph{nuisances}: the
+order of the rows (samples are exchangeable) and, to a large extent, the
+order of the columns (a feature keeps its meaning regardless of its
+position). A good tabular model should be invariant to row order and
+equivariant to column order. TabICLv2 builds these symmetries into the
+architecture through its column \(\rightarrow\) row \(\rightarrow\)
+dataset factorisation, with one deliberate exception (RoPE) that is
+marginalised at inference time. References are to
+\texttt{external/tabicl/src/tabicl/\_model/}.
+
+\subsection{Building block: MAB and induced attention
+(ISAB)}\label{building-block-mab-and-induced-attention-isab}
+
+The column embedder is a \textbf{Set Transformer} (Lee et al., \emph{Set
+Transformer: A Framework for Attention-based Permutation-Invariant
+Neural Networks}, ICML 2019 --- cited directly in the code at
+\texttt{encoders.py:267} and \texttt{layers.py:586}). Its primitive is
+the \textbf{multi-head attention block} (MAB), a pre-norm
+cross-attention block. For a query set \(X\) and a key/value set \(Y\):
+
+\[
+\operatorname{MAB}(X, Y) \;=\; H + \operatorname{FF}(\operatorname{LN}(H)),
+\qquad
+H \;=\; X + \operatorname{MultiHead}\!\bigl(\operatorname{LN}(X),\,\operatorname{LN}(Y),\,\operatorname{LN}(Y)\bigr),
+\]
+
+implemented as \texttt{MultiheadAttentionBlock}
+(\texttt{layers.py:289}). MAB is \textbf{equivariant in the query set}
+\(X\) (permuting the rows of \(X\) permutes the output rows identically)
+and \textbf{invariant to the order of the key/value set} \(Y\)
+(attention is a sum over \(Y\), which is order-free).
+
+Running full self-attention over the \(T\) rows of a column would cost
+\(O(T^2)\). The Set Transformer avoids this with the \textbf{induced
+self-attention block} (ISAB), which routes all interaction through \(m\)
+= \texttt{num\_inds} learnable inducing points
+\(I \in \mathbb{R}^{m\times E}\) (\texttt{layers.py:526},
+\texttt{induced\_attention} at \texttt{:622}):
+
+\[
+\operatorname{ISAB}_m(X) \;=\; \operatorname{MAB}\bigl(X,\, \underbrace{\operatorname{MAB}(I, X)}_{H \,\in\, \mathbb{R}^{m\times E}}\bigr).
+\]
+
+Concretely the code computes \texttt{hidden\ =\ MAB(I,\ X)} then
+\texttt{out\ =\ MAB(X,\ hidden)} (\texttt{layers.py:643-647}). The cost
+drops to \(O(Tm)\) with \(m \ll T\), and --- because \(H\) depends on
+\(X\) only through an order-free attention sum, and the outer MAB is
+query-equivariant --- \textbf{ISAB is permutation-equivariant in the
+rows}: \(\operatorname{ISAB}_m(\pi X) = \pi\,\operatorname{ISAB}_m(X)\)
+for any row permutation \(\pi\). The inducing points also decouple
+capacity from set size, letting one column of \emph{any} length \(T\) be
+summarised by the same \(m\) points.
+
+\subsection{Row-permutation
+invariance}\label{row-permutation-invariance}
+
+Row (sample) exchangeability is enforced in two places:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Column stage (equivariant).} Each column is embedded by ISAB,
+  which is permutation-equivariant in the rows --- reordering the
+  samples reorders the per-cell embeddings identically, with no spurious
+  order signal. There is \textbf{no positional encoding on the sample
+  axis} in the Set Transformer.
+\item
+  \textbf{ICL stage (invariant prediction).} The in-context transformer
+  (\texttt{ICLearning}, \texttt{learning.py:93}) is an \texttt{Encoder}
+  built \textbf{without RoPE} (\texttt{use\_rope} defaults to
+  \texttt{False}), so it has \emph{no positional encoding over the row
+  axis} either. The support set is therefore an unordered bag of
+  labelled examples: permuting the support rows leaves every query
+  prediction unchanged, and permuting the query rows permutes the
+  outputs identically.
+\end{enumerate}
+
+To prevent the (unlabelled) query rows from leaking into the support
+representation, the inducing points attend \textbf{only to the first
+\texttt{train\_size} rows} during embedding
+(\texttt{induced\_attention(...,\ train\_size)},
+\texttt{layers.py:644-645}), and ICL queries attend only to support
+positions (\texttt{train\_size=} masking, \texttt{learning.py:270}).
+Symmetry is thus preserved separately within the support block and
+within the query block.
+
+\subsection{Column-permutation
+equivariance}\label{column-permutation-equivariance}
+
+Column equivariance comes from the \textbf{factorised design}, not from
+any explicit mechanism:
+
+\begin{itemize}
+\tightlist
+\item
+  The per-cell projection (\texttt{embedding.py:152}) and the Set
+  Transformer (\texttt{embedding.py:154}) are \textbf{shared across all
+  columns} --- there are no per-column weights and no column-position
+  embedding. Reordering the columns simply reorders the
+  identically-computed per-cell embeddings. The column stage is exactly
+  column-equivariant.
+\item
+  Feature grouping (Section 3) preserves this: \texttt{"same"}-mode
+  circular grouping is defined purely by relative offsets
+  \(2^k \bmod H\) (\texttt{embedding.py:231-234}), so it is itself
+  equivariant to column order.
+\end{itemize}
+
+The one place a column-order signal enters is \textbf{RoPE in the
+row-interaction transformer}. \texttt{RowInteraction} treats a row as a
+length-\((H{+}C)\) sequence of feature+CLS tokens and applies rotary
+position encoding \emph{to that token axis} (\texttt{use\_rope=True},
+\texttt{interaction.py:97-99}). RoPE imposes a soft relative ordering on
+the feature tokens, so the row embedding is \textbf{not strictly
+invariant to column permutation} --- it is only approximately so. This
+is intentional: a small amount of order-sensitivity lets the row
+transformer bind specific feature-CLS interactions, and the residual
+sensitivity is \textbf{marginalised at inference} by the ensemble of
+feature shuffles. The released wrapper generates several feature
+orderings per table (\texttt{feature\_shuffles}, plumbed through
+\texttt{tabicl.py:436} and
+\texttt{embedding.py:\_inference\_without\_feature\_group}), runs the
+model on each, and averages --- recovering approximate column
+equivariance empirically. Note that RoPE is the \emph{only} positional
+encoding in the whole model: the column Set Transformer and the ICL
+transformer are both positional-encoding-free, so the row axis (samples)
+and the column axis (features, at the dataset level) carry no learned
+absolute position.
+
+\subsection{Feature grouping and
+exchangeability}\label{feature-grouping-and-exchangeability}
+
+Grouping (\texttt{col\_feature\_group}, Section 3) is an
+exchangeability-aware compression: it maps the \(H\) exchangeable
+columns into \(G\) tokens while keeping the construction
+order-equivariant (circular offsets for \texttt{"same"}, contiguous
+reshape for \texttt{"valid"}). The intent is to let the model co-embed
+small bundles of features cheaply without introducing a fixed,
+non-exchangeable column layout. Our small models disable grouping
+(\texttt{col\_feature\_group=False}, required by the v1 trainer ---
+Section 5), which falls back to one token per column
+(\texttt{in\_dim=1}); the released weights use \texttt{"same"}.
+
+\subsection{Consequence: context-dependent, within-table
+embeddings}\label{consequence-context-dependent-within-table-embeddings}
+
+Because (i) the column embedding is conditioned on the support set
+through shared inducing points, (ii) it is target-aware (support labels
+are added before the Set Transformer, \texttt{embedding.py:387}), and
+(iii) the inference ensemble averages over feature shuffles and
+normalisation views, the resulting row embedding
+\(r_i \in \mathbb{R}^{C\cdot
+E}\) is a function of \emph{the whole fitted table}, not of row \(i\)
+alone. Two consequences for downstream use:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Within-table only.} Row embeddings are comparable inside one
+  fitted context but \textbf{not across different tables / context sets}
+  --- the same raw row embedded against two different support sets
+  yields two different vectors.
+\item
+  \textbf{Determinism requires pinning.} To get a canonical vector we
+  force \texttt{n\_estimators=1} with a fixed \texttt{random\_state} (so
+  a single feature-shuffle / normalisation view is used) and freeze the
+  support set, then read \texttt{row\_interactor}'s output; optional
+  robustness averages L2-normalised per-member vectors over the ensemble
+  (see
+  \texttt{experts/tabicl/entries/row-embedding-aggregation-nestimators-\/-2026-06-23.md}).
+\end{itemize}
+
+\section{Training the Small Models}\label{training-the-small-models}
+
+Full TabICLv2 pretraining is out of scope: the published recipe costs
+roughly 24.5 H100-80GB-GPU-days (a \(\sim\) 500K + \(\sim\) 40K +
+\(\sim\) 10K dataset curriculum over three stages with the Muon
+optimizer), and the v2 synthetic prior and training protocol are
+\textbf{not released}. What \emph{is} public is (a) the v2 architecture
+class \texttt{tabicl.\_model.tabicl.TabICL}, and (b) the \textbf{v1}
+pretraining loop and \texttt{mix\_scm} synthetic prior shipped inside
+the same package. Our ``train our own'' line therefore reuses the v1
+trainer on the v2 architecture to produce explicitly scaled-down
+\emph{method demos} --- useful for the size-scaling study (Section 5.3)
+but weaker than, and not a substitute for, the released weights.
+Published benchmark numbers are reproduced with the \emph{released}
+checkpoints, never with these models.
+
+Code: \texttt{tabicl\_train/train\_small.py} (runner +
+\texttt{SmallTrainer}), \texttt{tabicl\_train/config.md} (exact recipe),
+\texttt{tabicl\_train/count\_params.py},
+\texttt{tabicl\_train/sweep\_sizes.sh}.
+
+\subsection{\texorpdfstring{5.1 Reusing the v1 \texttt{mix\_scm} trainer
+on the v2
+architecture}{5.1 Reusing the v1 mix\_scm trainer on the v2 architecture}}\label{reusing-the-v1-mix_scm-trainer-on-the-v2-architecture}
+
+\texttt{train\_small.py} drives the shipped trainer \textbf{in-process}:
+it instantiates a \texttt{SmallTrainer} (a subclass of
+\texttt{tabicl.train.\_run.Trainer}) that pairs the v1
+\texttt{PriorDataset} with \texttt{prior\_type=mix\_scm} (a
+structural-causal-model synthetic generator) and feeds batches to the v2
+\texttt{TabICL} module. The prior is generated on-the-fly on CPU; with
+\texttt{DataLoader(num\_workers=1,\ prefetch\_factor=4)} the generation
+overlaps the GPU step, so for the \(\sim\) 2.5M model the GPU
+forward/backward dominates wall-clock (for the tiny 0.5M model the CPU
+prior becomes the per-step bottleneck instead --- see Section 5.3). Key
+recipe values (full list in \texttt{tabicl\_train/config.md}):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Setting
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Prior & \texttt{mix\_scm}, on-the-fly, \texttt{min\_features\ 2},
+\texttt{max\_features\ 50}, \texttt{max\_classes\ 10},
+\texttt{max\_seq\_len\ 1024}, train fraction \(0.1–0.9\) \\
+Optimisation & \texttt{lr\ 1e-4}, \texttt{cosine\_warmup} (warmup
+\(0.1\)), \texttt{gradient\_clipping\ 1.0}, fp16 + AMP \\
+Batching & \texttt{batch\_size\ 32}, \texttt{micro\_batch\_size\ 2} \\
+Budget & \texttt{max\_steps\ 3000} (\(\approx\) 2 h on the RTX 4090
+Laptop, \(\approx\) 3.7 GB VRAM) \\
+Seeds & \texttt{np\_seed\ 42}, \texttt{torch\_seed\ 42} \\
+\end{longtable}
+
+The checkpoint stores the full resolved \texttt{config} plus the model
+\texttt{state\_dict}, so the ckpt\(\rightarrow\)sklearn bridge
+(\texttt{serve/tabicl\_predict.py}) can rebuild the exact architecture
+and load it as a \texttt{TabICLClassifier(model\_path=...)}.
+
+\textbf{Honest caveat on the prior.} Keeping \texttt{mix\_scm} is
+deliberate --- it lets us reuse the turnkey loop, the
+ckpt\(\rightarrow\)sklearn bridge, and MLflow, and makes model size the
+only varied axis. But the TabICLv2 paper reports that the v1 prior
+\emph{fails} the v2 architecture \emph{at full scale} (validation loss
+degrades; the new v2 prior is the single largest ablation effect). So
+the gap from our trained curve to the released anchor conflates
+\textbf{size + steps + prior + data + scale}, not size alone. (See
+\texttt{experts/tabicl/entries/nanoprior-vs-mixscm-small-scale-\/-2026-06-23.md}.)
+
+\subsection{\texorpdfstring{5.2 The \texttt{col\_feature\_group=False}
+fix}{5.2 The col\_feature\_group=False fix}}\label{the-col_feature_groupfalse-fix}
+
+Out of the box, \texttt{python\ -m\ tabicl.train} with
+\texttt{tabicl==2.1.1} \textbf{fails on training step 1}:
+
+\begin{verbatim}
+AssertionError: d is not supported when feature grouping is enabled.
+\end{verbatim}
+
+Root cause: the v1 \texttt{Trainer.build\_model} does not expose
+\texttt{col\_feature\_group}, so the v2 \texttt{TabICL} inherits its
+default \texttt{"same"} (feature grouping ON). The v1 loop, however,
+passes \texttt{d} --- the per-table feature counts that let one batch
+mix tables of different widths --- and
+\texttt{ColEmbedding.\_train\_forward} asserts \texttt{d\ is\ None}
+whenever grouping is enabled
+(\texttt{external/tabicl/src/tabicl/\_model/embedding.py:457}). Grouping
+and the variable-width \texttt{d} path are mutually exclusive.
+
+\texttt{SmallTrainer.build\_model}
+(\texttt{tabicl\_train/train\_small.py:173-191}) mirrors the parent
+exactly but injects \texttt{col\_feature\_group=False} into
+\texttt{model\_config}, restoring the v1-style variable-feature path:
+\texttt{in\_linear} becomes \texttt{Linear(1,\ embed\_dim)} and the
+per-table \texttt{d} mask is honoured. The value is written into the
+checkpoint \texttt{config}, so
+\texttt{TabICLClassifier(model\_path=...)} rebuilds the matching
+(grouping-off) architecture automatically. This is the one architectural
+difference from the released weights, which use \texttt{"same"}
+grouping; our \texttt{count\_params.py} confirms a released-shape,
+grouping-off build still totals \(\approx\) 27.55M, matching the
+\(\sim\) 27.6M anchor.
+
+\subsection{5.3 The size sweep and the fixed-budget
+caveat}\label{the-size-sweep-and-the-fixed-budget-caveat}
+
+The size-scaling study (Section S9) trains four models that vary
+\textbf{only} the architecture knobs (\texttt{embed\_dim},
+\texttt{*\_num\_blocks}, \texttt{*\_nhead}) and hold \textbf{everything
+else identical} to the standard small-model \texttt{config.md} recipe
+--- same \texttt{mix\_scm} prior, \texttt{max\_steps\ 3000},
+\texttt{batch\_size\ 32}, \texttt{micro\_batch\_size\ 2},
+\texttt{max\_seq\_len\ 1024}, \texttt{max\_classes\ 10},
+\texttt{lr\ 1e-4} cosine-warmup, seed 42,
+\texttt{col\_feature\_group=False}. The exact configs and param counts
+live in \texttt{tabicl\_train/sweep\_sizes.sh}; counts are verified with
+\texttt{count\_params.py} (which mirrors
+\texttt{SmallTrainer.build\_model}):
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Tag & \texttt{embed\_dim} & col/row/icl blocks & row-emb dim & Params \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+tiny & 32 & 2 / 2 / 3 & 128 & 535,194 \\
+small (\texttt{p2019690}) & 64 & 2 / 2 / 3 & 256 & 2,019,690 \\
+mid & 96 & 2 / 2 / 6 & 384 & 8,093,914 \\
+large & 128 & 2 / 2 / 9 & 512 & 20,756,106 \\
+released (no training) & 128 & 3 / 3 / 12 & 512 & 27,552,250 \\
+\end{longtable}
+
+\textbf{Compute is matched on steps, not FLOPs.} Every model gets
+exactly 3000 steps of the same prior. Because per-step time is dominated
+by the CPU \texttt{mix\_scm} generation at small sizes, wall-clock is
+nearly size-insensitive (only VRAM grows: smoke peaks 1775 / 3229 / 4619
+MiB on a 24 GB card), so all four models genuinely saw the \emph{same}
+step/prior budget. This matches compute on \textbf{steps, not FLOPs} ---
+a caveat for reading the curve as a scaling law --- but within this
+fixed budget accuracy still rises \textbf{monotonically} with size.
+
+Evaluated through the shared S8 36-dataset OpenML-CC18 harness (same
+seeds, same \texttt{n\_estimators=8}, same support/query splits;
+\texttt{weights\_unchanged=True} asserted on all 540 runs), the held-out
+suite means are:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Params
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suite mean (ROC-AUC / bal-acc)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean min per-class recall
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+tiny & 0.535M & 0.473 & 0.100 \\
+small & 2.02M & 0.552 & 0.166 \\
+mid & 8.09M & 0.592 & 0.301 \\
+large & 20.76M & 0.686 & 0.317 \\
+released & 27.55M & 0.869 & 0.665 \\
+\end{longtable}
+
+Accuracy \textbf{does} scale with model size at this toy scale and the
+effect is far above seed noise (paired tiny\(\rightarrow\)large
+\(+0.213 \approx 7\times\) SE, larger model wins on 35/36 datasets;
+across-seed noise floor \(\approx 0.013\)). The curve is
+\textbf{strictly monotone increasing} (0.473 \(\rightarrow\) 0.552
+\(\rightarrow\) 0.592 \(\rightarrow\) 0.686; step diffs
+\(+0.079 / +0.040 / +0.094\)): every larger model beats the next-smaller
+one. An earlier version of this sweep showed an apparent 8.09M dip, but
+that was traced to a single \textbf{off-recipe checkpoint} --- the old
+2.57M point used \texttt{step-3000.ckpt}, trained by a different
+pipeline than the rest of the sweep; replacing it with the on-recipe
+2.02M sibling (\texttt{p2019690}) removes the dip and the curve is
+monotone. Minority-class recall improves monotonically too (0.100
+\(\rightarrow\) 0.317). The best trained model sits \(0.183\) below the
+released anchor, which (per Section 5.1) is a reference ceiling
+conflating size, steps, the v2 prior, and data scale --- \textbf{not}
+the endpoint of the trained curve. Whether matching compute on FLOPs
+(scaling steps with size) would steepen the curve, and whether the v2
+nanoprior would close the remaining gap at toy scale, both require new
+training runs.
+
+\section{Results}\label{results}
+
+This section reports four studies, each with a fixed, pre-declared
+protocol and a paired significance backbone. We first define the metrics
+and statistical tests used throughout, then present (a) a reproduction
+of the released TabICLv2 headline claim, (b) a test-only zero-shot
+accuracy-spread benchmark, (c) a model-size scaling study, and (d) a
+retrieval ablation for the RAG pipeline. Every number below is taken
+verbatim from the result artifacts cited inline; nothing is re-estimated
+in prose.
+
+\subsection{Metrics and statistical
+methods}\label{metrics-and-statistical-methods}
+
+\textbf{Classification quality.} We report task-appropriate primary
+metrics rather than raw accuracy, which is misleading under class
+imbalance:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Balanced accuracy (macro-recall)} for multiclass tasks:
+  \(\mathrm{bacc} = \frac{1}{C}\sum_{c=1}^{C}\mathrm{recall}_c\), the
+  unweighted mean of per-class recalls over \(C\) classes. Chance level
+  is \(1/C\).
+\item
+  \textbf{ROC-AUC} for binary tasks: the rank-based area under the ROC
+  curve, chance level \(0.5\). ROC-AUC is threshold-free but is
+  \emph{rank-only} and \textbf{not} a proper scoring rule.
+\item
+  \textbf{Adjusted balanced accuracy} for any aggregate that mixes
+  binary and multiclass tasks, which otherwise have different chance
+  baselines:
+  \[\mathrm{adj\text{-}bacc} = \frac{\mathrm{bacc} - 1/C}{1 - 1/C},\]
+  rescaling so that \(0 =\) chance and \(1 =\) perfect for every task
+  regardless of \(C\). We use this as the only legitimate cross-task
+  scalar.
+\item
+  \textbf{Per-class / minority-class recall} is reported alongside every
+  headline, because a strong macro average can still hide a collapsed
+  minority class.
+\end{itemize}
+
+Binary and multiclass scores are \textbf{never averaged directly}; where
+a single spread number is shown for continuity we flag the scale
+mismatch and provide the de-mixed split. \textbf{Log-loss / Brier are
+not reported}: the harness stored \texttt{roc\_auc},
+\texttt{balanced\_accuracy}, and per-class recall but \textbf{no
+predicted probabilities}, so a proper scoring rule cannot be computed
+retroactively (\texttt{tabicl\_repro/results/significance\_stats.json},
+key \texttt{S8\_log\_loss}).
+
+\textbf{Retrieval quality.} For the RAG ablation we report
+\textbf{precision@\(k\)} (fraction of the top-\(k\) that are relevant),
+\textbf{nDCG@\(k\)} (rank-discounted gain normalised by the ideal
+ordering), and \textbf{MRR} (mean reciprocal rank of the first relevant
+hit). Recall@\(k\) is reported but de-emphasised because many queries
+have \(|\mathrm{GT}| \gg k\), capping recall@10 at \(k/|\mathrm{GT}|\)
+by construction (\texttt{eval/results/metrics.md}).
+
+\textbf{Significance.} Two models are compared with the \textbf{Wilcoxon
+signed-rank test} over per-dataset (or per-query) paired scores. For
+\(k \geq 3\) models we run the \textbf{Friedman} omnibus test, then make
+pairwise claims with \textbf{Wilcoxon tests under Holm step-down
+correction} (more powerful and pool-independent than a Nemenyi
+mean-ranks post-hoc; a critical-difference diagram is shown as a visual
+summary only). All confidence intervals are \textbf{percentile
+bootstrap} (paired bootstrap for A/B deltas), \(B = 10{,}000\)
+resamples, RNG seed 0, \(\alpha = 0.05\)
+(\texttt{significance\_stats.json}, \texttt{\_meta}). With our small
+dataset counts these non-parametric tests have limited power, so we
+caveat tiny-scale trends explicitly and never claim significance the
+sample size cannot support.
+
+\subsection{(a) Benchmark reproduction: released
+TabICLv2}\label{a-benchmark-reproduction-released-tabiclv2}
+
+We first confirm the \emph{direction} of the TabICLv2 headline claim ---
+that the released weights, used \textbf{with no per-dataset tuning}, top
+strong tabular baselines on average rank. This is a deliberately cheap
+\textbf{subset} run (8 OpenML datasets subsampled to \(\leq 6000\) rows,
+single seeded split, 48 s wall-clock on one RTX 4090 Laptop GPU), not
+the full TabArena/TALENT benchmark
+(\texttt{tabicl\_repro/results/results.md}).
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Model & Average rank & Wins (rank-1 datasets) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{TabICLv2 (released)} & \textbf{1.125} & \textbf{7 / 8} \\
+RandomForest & 2.250 & 1 / 8 \\
+HistGradientBoosting & 2.625 & 0 / 8 \\
+\end{longtable}
+
+Out of the box, TabICLv2 achieved the best average rank
+(\textbf{1.125}), winning 7 of 8 datasets --- all 4 regression tasks
+(R\(^2\) on \texttt{cpu\_act}, \texttt{houses}, \texttt{wine\_quality},
+\texttt{abalone}) and 3 of 4 classification tasks, losing only
+\texttt{credit-g} to RandomForest. This reproduces the qualitative claim
+of arXiv 2602.11139. The result is \textbf{directional only}: baselines
+are sklearn defaults (a weaker bar than the paper's tuned
+AutoGluon/RealTabPFN ensembles), with a single split per dataset and no
+CV (\texttt{results.md}, caveats).
+
+\subsection{(b) Zero-shot accuracy spread (36 OpenML-CC18
+datasets)}\label{b-zero-shot-accuracy-spread-36-openml-cc18-datasets}
+
+This is the core honesty benchmark: a \textbf{test-only, zero-shot,
+no-finetune} evaluation over 36 license-documented OpenML-CC18 datasets
+spanning 2--26 classes and class imbalance 1.0--18.6:1, seeds
+\([0,1,2]\), 216 runs. Every run asserts the model weights are
+byte-identical before and after fit+predict (\texttt{weights\_unchanged}
+\(=\) True on all runs --- zero gradient updates), so this measures pure
+in-context inference
+(\texttt{tabicl\_repro/results/spread\_benchmark.md}). We compare the
+\textbf{released} weights (\(\approx\) 27.55M params) against our
+from-scratch \textbf{step-3000} demo model (\(\approx\) 2.57M).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(n\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+std
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+IQR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+max
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mean min-class recall
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+released & 36 & \textbf{0.869} & 0.164 & 0.224 & 0.910 & 0.139 & 0.999 &
+0.665 \\
+step-3000 & 36 & \textbf{0.626} & 0.242 & 0.192 & 0.685 & 0.442 & 0.983
+& 0.256 \\
+\end{longtable}
+
+We report the \emph{distribution}, not just the mean: the released model
+is both higher and far tighter (IQR 0.139 vs 0.442). The worst dataset
+for both is \texttt{analcatdata\_dmft} (released 0.224, step-3000
+0.192). Paired over the 36 seed-averaged per-dataset scores, the
+released model beats step-3000 by \(\Delta = +0.242\), paired-bootstrap
+95\% CI \([+0.168, +0.322]\), \textbf{Wilcoxon
+\(p = 5.8\times10^{-11}\)}, win/tie/loss \(= 35/0/1\)
+(\texttt{significance\_stats.json}, \texttt{S8\_overall\_primary}).
+
+\textbf{De-mixed --- the gap is almost entirely multiclass.} The
+``primary'' mean above mixes ROC-AUC (binary, chance 0.5) with balanced
+accuracy (multiclass, chance \(1/C\)). Splitting by task type tells the
+real story:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Task slice
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(n\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+metric (chance)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+released
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+step-3000
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+paired \(\Delta\) (95\% CI)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Wilcoxon \(p\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+W/T/L
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+binary & 17 & ROC-AUC (0.5) & 0.895 {[}0.855, 0.932{]} & 0.848 {[}0.808,
+0.890{]} & \textbf{+0.047} {[}+0.032, +0.064{]} & \(3.1\times10^{-5}\) &
+16/0/1 \\
+multiclass & 19 & bal-acc (\(1/C\)) & 0.845 {[}0.744, 0.929{]} & 0.428
+{[}0.365, 0.495{]} & \textbf{+0.417} {[}+0.325, +0.507{]} &
+\(3.8\times10^{-6}\) & 19/0/0 \\
+\end{longtable}
+
+On binary AUC the under-trained model is only \(-0.047\) behind ---
+already a strong ranker. On multiclass it \textbf{collapses to balanced
+accuracy 0.428} (barely above chance on the many-class sets) against
+released 0.845, a \(+0.417\) gap that is significant on all 19/19
+datasets. The single 0.626 spread mean hides a competent binary ranker
+bolted to a multiclass collapse (\texttt{significance\_stats.json},
+\texttt{S8\_demixed}).
+
+The chance-corrected cross-task aggregate (\textbf{adjusted balanced
+accuracy}) confirms this without the scale mismatch: released \(0.681\)
+\([0.581, 0.775]\) vs step-3000 \(0.350\) \([0.280, 0.423]\), paired
+\(\Delta = +0.331\) \([+0.248, +0.419]\), \(p = 9.6\times10^{-10}\)
+(\texttt{S8\_adjusted\_balanced\_acc\_all\_tasks}).
+
+\textbf{Minority collapse has two distinct drivers} (Spearman, 36
+datasets, reported as separate, observational correlations because
+imbalance and \(C\) are themselves confounded in this suite):
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Model & \(\rho\)(imbalance, min-recall) & \(\rho\)(\#classes,
+min-recall) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+released & \(-0.42\), \(p=0.011\) & \(+0.35\), \(p=0.036\) \\
+step-3000 & \(+0.01\), \(p=0.95\) & \(-0.75\), \(p<10^{-4}\) \\
+\end{longtable}
+
+The released model's minority recall tracks \textbf{class imbalance};
+the under-trained step-3000 model instead abandons minority classes as
+the task becomes more \textbf{multiclass} (\(\rho = -0.75\)) --- exactly
+mirroring the multiclass balanced-accuracy collapse above
+(\texttt{significance\_stats.json},
+\texttt{S8\_minority\_collapse\_spearman}).
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Zero-shot accuracy spread across 36 OpenML-CC18 datasets: per-dataset distribution and minority-class recall for the released weights vs the step-3000 demo model.}]{figures/spread_benchmark.png}}
+\caption{Zero-shot accuracy spread across 36 OpenML-CC18 datasets:
+per-dataset distribution and minority-class recall for the released
+weights vs the step-3000 demo model.}
+\end{figure}
+
+\subsection{(c) Model-size scaling}\label{c-model-size-scaling}
+
+Holding prior, step budget, suite, context, and seeds fixed and varying
+\textbf{only the trainable parameter count}, we sweep four from-scratch
+models through the same Sprint-8 test-only harness (36 datasets, seeds
+\([0,1,2]\), 540 runs), plus the released anchor
+(\texttt{tabicl\_repro/results/size\_scaling.md}).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+kind
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+params
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mean primary
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+std
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+IQR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+mean min-class recall
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+p535194 & trained & 535,194 & 0.473 & 0.282 & 0.551 & 0.100 \\
+p2019690 & trained & 2,019,690 & 0.552 & 0.276 & 0.555 & 0.166 \\
+p8093914 & trained & 8,093,914 & 0.592 & 0.251 & 0.436 & 0.301 \\
+p20756106 & trained & 20,756,106 & 0.686 & 0.207 & 0.335 & 0.317 \\
+released & anchor & 27,552,250 & 0.869 & 0.164 & 0.139 & 0.665 \\
+\end{longtable}
+
+\textbf{Accuracy scales with size.} The paired
+smallest\(\rightarrow\)largest gain (same 36 datasets, \(0.54\)M
+\(\rightarrow\) \(20.76\)M) is \(+0.213\) (SE \(0.030\),
+\(\approx 7.0\times\) SE), with the larger model winning on
+\textbf{35/36} datasets (one tie). The across-seed noise floor is only
+\(0.013\), so the effect is far above seed noise. The \textbf{Friedman}
+omnibus over the four trained sizes rejects equality decisively:
+\(\chi^2(3) = 70.6\), \(p = 3.1\times10^{-15}\). Average ranks are
+\textbf{monotone in size} --- \(20.76\)M \(1.31 <\) \(8.09\)M \(2.17 <\)
+\(2.02\)M \(2.75 <\) \(0.54\)M \(3.78\)
+(\texttt{significance\_stats.json}, \texttt{S9}).
+
+All six pairwise Wilcoxon-Holm comparisons are significant
+(\(\alpha = 0.05\)):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Pair (A vs B)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\Delta\) (A \(-\) B)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+W/T/L
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(p_{\mathrm{Holm}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.54M vs 2.02M & \(-0.079\) & \([-0.110, -0.051]\) & 3/0/33 &
+\(<10^{-4}\) & 2.02M \(\gg\) 0.54M \\
+0.54M vs 8.09M & \(-0.119\) & \([-0.165, -0.075]\) & 4/1/31 &
+\(<10^{-4}\) & 8.09M \(\gg\) 0.54M \\
+0.54M vs 20.76M & \(-0.213\) & \([-0.272, -0.157]\) & 0/1/35 &
+\(<10^{-4}\) & 20.76M \(\gg\) 0.54M \\
+2.02M vs 8.09M & \(-0.040\) & \([-0.069, -0.009]\) & 9/0/27 &
+\(<10^{-3}\) & \textbf{8.09M \(>\) 2.02M (monotone, no dip)} \\
+2.02M vs 20.76M & \(-0.134\) & \([-0.181, -0.088]\) & 3/0/33 &
+\(<10^{-4}\) & 20.76M \(\gg\) 2.02M \\
+8.09M vs 20.76M & \(-0.094\) & \([-0.135, -0.055]\) & 7/1/28 &
+\(<10^{-3}\) & 20.76M \(>\) 8.09M \\
+\end{longtable}
+
+\textbf{The curve is strictly monotone in size; the earlier ``8.09M
+dip'' was an off-recipe artefact.} Every one of the six pairs is
+significant under Wilcoxon-Holm and \textbf{each larger model beats each
+smaller one} --- including the middle pair, where 8.09M now beats 2.02M
+(\(-0.040\), 27/9 wins, \(p_{\mathrm{Holm}} < 10^{-3}\)). The previously
+reported dip came from a single \textbf{off-recipe checkpoint}: the old
+2.57M curve point (\texttt{step-3000}) was trained by a different
+pipeline than the rest of the sweep; replacing it with the on-recipe
+2.02M sibling (\texttt{p2019690}) removes the apparent non-monotonicity
+(the size signal is carried by the multiclass tasks, where balanced
+accuracy scales \(0.228 \to 0.323 \to 0.400 \to 0.538\); the lone
+\(-0.002\) binary-AUC wobble at 8.09M is inside the \(0.013\) seed-noise
+floor). Reassuringly, \textbf{minimum per-class recall also rises
+monotonically with size} (\(0.100 \to 0.166 \to 0.301 \to 0.317\)):
+bigger models recover the minority classes the small ones abandon. The
+best trained model (20.76M, 0.686) still trails the released anchor
+(0.869) by \(0.183\), but that gap conflates size with steps, the v2
+nanoprior, and data --- it is \textbf{not} size alone.
+
+The unpaired across-dataset bootstrap CIs (\(\pm0.07–0.09\)) overlap
+between adjacent sizes because the suite spans easy and hard datasets;
+the size signal is visible only in the \textbf{paired} tests. This is a
+paired-\emph{consistency} result, \textbf{not} a fittable scaling
+exponent.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Zero-shot accuracy vs trainable parameters (log-x), released anchor shown as a separate marker at a different compute budget.}]{figures/size_scaling.png}}
+\caption{Zero-shot accuracy vs trainable parameters (log-x), released
+anchor shown as a separate marker at a different compute budget.}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Critical-difference diagram (Nemenyi CD = 0.782) for the four trained sizes; average ranks are monotone in size (20.76M 1.31 \textless{} 8.09M 2.17 \textless{} 2.02M 2.75 \textless{} 0.54M 3.78). The Nemenyi bar (low power) ties only the two middle sizes (2.02M and 8.09M); the Wilcoxon-Holm tests above separate all six pairs.}]{figures/cd_diagram_size_scaling.png}}
+\caption{Critical-difference diagram (Nemenyi CD = 0.782) for the four
+trained sizes; average ranks are monotone in size (20.76M 1.31
+\textless{} 8.09M 2.17 \textless{} 2.02M 2.75 \textless{} 0.54M 3.78).
+The Nemenyi bar (low power) ties only the two middle sizes (2.02M and
+8.09M); the Wilcoxon-Holm tests above separate all six pairs.}
+\end{figure}
+
+\subsection{(d) RAG retrieval ablation}\label{d-rag-retrieval-ablation}
+
+We ablate the retrieval pipeline over \textbf{30 diverse labelled
+queries} with deterministic, regex-derived programmatic ground truth,
+parsed once and reused so configs differ \emph{only} in the retrieval
+channel/fusion (\texttt{eval/results/metrics.md}).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+config
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P@5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MRR@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+nDCG@5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+nDCG@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+hit@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+lat (s)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+i\_fts (FTS/BM25, filters on) & 0.947 & 0.923 & 0.944 & 0.948 & 0.955 &
+0.967 & 0.024 \\
+ii\_dense (bge-m3, filters on) & 0.907 & 0.870 & 0.911 & 0.911 & 0.907 &
+0.933 & 0.024 \\
+iii\_hybrid (dense+FTS RRF) & 0.920 & 0.893 & 0.939 & 0.929 & 0.931 &
+0.967 & 0.027 \\
+iv\_hybrid\_tabicl (+TabICL channel) & 0.920 & 0.860 & 0.933 & 0.929 &
+0.908 & 0.933 & 0.093 \\
+s\_hybrid\_nofilter (filters OFF) & 0.473 & 0.473 & 0.543 & 0.483 &
+0.481 & 0.700 & 0.031 \\
+\end{longtable}
+
+\textbf{The TabICL row-embedding channel washes out.} Adding it on top
+of the hybrid baseline (iv \(-\) iii) changes nothing at the top and
+slightly hurts deeper: P@5 \(+0.000\), \textbf{P@10 \(-0.033\)}, MRR@10
+\(-0.006\), nDCG@5 \(+0.000\), nDCG@10 \(-0.023\). It reshuffles every
+result (mean top-10 overlap 6.5/10, list changed on 30/30 queries) yet
+the aggregate barely moves, lowers P@10 on 6 queries and raises it on
+none, and costs \(\approx 3.4\times\) latency (27 ms \(\to\) 93 ms).
+Paired-bootstrap over the 30 queries puts every iv \(-\) iii CI across
+zero (e.g.~P@10 \([-0.05, +0.007]\)) and no sign test is significant
+(min \(p = 0.22\)), so we report \textbf{no detectable TabICL lift}
+(\texttt{significance\_stats.json},
+\texttt{S5\_tabicl\_channel\_iv\_vs\_iii}).
+
+\textbf{Structured pre-filters are the dominant precision lever.}
+Turning them off (\texttt{s\_hybrid\_nofilter}) collapses P@5 from 0.920
+to 0.473 and hit@10 from 0.967 to 0.700. The two core channels ---
+structured pre-filters plus the dense/FTS hybrid --- carry essentially
+all the retrieval quality; the cross-table TabICL fusion channel is kept
+\textbf{off by default} and retained as an ablation-only toggle.
+
+\section{The Hybrid Retrieval System}\label{the-hybrid-retrieval-system}
+
+The retrieval system turns a folder of heterogeneous spreadsheets into a
+single searchable index and answers a free-text query with the most
+relevant rows plus full provenance. It is a hybrid of three retrieval
+signals --- exact \textbf{structured pre-filters}, a \textbf{dense text}
+channel, and a \textbf{lexical (BM25) FTS} channel --- fused by
+Reciprocal Rank Fusion and optionally refined by a cross-encoder. This
+section describes the index, the query path, the fusion and rerank
+stages, and the evaluation that locked the system's two defining design
+decisions: structured pre-filters are the dominant precision lever, and
+the TabICL channel washes out and is off by default.
+
+\subsubsection{7.1 The index}\label{the-index}
+
+The corpus is ingested, canonicalized, serialized, and embedded by
+\texttt{rag/build\_index.py} into a single LanceDB table
+(\texttt{rows}). On the current build
+(\texttt{rag/index/tabcl\_lancedb/build\_stats.json}):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{7,492 rows} from \textbf{24 files / 36 physical tables},
+  deduplicated across families: \texttt{edgar\_facts} 2426,
+  \texttt{blotter} 2340, \texttt{positions} 1980, \texttt{term\_sheet}
+  364, \texttt{instrument} 170, \texttt{edgar\_submissions} 150,
+  \texttt{counterparty} 62.
+\item
+  One LanceDB record per row holds, together: the 1024-d \textbf{dense
+  \texttt{vector}} (bge-m3), the \textbf{\texttt{text}} serialization,
+  \textbf{typed scalar columns} (string/float/ISO-date/int --- see
+  \texttt{rag/ontology.py}), the 512-d \textbf{\texttt{tabicl\_vector}}
+  + \texttt{has\_tabicl} flag, and provenance (\texttt{row\_uid},
+  \texttt{file}, \texttt{sheet}, \texttt{row\_index},
+  \texttt{table\_family}, \texttt{table\_id}).
+\item
+  Three index types coexist (\texttt{build\_index.py}, lines 159-174): a
+  vector ANN index (\texttt{IVF\_PQ(cosine)}) on \texttt{vector}; a
+  \textbf{native Lance FTS} index on \texttt{text}
+  (\texttt{create\_fts\_index(use\_tantivy=False)}, which supports
+  pre-filtering); and \textbf{11 scalar indexes}
+  (\texttt{O.SCALAR\_INDEX\_COLS}: currency, instrument, status, book,
+  governing\_law, table\_family, table\_id, notional, maturity\_date,
+  maturity\_year, isin). \texttt{tbl.optimize()} finalizes the writes.
+\end{itemize}
+
+Build time on an uncontended RTX 4090 was 147 s, dominated by bge-m3
+embedding (135 s); the index is \textasciitilde98 MB on disk (including
+TabICL vectors). At this scale, vector scans are sub-10 ms, so retrieval
+cost is dominated by the models, not the search.
+
+\subsubsection{7.2 Query parsing: regex-first, Ollama soft
+fallback}\label{query-parsing-regex-first-ollama-soft-fallback}
+
+A free-text query is parsed into \texttt{\{filters,\ semantic\_string\}}
+by \texttt{rag/query/parser.py}. The parser is \textbf{regex-first}:
+
+\begin{itemize}
+\tightlist
+\item
+  A deterministic \textbf{regex/heuristic pass} (\texttt{\_regex\_pass})
+  owns every precision-critical field --- currency, instrument kind
+  (phrase map, e.g.~``interest-rate swap'' → \texttt{IRS}), notional
+  threshold (``over 50M'' → \texttt{notional\ \textgreater{}\ 5e7}),
+  maturity year, \textbf{tenor} (``10Y'' / ``10-year'' →
+  \texttt{tenor\ =\ \textquotesingle{}10Y\textquotesingle{}}, via
+  \texttt{\_TENOR\_RE}), float index (SOFR/SONIA/EURIBOR/€STR/\ldots),
+  governing law, status, and explicit identifiers (ISIN/CUSIP). These
+  are authoritative; embeddings are unreliable on exactly this class of
+  constraint.
+\item
+  A local \textbf{Ollama \texttt{llama3.2:3b}} call is invoked
+  \textbf{only as a fallback} --- when the regex pass found
+  \emph{nothing} (a thin, purely-semantic query). It may add only
+  low-priority \textbf{soft categoricals} (pinned to
+  \texttt{priority\ 0}) and a cleaned semantic string; it is forbidden
+  from emitting precision-critical fields
+  (\texttt{\_normalize\_llm\_filter}). This removes the earlier failure
+  mode where the 3B model inferred \texttt{book=RATES} for ``rate
+  swaps'' and silently excluded term sheets (which have a null
+  \texttt{book}), and it eliminates the \textasciitilde7-14 s LLM
+  latency on the majority of queries that carry an explicit
+  currency/instrument/threshold.
+\end{itemize}
+
+If Ollama is unavailable, the regex pass alone yields a usable
+structured query (graceful degradation).
+
+\subsubsection{7.3 Structured pre-filters
+(soft)}\label{structured-pre-filters-soft}
+
+Parsed filters become SQL predicates over the typed scalar columns and
+are applied as hard \texttt{.where(pred,\ prefilter=True)} clauses on
+the LanceDB search (\texttt{pipeline.py::\_filter\_clause},
+\texttt{\_channel\_search}). Pre-filtering --- narrowing \emph{before}
+vector/FTS scoring --- is what makes the returned rows actually satisfy
+the structured intent (a USD IRS maturing 2027 with notional
+\textgreater{} 50M), and it is the system's main precision lever.
+
+Filters are made \textbf{soft} by progressive relaxation
+(\texttt{\_apply\_soft\_filters}, lines 128-145): clauses are sorted by
+\texttt{priority} (instrument \textgreater{} currency/float\_index
+\textgreater{} year/tenor \textgreater{} notional \textgreater{}
+governing\_law \textgreater{} status), the full conjunction is tried
+first, and if it returns no rows the \textbf{lowest-priority clause is
+dropped} and the search retried, until a non-empty result is found or no
+clauses remain. So ``EUR fixed bonds \textgreater{} 10M under English
+law'', when no such row exists, drops \texttt{governing\_law} and
+returns the best EUR fixed-bond \textgreater{} 10M rows rather than
+nothing.
+
+\subsubsection{7.4 Channels and RRF
+fusion}\label{channels-and-rrf-fusion}
+
+The two core text channels run inside a single LanceDB hybrid call
+(\texttt{\_channel\_search(mode="hybrid")}): dense bge-m3 cosine search
+over \texttt{vector} and native FTS over \texttt{text}, fused by the
+built-in \texttt{RRFReranker(K=60)}. The (optional) TabICL channel is a
+separate within-table neighbour expansion (\texttt{\_tabicl\_expand})
+fused by the repo's own \texttt{\_rrf\_fuse}. All fusion is
+\textbf{Reciprocal Rank Fusion}:
+
+\[\mathrm{score}(d) \;=\; \sum_{c}\frac{w_c}{K + \mathrm{rank}_c(d)},\qquad K = 60,\]
+
+where \(c\) ranges over the active channels and \(\mathrm{rank}_c(d)\)
+is the 1-based rank of document \(d\) in channel \(c\). The current
+build uses \textbf{unweighted} fusion (\(w_c = 1\)); a weighted
+dense-vs-FTS sweep is identified as future work but unmeasured. RRF is
+rank-based, so it fuses BM25 scores and cosine similarities without
+score normalization, and a document missing from a channel simply
+contributes nothing from that channel.
+
+\subsubsection{7.5 Reranking and output}\label{reranking-and-output}
+
+The fused candidate union (pool size \texttt{candidate\_k\ =\ 50}) is
+optionally reranked by a local \textbf{cross-encoder,
+\texttt{BAAI/bge-reranker-v2-m3}} (\texttt{pipeline.py::reranker},
+\texttt{RERANKER\_MODEL}), which scores each \texttt{(query,\ row-text)}
+pair directly and reorders the head; any non-reranked tail keeps fused
+order. The top-\(k\) rows are returned with provenance (file / sheet /
+row\_index / table\_family / table\_id), the serialized text,
+reconstructed typed \texttt{fields}, and a \textbf{per-channel score
+breakdown} (\texttt{hybrid\_rrf}, \texttt{tabicl\_sim},
+\texttt{fused\_rrf}, \texttt{cross}) for auditability (lines 245-264).
+The public surface is
+\texttt{rag.search(query,\ k,\ use\_tabicl=...,\ use\_reranker=...,\ retrieval\_mode=...,\ apply\_filters=...)}.
+
+Retrieval core latency (warm, parse reused) is \textasciitilde25-30 ms
+for the hybrid text path; the cross-encoder rerank adds roughly 1.3 s (5
+candidates) to 6.9 s (50 candidates) and is the main end-to-end cost
+when enabled.
+
+\subsubsection{7.6 Evaluation and the locked ablation
+findings}\label{evaluation-and-the-locked-ablation-findings}
+
+The system is evaluated on a \textbf{30-query labelled set}
+(\texttt{eval/queries.py}) whose ground truth is derived
+\textbf{programmatically} from the canonicalized corpus --- each query
+carries a \texttt{predicate(fields,\ family)} over the same
+normalization the index is built from, so the predicate \emph{is} the
+documented intent (no hand-picked row ids). The set spans instrument /
+currency / maturity-year / notional-threshold / float-index /
+governing-law / status / counterparty / tenor / free-text dimensions,
+with a deliberate small-to-large \(|GT|\) mix (\(|GT|\) from 4 to 274).
+All configs reuse a single regex-only parse and differ \emph{only} in
+the retrieval channel / fusion (\texttt{eval/run\_eval.py}); the
+reported run is \textbf{rerank-off} (the cross-encoder A/B is wired but
+deferred to node1 for thermal safety on the laptop). Results are in
+\texttt{eval/results/metrics.\{md,json\}}; \(k = 10\), candidate pool
+50.
+
+\textbf{Aggregate (mean over 30 queries, \(k = 10\)):}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+config
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P@5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MRR@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+nDCG@10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+lat (s)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+i\_fts (BM25 + filters) & 0.947 & 0.923 & 0.944 & 0.955 & 0.024 \\
+ii\_dense (bge-m3 + filters) & 0.907 & 0.870 & 0.911 & 0.907 & 0.024 \\
+iii\_hybrid (dense+FTS, RRF, filters) & 0.920 & 0.893 & 0.939 & 0.931 &
+0.027 \\
+iv\_hybrid\_tabicl (iii + TabICL) & 0.920 & 0.860 & 0.933 & 0.908 &
+0.093 \\
+s\_hybrid\_nofilter (filters OFF) & 0.473 & 0.473 & 0.543 & 0.481 &
+0.031 \\
+\end{longtable}
+
+Recall@k is small by construction (many queries have \(|GT| \gg k\)) and
+is reported in \texttt{metrics.md} but is not the primary signal;
+precision@k, MRR and nDCG are.
+
+\textbf{Finding 1 --- structured pre-filters are the dominant precision
+lever.} Turning the pre-filters off (\texttt{s\_hybrid\_nofilter}, a
+pure-semantic baseline) \textbf{collapses precision@5 from 0.920 to
+0.473} (P@10 0.893 → 0.473; nDCG@10 0.931 → 0.481). No embedding or
+fusion choice comes close to this effect: precision on this corpus comes
+from applying the parsed query's exact metadata predicates, exactly as
+the architecture intended. Note also that on this lexically-rich
+serialization, BM25-plus-filters (\texttt{i\_fts}) marginally
+\emph{edges} the full hybrid; dense only helps on free-text queries
+(e.g.~q18 ``novation'': FTS 1.0 / dense 0.0 / hybrid 0.5), which is why
+the hybrid is retained.
+
+\textbf{Finding 2 --- the TabICL channel washes out and is OFF by
+default.} Adding the within-table TabICL neighbour-expansion channel
+(\texttt{iv\ −\ iii}) is \textbf{slightly negative}: \textbf{P@10
+−0.033}, P@5 +0.000, MRR@10 −0.006, nDCG@10 −0.023. It
+\textbf{reshuffles every result} (mean top-10 overlap 6.5/10; the top-10
+changed on 30/30 queries) yet the aggregate barely moves; it
+\emph{lowers} P@10 on 6 queries (mostly free-text / counterparty ---
+q11, q18, q20, q21, q25, q29, where a precise dense hit is diluted by
+same-table neighbours) and \emph{raises} it on none, while costing
+\textbf{\textasciitilde3.4× retrieval latency} (27 ms → 93 ms). This
+matches the structural caveat from Section 3b and arXiv 2511.14276:
+TabICL vectors are context-dependent and not cross-table comparable, so
+down-weighting the channel only slides \texttt{iv} back toward
+\texttt{iii}, i.e.~the optimal RRF fusion weight is effectively
+\textbf{0}. \textbf{Conclusion (locked): keep TabICL off by default
+(\texttt{use\_tabicl=False}), retained only as an ablation toggle.}
+Revisiting it would require a different objective (within-table
+\emph{re-ranking}, not cross-table fusion).
+
+\textbf{Tenor fix (q12/q24).} The two tenor queries were previously hard
+failures (P@10 = 0): ``10Y'' / ``30Y'' were serialized but not parsed,
+and do not match ``10-year'' lexically. Adding a tenor pattern to the
+regex parser (\texttt{\_TENOR\_RE}, canonicalizing to
+\texttt{\textless{}n\textgreater{}Y} to equal the stored \texttt{tenor}
+scalar) fixed both: in the current run \textbf{q12 (10Y IRS) reaches
+P@10 = 1.000} and \textbf{q24 (30Y, \(|GT|\) = 5) reaches P@10 = 0.500
+with all 5 ground-truth rows recovered} (its P@10 is capped at 0.5
+because only 5 relevant rows exist for \(k = 10\)). The remaining
+free-text weak spot is \textbf{q30 (``unwound'')}, still P@10 = 0 due to
+a stem/vocabulary mismatch (``unwound'' in the query vs ``unwind'' in
+the data) --- a candidate target for the deferred cross-encoder rerank
+A/B.
+
+\section{The Chatbot and RAG-Fetch
+APIs}\label{the-chatbot-and-rag-fetch-apis}
+
+Phase 2 turns the retrieval index into a conversational layer, delivered
+as two composable, fully-local HTTP APIs on the same FastAPI app as
+\texttt{/search}. Like the rest of serving they execute on the 24 GB
+compute host (\texttt{node1}), reached from the laptop over an SSH
+tunnel; no data or prompt leaves the machine.
+
+\subsection{\texorpdfstring{\texttt{/retrieve} --- the RAG-fetch
+building
+block}{/retrieve --- the RAG-fetch building block}}\label{retrieve-the-rag-fetch-building-block}
+
+\texttt{/retrieve} is \texttt{/search} reshaped for a language model
+rather than a human. It runs the identical hybrid pipeline (structured
+pre-filters + dense + BM25, parsed once via
+\texttt{search\_with\_parse}) and returns three things: the ranked
+\texttt{results{[}{]}} with full provenance, a flat
+\textbf{\texttt{context\_block}} --- the retrieved rows rendered as a
+compact, numbered, copy-safe text block --- and a
+\textbf{\texttt{context\_index}} mapping each context id back to its
+\texttt{row\_uid} and source location. The split lets a caller build any
+prompt it likes while keeping a verifiable id→row mapping for citation
+checking. It is the clean seam between retrieval and generation.
+
+\subsection{\texorpdfstring{\texttt{/chat} --- grounded,
+schema-constrained
+generation}{/chat --- grounded, schema-constrained generation}}\label{chat-grounded-schema-constrained-generation}
+
+\texttt{/chat} answers a question over the corpus with a typed, cited
+answer. It retrieves with \texttt{/retrieve}, then makes a
+\textbf{single} \texttt{ollama.chat} call constrained by
+\texttt{format=ChatAnswer.model\_json\_schema()} so the local model must
+emit a valid \texttt{ChatAnswer}: an \texttt{answer\_type} \(\in\)
+\{number, date, list, table, text, bool\}, a human-readable
+\texttt{answer\_text}, the typed payload (\texttt{value\_number} /
+\texttt{value\_unit}, \texttt{value\_list}, \ldots), and
+\texttt{source\_ids} into the context block. The server clamps and
+resolves those ids to \texttt{citations{[}{]}.row\_uid} (so every
+citation points at a real indexed row), enforces the typed fields, and
+sets \texttt{insufficient\_context} when the context does not support an
+answer. A grounding system prompt (\texttt{SYS\_GROUNDING}) instructs
+the model to answer \textbf{only} from the context and cite the rows it
+used. The path is \textbf{fail-soft --- it never returns 500}: if the
+model is unavailable or emits malformed JSON it degrades to
+\texttt{insufficient\_context} with \texttt{llm\_available=false}. The
+default model is \texttt{llama3:8b} (\texttt{TABCL\_CHAT\_MODEL});
+\texttt{llama3.2:3b} is a per-request latency override.
+
+\subsection{A schema-constraint contract bug (and the
+lesson)}\label{a-schema-constraint-contract-bug-and-the-lesson}
+
+Building the QA benchmark (next section) surfaced a subtle, dominant
+bug. \texttt{answer\_text} had been declared with a default
+(\texttt{=\ ""}); under JSON-schema-constrained decoding a defaulted
+field is \textbf{optional}, and the constrained decoder simply
+\textbf{omitted it} from every generation. Typed answers
+(number/date/list) survived through their value field, but \textbf{text
+and boolean answers came back empty} --- a silent, type-dependent
+failure invisible behind a clean HTTP 200. Making \texttt{answer\_text}
+\textbf{required} (dropping the default so it enters the schema's
+\texttt{required} set) restored it, lifting the benchmark's combined
+reward from 0.550 to 0.681 and recovering bool (0 → 0.92) and text (0 →
+0.69) answers outright. The general lesson for
+\texttt{format=}-constrained local decoding: \textbf{optional fields are
+not merely defaulted, they are liable to be dropped} --- every field the
+answer must contain has to be required in the schema. The same pass
+added a \texttt{num\_predict} cap (the 8B otherwise loops to fill the
+context window at \textasciitilde160 s/request) and control-character
+sanitisation of \texttt{answer\_text} (which otherwise broke strict JSON
+parsing).
+
+\section{An Agentic QA Benchmark with Programmatic
+Reward}\label{an-agentic-qa-benchmark-with-programmatic-reward}
+
+The chatbot is evaluated by an \textbf{agentic, verifiable QA benchmark}
+whose gold answers are \emph{computed from the corpus, never
+hallucinated}, and whose reward scores both the answer \textbf{and} the
+citations programmatically (\texttt{eval/qa/}).
+
+\subsection{Construction: gold-by-construction, LLM only
+phrases}\label{construction-gold-by-construction-llm-only-phrases}
+
+Each item is built predicate-first, not answer-first. Intent templates
+(\texttt{intents.py}) --- \texttt{lookup\_field} (single-row
+number/date/bool), \texttt{list\_field} (a multi-row key list),
+\texttt{cell\_table} (verbatim cells), and a capped
+\texttt{free\_text\_lookup} --- are instantiated against the
+canonicalized corpus; \texttt{execute.py} runs the predicate to
+\textbf{derive the gold answer and the gold source rows
+(\texttt{gold\_source\_uids}) by construction}, and keep-gates discard
+any item that is empty, ambiguous, or over-cardinality. By design there
+are \textbf{no server-side aggregates} this phase --- answers are values
+copied verbatim from specific rows. Only after the gold is fixed does a
+small local model (\texttt{llama3.2:3b}) \textbf{rephrase the question
+text}, with all identifiers preserved verbatim; a deterministic template
+is the fallback.
+
+The released set is \textbf{150 items}, seed 42, stamped with the corpus
+hash (\texttt{85e1250b…}, matching the 7,492-row index). An independent
+audit re-derived every gold answer from the cited cells: \textbf{208
+gold sources, 0 unresolved, 0 gold-vs-corpus mismatches}. Each item also
+carries its \textbf{source extract} --- the exact serialized row(s) the
+gold was read from (the same \texttt{text} the index and
+\texttt{/retrieve} expose, attached deterministically by
+\texttt{eval/qa/add\_source\_extracts.py}) --- so every item is
+self-contained: \emph{question → typed gold → the actual source row}.
+The type and family mix:
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Answer type & \(n\) & Family & \(n\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+number & 41 & counterparty & 38 \\
+text (12 free-text, 8\%) & 42 & term\_sheet & 35 \\
+list & 24 & instrument & 33 \\
+date & 19 & blotter & 28 \\
+bool & 12 & positions & 16 \\
+table & 12 & & \\
+\end{longtable}
+
+\subsection{Reward: typed answer + citation
+F1}\label{reward-typed-answer-citation-f1}
+
+\texttt{reward.py} scores each response with a \textbf{typed} scorer per
+\texttt{answer\_type} (numeric tolerance, date normalisation, set
+overlap for lists, verbatim match for tables, positional yes/no for
+booleans) and a \textbf{source precision/recall/F1} over cited vs.~gold
+\texttt{row\_uid}s. The headline reward is
+\(\mathrm{combined} = 0.6\cdot\mathrm{answer} + 0.4\cdot\mathrm{source\_F1}\),
+with a \texttt{grounded\_correct} flag (right answer \emph{and} right
+sources). The scorer is unit-tested (\texttt{pytest\ eval/qa/tests}, 13
+cases incl.~injected-error round-trips).
+
+\subsection{Results}\label{results-1}
+
+Scoring the 8B chatbot over the 150 items (\texttt{tabcl-qa-eval},
+logged to MLflow on \texttt{node1}):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Config
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+combined
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+answer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+src-P
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+src-R
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+src-F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+grounded
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+baseline (pre-fix) & 0.550 & 0.451 & 0.920 & 0.696 & 0.698 & 0.380 \\
+\textbf{fixed (deployed)} & \textbf{0.681} & \textbf{0.711} & 0.898 &
+0.652 & 0.637 & \textbf{0.540} \\
++ value-grounding filter & 0.671 & 0.704 & 0.900 & 0.633 & 0.621 &
+0.527 \\
+\end{longtable}
+
+The required-\texttt{answer\_text} fix (previous section) is the
+decisive lever: \textbf{+0.26 answer accuracy, +0.13 combined, +0.16
+grounded}. By type the fixed model is strong on \textbf{date (0.84)} and
+\textbf{number (0.73--0.78)}, recovers \textbf{bool (0.92)} and
+\textbf{text (0.69)}, but \textbf{list plateaus at 0.42} (it must
+enumerate \emph{every} key) and \textbf{\texttt{table} is a hard wall
+(0.00)} --- the 8B emits lists-of-cells or truncates under the
+nested-object schema constraint. A counter-intuitive artefact: source-F1
+is \emph{higher} for the buggy baseline (0.698 vs 0.637) because the
+broken model said \texttt{insufficient\_context} and cited one precise
+row, whereas the fixed model answers and \textbf{over-cites} ---
+exposing citation precision as the real open lever. A value-substring
+citation filter was tried and is \textbf{net-negative} (rounding and
+partial-list matches drop true citations), so it ships \textbf{off by
+default}. Honest scope: this is a small local 8B, extraction-only; the
+benchmark measures grounded extraction fidelity, not reasoning or
+aggregation.
+
+\subsection{Worked examples}\label{worked-examples}
+
+Because each item carries its \textbf{source extract}, one line traces
+\emph{question → typed gold → the exact source row → what each chatbot
+variant did}. The four items below span answer types and contrast the
+\textbf{single-pass} answer with the \textbf{agentic} answer (and its
+query trace, next section).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Question (type)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gold --- source cell
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Single-pass \(\rightarrow\) citation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Agentic \(\rightarrow\) citation (rounds)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+CSA threshold for Northgate Investment Bank? (number) & \texttt{0.0} ---
+\texttt{threshold:\ 0.0} in \texttt{…ISDA\_CSA::4} & value \texttt{0.0},
+but flags \texttt{insufficient\_context} and \textbf{cites nothing}
+(ungrounded) & value \texttt{0.0}, \textbf{cites the correct row}
+(grounded); trace \texttt{CSA\ threshold\ …} \(\rightarrow\)
+\texttt{threshold\ …\ CSA} (2 rounds) \\
+Close-out netting applicable to Northgate Capital? (bool) & Yes ---
+\texttt{netting:\ Y} in \texttt{…Counterparties::1} & ``Yes'', but flags
+\texttt{insufficient\_context}, cites nothing & ``Yes'', \textbf{cites
+the correct row} (grounded, 1 round) \\
+Maturity date of trade TRD-2025-000664? (date) & \texttt{2038-09-27} ---
+\texttt{maturing\ 2038-09-27} in \texttt{…blotter\_eq\_04::33} &
+\textbf{\texttt{2026-06-12}} --- wrong row (a trade-id collision) &
+abstains (\texttt{insufficient\_context}) after 3 refinements --- no
+fabricated date \\
+Tickers of GOVT instruments on XASX? (list) &
+\texttt{{[}BRUN49,\ VANG28{]}} --- two \texttt{Instruments} rows &
+\texttt{{[}VANG28{]}} (1 of 2; correct row cited) &
+\texttt{{[}TS-0041,\ TS-0108{]}} --- wrong: a structured
+\texttt{exchange:XASX} query mis-retrieved blotter rows \\
+\end{longtable}
+
+The first two rows are the agentic win: when the first retrieval
+under-grounds a single-fact lookup, a refined query recovers the exact
+gold row and converts an ungrounded / \texttt{insufficient\_context}
+reply into a cited one. The last two are the cost: on the date the extra
+rounds still miss the row (but the agent at least \emph{abstains} rather
+than hallucinating, as single-pass does), and on the list a ``clever''
+structured refinement query retrieves the wrong table entirely.
+
+\subsection{Single-pass vs.~agentic (iterative)
+retrieval}\label{single-pass-vs.-agentic-iterative-retrieval}
+
+The chatbot above is \textbf{single-pass} --- one retrieve, one
+generate. We also built a small \textbf{agentic} harness
+(\texttt{rag/chat/agent.py}): the model proposes an initial search
+query, reads the retrieved rows, and either emits a grounded
+\texttt{ChatAnswer} or --- when it flags \texttt{insufficient\_context}
+--- proposes a \emph{refined} query and retrieves again, accumulating
+context across up to three rounds (a deterministic ReAct-style loop; the
+answer schema is unchanged, so the same reward scores it). Both variants
+share the \textbf{identical} retrieval and the same \texttt{llama3:8b},
+isolating exactly what iteration buys. Over the 150 items
+(\texttt{tabcl-qa-eval}, logged on \texttt{node1}):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Config
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+combined
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+answer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+src-P
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+src-R
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+src-F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+grounded
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+insuf.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+latency (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+rounds
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+single-pass & 0.651 & 0.691 & 0.878 & 0.605 & 0.591 & 0.507 & 0.280 &
+2.0 & 1.00 \\
+\textbf{agentic} (\(\le 3\)) & \textbf{0.698} & \textbf{0.708} & 0.878 &
+\textbf{0.698} & \textbf{0.683} & \textbf{0.633} & 0.193 & 9.0 & 1.51 \\
+\end{longtable}
+
+Iteration's gain is concentrated in \textbf{grounding}: source-recall
+\(+0.09\), grounded-rate \(+0.13\), and \texttt{insufficient\_context}
+\(-0.09\) --- a refined query frequently surfaces the gold row the first
+retrieval missed, lifting \textbf{number} (\(0.68\rightarrow0.80\)),
+\textbf{text} (\(0.71\rightarrow0.86\)) and \textbf{bool}
+(\(0.92\rightarrow1.00\)) answer-correctness. It is neither free nor
+uniformly positive: mean latency rises \textbf{4.5\(\times\)} (45/150
+items refine, 32 exhaust the three-round budget), and it
+\textbf{regresses} on \textbf{date} (\(0.74\rightarrow0.63\)) and the
+soft \textbf{list} score, where the accumulated extra rows add
+distractors (an adjacent date is picked, or a mis-parsed structured
+query retrieves the wrong table) and longer outputs occasionally
+truncate under the \texttt{num\_predict} cap. The headline \(+0.05\)
+combined sits \textbf{within overlapping bootstrap CIs}
+(\([0.587, 0.712]\) vs.~\([0.632, 0.764]\)); the honest paired summary
+is \textbf{37 items improve, 29 regress, 84 unchanged}, with
+\textbf{105/150 needing no iteration at all}. On this corpus of mostly
+single-row lookups, agentic retrieval is a real but modest,
+grounding-driven win that mainly rescues the items single-pass
+\emph{failed to ground} --- at a multiple of the latency.
+
+\section{Limitations}\label{limitations}
+
+We report these limitations explicitly so the results are not over-read.
+The headline finding of this work is a \emph{methodology} demonstration
+at deliberately tiny scale, far below the state of the art; several
+constraints bound how far the numbers in Section 6 can be pushed.
+
+\textbf{Toy training scale.} Our from-scratch models are trained for a
+fixed \textbf{3000 steps} on a CPU-bound synthetic prior, and top out at
+\(\approx\) 20.76M trainable parameters versus the released TabICLv2's
+\(\approx\) 27.55M. At these scales per-step wall-clock is bound by the
+\texttt{mix\_scm} prior generator, so all sizes saw the same 3000 steps.
+The trained models are weak by design; the step-3000 demo collapses to
+balanced accuracy 0.428 on multiclass tasks
+(\texttt{tabicl\_repro/results/spread\_benchmark.md}). None of this
+approaches a competitive tabular foundation model.
+
+\textbf{The released anchor is not the endpoint of our trained curve.}
+The released weights conflate \emph{four} changes at once relative to
+our models --- more parameters, many more steps, a different and
+stronger \textbf{v2 nanoprior}, and different/more training data. The
+size-scaling study (Section 6c) is compute-matched on \textbf{steps and
+prior, not FLOPs}; within that fixed budget zero-shot accuracy rises
+\textbf{monotonically} with size
+(\(0.473 \to 0.552 \to 0.592 \to 0.686\), all six pairwise comparisons
+significant --- an earlier apparent 8.09M dip was traced to one
+off-recipe checkpoint and removed). Consequently the
+best-trained\(\rightarrow\)released gap of \(0.183\) \textbf{cannot be
+attributed to scale}, and the scaling result is a
+\emph{paired-consistency} statement (size changes accuracy in a
+consistent, monotone direction), \textbf{not} a fittable scaling
+exponent (\texttt{tabicl\_repro/results/size\_scaling.md}).
+
+\textbf{Small-\(N\) evaluation.} The benchmark reproduction uses only
+\textbf{8} subsampled datasets with a single seeded split and untuned
+sklearn baselines --- a weaker bar than the paper's tuned ensembles, and
+indicative of \emph{direction} only
+(\texttt{tabicl\_repro/results/results.md}). The spread and scaling
+studies use \textbf{36} datasets, a solid base for paired non-parametric
+tests but still small: unpaired across-dataset bootstrap CIs are wide
+(\(\pm0.07–0.09\)) and overlap between adjacent sizes, so the size
+signal is only visible in paired tests. The RAG ablation has just
+\textbf{30 queries}, well below the IR rule-of-thumb floor, giving wide
+paired-bootstrap CIs that can detect only large effects --- consistent
+with, but not proof of, the ``TabICL channel washes out'' conclusion.
+
+\textbf{No proper scoring rule (log-loss / Brier).} The eval harness
+persisted \texttt{roc\_auc}, \texttt{balanced\_accuracy}, and per-class
+recall but \textbf{no predicted probabilities}, so log-loss and Brier
+score cannot be computed retroactively
+(\texttt{significance\_stats.json}, key \texttt{S8\_log\_loss}). All
+probabilistic-quality claims therefore rest on ROC-AUC, which is
+\textbf{rank-only} and not calibration-aware. The recommended fix is to
+persist \texttt{predict\_proba} in the harness so the next run can
+report a proper scoring rule (TabArena's multiclass metric) and a
+calibration view.
+
+\textbf{The TabICL-channel null result is scoped.} The retrieval
+ablation shows the within-table TabICL row-embedding channel adds no
+quality lift \emph{as a cross-table fusion channel} (P@10 \(-0.033\),
+every CI across zero; \texttt{eval/results/metrics.md}). This is
+consistent with TabICL embeddings being context-dependent and not
+cross-table comparable, but it does \textbf{not} rule out value from a
+different objective --- e.g.~within-table re-ranking --- which was not
+tested here.
+
+\textbf{Observational, not causal.} The minority-collapse correlations
+(Section 6b) are descriptive Spearman associations on 36 datasets where
+class imbalance and number of classes are themselves confounded; they
+should not be read causally.
+
+\textbf{QA / chatbot is local-only and small-model.} The conversational
+layer is a fully local, small-model deployment (no external API).
+Section 9 benchmarks it programmatically (combined reward 0.681), but it
+is not compared against larger hosted models, and structured
+\texttt{table} answers are currently a hard wall for the 8B.
+
+\section{Conclusion}\label{conclusion}
+
+TabCL turns a fast-moving tabular foundation model into a working,
+fully-local retrieval product and an honest method demo. With the
+\emph{released} TabICLv2 weights we reproduce the direction of the
+paper's headline claim (best average rank on a defensible OpenML subset)
+and characterise its zero-shot behaviour on a real, test-only suite of
+36 datasets, where it attains a mean primary score of 0.869 but degrades
+on minority classes under imbalance. Our own from-scratch models ---
+trained on synthetic priors at a fraction of SOTA scale --- show that
+held-out accuracy \textbf{does} scale with parameter count (a
+statistically significant, \textbf{monotone} smallest-to-largest gain at
+a fixed step/prior budget), and remain well below the released anchor as
+expected for a method demo.
+
+On the retrieval side, the locked ablation shows the \textbf{structured
+pre-filters plus the dense/BM25 hybrid carry essentially all of the
+quality}, while the TabICL within-table row-embedding channel washes out
+and is therefore off by default but retained as an ablatable toggle. The
+architecture's value for retrieval is the \emph{representation} --- a
+permutation-aware, distribution-aware row embedding --- rather than a
+cross-table similarity signal, which its context-dependent construction
+does not support.
+
+The implementation choices that make this work --- the factorised
+column→row→ICL pipeline, the set-attention that gives row-permutation
+invariance, the CLS-token row embedding, and the deliberately
+conservative text serialization --- are documented above so the system
+can be reproduced and extended.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  SODA/Inria. \emph{TabICLv2: A better, faster, scalable, and open
+  tabular foundation model.} arXiv:2602.11139, 2026.
+\item
+  J. Lee, Y. Lee, J. Kim, A. R. Kosiorek, S. Choi, Y. W. Teh. \emph{Set
+  Transformer: A Framework for Attention-based Permutation-Invariant
+  Neural Networks.} ICML 2019.
+\item
+  J. Su, Y. Lu, S. Pan, A. Murtadha, B. Wen, Y. Liu. \emph{RoFormer:
+  Enhanced Transformer with Rotary Position Embedding.}
+  arXiv:2104.09864, 2021.
+\item
+  N. Hollmann, S. Müller, K. Eggensperger, F. Hutter. \emph{TabPFN: A
+  Transformer That Solves Small Tabular Classification Problems in a
+  Second.} ICLR 2023 (and the Nature 2025 follow-up).
+\item
+  \emph{Task-agnostic tabular embeddings from tabular foundation
+  models.} arXiv:2511.14276, 2025.
+\item
+  G. V. Cormack, C. L. A. Clarke, S. Büttcher. \emph{Reciprocal Rank
+  Fusion Outperforms Condorcet and Individual Rank Learning Methods.}
+  SIGIR 2009.
+\end{enumerate}
+
+\end{document}

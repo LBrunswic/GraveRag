@@ -1,0 +1,3736 @@
+{
+  "k_retrieve": 10,
+  "candidate_k": 50,
+  "configs": {
+    "i_fts": {
+      "retrieval_mode": "fts",
+      "use_tabicl": false,
+      "use_reranker": false
+    },
+    "ii_dense": {
+      "retrieval_mode": "vector",
+      "use_tabicl": false,
+      "use_reranker": false
+    },
+    "iii_hybrid": {
+      "retrieval_mode": "hybrid",
+      "use_tabicl": false,
+      "use_reranker": false
+    },
+    "iv_hybrid_tabicl": {
+      "retrieval_mode": "hybrid",
+      "use_tabicl": true,
+      "use_reranker": false
+    },
+    "s_hybrid_nofilter": {
+      "retrieval_mode": "hybrid",
+      "use_tabicl": false,
+      "use_reranker": false,
+      "apply_filters": false
+    }
+  },
+  "config_desc": {
+    "i_fts": "(i)   FTS / BM25 only",
+    "ii_dense": "(ii)  dense bge-m3 text only",
+    "iii_hybrid": "(iii) hybrid text (dense+FTS, RRF)",
+    "iv_hybrid_tabicl": "(iv)  hybrid + TabICL channel",
+    "s_hybrid_nofilter": "(s)   hybrid, structured prefilters OFF (semantic-only baseline)"
+  },
+  "query_set": [
+    {
+      "id": "q01_usd_irs_2027_over50m",
+      "text": "USD interest-rate swaps maturing in 2027 with notional over 50M",
+      "dim": "instrument+currency+year+threshold",
+      "intended_filter": "currency=USD AND instrument=IRS AND maturity_year=2027 AND notional>50,000,000",
+      "n_gt": 104
+    },
+    {
+      "id": "q02_eur_fixed_bond_over10m",
+      "text": "EUR fixed bonds over 10 million",
+      "dim": "instrument+currency+threshold",
+      "intended_filter": "currency=EUR AND instrument=FIXED_BOND AND notional>10,000,000",
+      "n_gt": 11
+    },
+    {
+      "id": "q03_gbp_sonia",
+      "text": "GBP swaps referencing SONIA",
+      "dim": "float_index+currency  (Sprint-4 term-sheet/book=RATES case)",
+      "intended_filter": "currency=GBP AND float_index=SONIA",
+      "n_gt": 33
+    },
+    {
+      "id": "q04_sofr_index",
+      "text": "term sheets with SOFR as the floating index",
+      "dim": "float_index",
+      "intended_filter": "float_index=SOFR",
+      "n_gt": 81
+    },
+    {
+      "id": "q05_usd_cds",
+      "text": "USD credit default swaps",
+      "dim": "instrument+currency",
+      "intended_filter": "currency=USD AND instrument=CDS",
+      "n_gt": 85
+    },
+    {
+      "id": "q06_english_law",
+      "text": "term sheets governed by English law",
+      "dim": "governing_law",
+      "intended_filter": "governing_law CONTAINS 'English'",
+      "n_gt": 153
+    },
+    {
+      "id": "q07_ny_law",
+      "text": "trades governed by New York law",
+      "dim": "governing_law",
+      "intended_filter": "governing_law CONTAINS 'New York'",
+      "n_gt": 154
+    },
+    {
+      "id": "q08_cancelled",
+      "text": "cancelled trades",
+      "dim": "status",
+      "intended_filter": "status=CANCELLED",
+      "n_gt": 126
+    },
+    {
+      "id": "q09_amended_usd",
+      "text": "amended USD trades",
+      "dim": "status+currency",
+      "intended_filter": "status=AMENDED AND currency=USD",
+      "n_gt": 53
+    },
+    {
+      "id": "q10_jpy_over1bn",
+      "text": "JPY trades with notional above 1 billion",
+      "dim": "currency+threshold",
+      "intended_filter": "currency=JPY AND notional>1,000,000,000",
+      "n_gt": 274
+    },
+    {
+      "id": "q11_options_2026",
+      "text": "options maturing in 2026",
+      "dim": "instrument+year",
+      "intended_filter": "instrument=OPTION AND maturity_year=2026",
+      "n_gt": 32
+    },
+    {
+      "id": "q12_10y_irs",
+      "text": "10-year interest rate swaps",
+      "dim": "instrument+tenor (tenor is NOT regex-filtered -> semantic)",
+      "intended_filter": "instrument=IRS AND tenor='10Y'",
+      "n_gt": 15
+    },
+    {
+      "id": "q13_eur_basis_swap",
+      "text": "EUR basis swaps",
+      "dim": "instrument+currency",
+      "intended_filter": "currency=EUR AND instrument=BASIS_SWAP",
+      "n_gt": 24
+    },
+    {
+      "id": "q14_frn",
+      "text": "floating rate notes",
+      "dim": "instrument",
+      "intended_filter": "instrument=FRN",
+      "n_gt": 34
+    },
+    {
+      "id": "q15_settled_gbp_over100m",
+      "text": "settled GBP trades over 100 million",
+      "dim": "status+currency+threshold",
+      "intended_filter": "status=SETTLED AND currency=GBP AND notional>100,000,000",
+      "n_gt": 4
+    },
+    {
+      "id": "q16_french_law",
+      "text": "instruments under French law",
+      "dim": "governing_law",
+      "intended_filter": "governing_law CONTAINS 'French'",
+      "n_gt": 77
+    },
+    {
+      "id": "q17_chf_saron",
+      "text": "CHF swaps using SARON",
+      "dim": "float_index+currency",
+      "intended_filter": "currency=CHF AND float_index=SARON",
+      "n_gt": 13
+    },
+    {
+      "id": "q18_novation",
+      "text": "trades that were novated to another counterparty",
+      "dim": "semantic/free-text (no structured filter)",
+      "intended_filter": "free_text CONTAINS 'novation'",
+      "n_gt": 34
+    },
+    {
+      "id": "q19_compression_netting",
+      "text": "compression and netting trades",
+      "dim": "semantic/free-text (no structured filter)",
+      "intended_filter": "free_text CONTAINS 'compression'",
+      "n_gt": 53
+    },
+    {
+      "id": "q20_dv01_within_limits",
+      "text": "positions where DV01 is within desk limits",
+      "dim": "semantic/free-text (no structured filter)",
+      "intended_filter": "free_text CONTAINS 'dv01 within'",
+      "n_gt": 48
+    },
+    {
+      "id": "q21_counterparty_concord",
+      "text": "trades facing Concord Asset Mgmt",
+      "dim": "counterparty (NOT regex-filtered -> semantic / LLM-soft)",
+      "intended_filter": "counterparty_name CONTAINS 'Concord'",
+      "n_gt": 146
+    },
+    {
+      "id": "q22_eur_irs",
+      "text": "EUR interest rate swaps",
+      "dim": "instrument+currency  (large |GT|, both core channels prefilterable)",
+      "intended_filter": "currency=EUR AND instrument=IRS",
+      "n_gt": 201
+    },
+    {
+      "id": "q23_japanese_law",
+      "text": "trades governed by Japanese law",
+      "dim": "governing_law",
+      "intended_filter": "governing_law CONTAINS 'Japanese'",
+      "n_gt": 42
+    },
+    {
+      "id": "q24_30y_tenor",
+      "text": "30-year swaps",
+      "dim": "tenor (NOT regex-filtered -> semantic); small |GT|",
+      "intended_filter": "tenor='30Y'",
+      "n_gt": 5
+    },
+    {
+      "id": "q25_cds_2027",
+      "text": "credit default swaps maturing in 2027",
+      "dim": "instrument+year; small-mid |GT|",
+      "intended_filter": "instrument=CDS AND maturity_year=2027",
+      "n_gt": 35
+    },
+    {
+      "id": "q26_euribor",
+      "text": "term sheets referencing EURIBOR",
+      "dim": "float_index",
+      "intended_filter": "float_index=EURIBOR",
+      "n_gt": 52
+    },
+    {
+      "id": "q27_tona",
+      "text": "swaps referencing TONA",
+      "dim": "float_index; small |GT|",
+      "intended_filter": "float_index=TONA",
+      "n_gt": 17
+    },
+    {
+      "id": "q28_usd_over100m",
+      "text": "USD trades with notional over 100 million",
+      "dim": "currency+threshold; large |GT|",
+      "intended_filter": "currency=USD AND notional>100,000,000",
+      "n_gt": 219
+    },
+    {
+      "id": "q29_counterparty_granite",
+      "text": "trades facing Granite Investment Bank",
+      "dim": "counterparty (NOT regex-filtered -> semantic / LLM-soft)",
+      "intended_filter": "counterparty_name CONTAINS 'Granite'",
+      "n_gt": 138
+    },
+    {
+      "id": "q30_unwind",
+      "text": "trades that were unwound",
+      "dim": "semantic/free-text (no structured filter)",
+      "intended_filter": "free_text CONTAINS 'unwind'",
+      "n_gt": 41
+    },
+    {
+      "id": "q31_dollar_rate_hedges",
+      "text": "dollar-denominated interest-rate hedges",
+      "dim": "PARAPHRASE: currency-word + instrument-periphrasis (no regex filter)",
+      "intended_filter": "currency=USD AND instrument=IRS  (must be ranked, not filtered)",
+      "n_gt": 289
+    },
+    {
+      "id": "q32_law_of_england",
+      "text": "contracts governed under the laws of England",
+      "dim": "PARAPHRASE: governing-law periphrasis (no regex filter)",
+      "intended_filter": "governing_law CONTAINS 'English'  (must be ranked)",
+      "n_gt": 153
+    },
+    {
+      "id": "q33_called_off",
+      "text": "trades that were called off",
+      "dim": "PARAPHRASE: status periphrasis 'called off'->CANCELLED (no regex filter)",
+      "intended_filter": "status=CANCELLED  (must be ranked; dense should bridge, FTS won't)",
+      "n_gt": 126
+    },
+    {
+      "id": "q34_credit_protection",
+      "text": "credit protection contracts",
+      "dim": "PARAPHRASE: instrument periphrasis 'credit protection'->CDS (no regex filter)",
+      "intended_filter": "instrument=CDS  (must be ranked)",
+      "n_gt": 283
+    },
+    {
+      "id": "q35_sterling_overnight",
+      "text": "swaps tied to the sterling overnight index average",
+      "dim": "PARAPHRASE: float-index periphrasis (the literal expansion of SONIA; no regex filter)",
+      "intended_filter": "float_index=SONIA  (must be ranked; tests acronym bridging)",
+      "n_gt": 33
+    },
+    {
+      "id": "q36_jumbo_dollar_100m",
+      "text": "jumbo dollar swaps above one hundred million",
+      "dim": "PARAPHRASE: spelled-out threshold + currency-word (no regex filter; embeddings bad at >100M)",
+      "intended_filter": "currency=USD AND notional>100,000,000  (must be ranked; expected hard)",
+      "n_gt": 219
+    },
+    {
+      "id": "q37_back_to_back",
+      "text": "trades booked as back-to-back hedges",
+      "dim": "FREE-TEXT: comment field 'back-to-back' (no structured filter)",
+      "intended_filter": "free_text CONTAINS 'back-to-back'",
+      "n_gt": 54
+    },
+    {
+      "id": "q38_positive_carry",
+      "text": "positions with positive carry held into quarter-end",
+      "dim": "FREE-TEXT: desk_commentary 'carry positive' (no structured filter)",
+      "intended_filter": "free_text CONTAINS 'carry positive'",
+      "n_gt": 56
+    },
+    {
+      "id": "q39_fat_finger",
+      "text": "trades flagged as fat-finger input errors",
+      "dim": "FREE-TEXT: comment field 'fat-finger' (no structured filter)",
+      "intended_filter": "free_text CONTAINS 'fat-finger'",
+      "n_gt": 67
+    },
+    {
+      "id": "q40_credit_exposure",
+      "text": "desk notes mentioning reduced credit exposure",
+      "dim": "FREE-TEXT: desk_commentary 'credit exposure' (no structured filter)",
+      "intended_filter": "free_text CONTAINS 'credit exposure'",
+      "n_gt": 55
+    },
+    {
+      "id": "q41_usd_novated",
+      "text": "USD trades that were later novated",
+      "dim": "FILTER-WEAK: currency=USD prefilter is broad; GT=USD AND novation -> ranking carries",
+      "intended_filter": "currency=USD AND free_text CONTAINS 'novation'",
+      "n_gt": 16
+    },
+    {
+      "id": "q42_eur_compression",
+      "text": "EUR trades flagged for compression or netting",
+      "dim": "FILTER-WEAK: currency=EUR prefilter is broad; GT=EUR AND compression -> ranking carries",
+      "intended_filter": "currency=EUR AND free_text CONTAINS 'compression'",
+      "n_gt": 8
+    }
+  ],
+  "aggregate": {
+    "i_fts": {
+      "precision@5": 0.8333333333333334,
+      "precision@10": 0.8071428571428572,
+      "recall@5": 0.15832520568515807,
+      "recall@10": 0.2641349607456218,
+      "mrr@10": 0.8301587301587302,
+      "ndcg@5": 0.8308025490472313,
+      "ndcg@10": 0.8333441518315561,
+      "hit@10": 0.8809523809523809,
+      "mean_latency_s": 0.09680557250976562,
+      "median_latency_s": 0.09496462345123291
+    },
+    "ii_dense": {
+      "precision@5": 0.7380952380952381,
+      "precision@10": 0.7047619047619048,
+      "recall@5": 0.1292555403155691,
+      "recall@10": 0.21084345379556368,
+      "mrr@10": 0.7652116402116402,
+      "ndcg@5": 0.7428406344594651,
+      "ndcg@10": 0.7342425848477303,
+      "hit@10": 0.8571428571428571,
+      "mean_latency_s": 0.09022515728360131,
+      "median_latency_s": 0.08755981922149658
+    },
+    "iii_hybrid": {
+      "precision@5": 0.8,
+      "precision@10": 0.7642857142857142,
+      "recall@5": 0.1397598176974312,
+      "recall@10": 0.22717161833402627,
+      "mrr@10": 0.8476190476190476,
+      "ndcg@5": 0.8119109953105484,
+      "ndcg@10": 0.7991497000151304,
+      "hit@10": 0.9047619047619048,
+      "mean_latency_s": 0.08918807052430652,
+      "median_latency_s": 0.0870215892791748
+    },
+    "iv_hybrid_tabicl": {
+      "precision@5": 0.8,
+      "precision@10": 0.7333333333333334,
+      "recall@5": 0.1397598176974312,
+      "recall@10": 0.2252066692996715,
+      "mrr@10": 0.8422619047619048,
+      "ndcg@5": 0.8107913880346388,
+      "ndcg@10": 0.777366142351266,
+      "hit@10": 0.8809523809523809,
+      "mean_latency_s": 0.2323365154720488,
+      "median_latency_s": 0.2361280918121338
+    },
+    "s_hybrid_nofilter": {
+      "precision@5": 0.48095238095238096,
+      "precision@10": 0.46904761904761905,
+      "recall@5": 0.05134204780219239,
+      "recall@10": 0.09884590451489368,
+      "mrr@10": 0.5682823129251701,
+      "ndcg@5": 0.4933649092367381,
+      "ndcg@10": 0.48166010259070846,
+      "hit@10": 0.7380952380952381,
+      "mean_latency_s": 0.0888074068796067,
+      "median_latency_s": 0.08596479892730713
+    }
+  },
+  "aggregate_ranking_subset": {
+    "i_fts": {
+      "precision@5": 0.55,
+      "precision@10": 0.5166666666666667,
+      "recall@5": 0.10882688890169867,
+      "recall@10": 0.19561440649932016,
+      "mrr@10": 0.5444444444444444,
+      "ndcg@5": 0.537237794165988,
+      "ndcg@10": 0.5299507155914157,
+      "hit@10": 0.6666666666666666,
+      "mean_latency_s": 0.09899121522903442,
+      "median_latency_s": 0.09652853012084961
+    },
+    "ii_dense": {
+      "precision@5": 0.31666666666666665,
+      "precision@10": 0.2916666666666667,
+      "recall@5": 0.018232595854327162,
+      "recall@10": 0.04036020510121674,
+      "mrr@10": 0.40046296296296297,
+      "ndcg@5": 0.3236381829015019,
+      "ndcg@10": 0.302779526340507,
+      "hit@10": 0.6666666666666666,
+      "mean_latency_s": 0.09253223737080891,
+      "median_latency_s": 0.09040415287017822
+    },
+    "iii_hybrid": {
+      "precision@5": 0.5,
+      "precision@10": 0.44166666666666665,
+      "recall@5": 0.05277329916515046,
+      "recall@10": 0.08478691819562079,
+      "mrr@10": 0.6194444444444445,
+      "ndcg@5": 0.519288906712948,
+      "ndcg@10": 0.4705858005544351,
+      "hit@10": 0.75,
+      "mean_latency_s": 0.09070928891499837,
+      "median_latency_s": 0.08903717994689941
+    },
+    "iv_hybrid_tabicl": {
+      "precision@5": 0.5,
+      "precision@10": 0.4166666666666667,
+      "recall@5": 0.05277329916515046,
+      "recall@10": 0.09546529626740596,
+      "mrr@10": 0.6145833333333334,
+      "ndcg@5": 0.5153702812472644,
+      "ndcg@10": 0.4518863472192974,
+      "hit@10": 0.75,
+      "mean_latency_s": 0.2430116335550944,
+      "median_latency_s": 0.24681103229522705
+    },
+    "s_hybrid_nofilter": {
+      "precision@5": 0.5,
+      "precision@10": 0.4583333333333333,
+      "recall@5": 0.05277329916515046,
+      "recall@10": 0.10562025152895411,
+      "mrr@10": 0.6313492063492063,
+      "ndcg@5": 0.519288906712948,
+      "ndcg@10": 0.48422201500907325,
+      "hit@10": 0.8333333333333334,
+      "mean_latency_s": 0.09476399421691895,
+      "median_latency_s": 0.09256815910339355
+    }
+  },
+  "aggregate_tautology_subset": {
+    "i_fts": {
+      "precision@5": 0.9466666666666667,
+      "precision@10": 0.9233333333333333,
+      "recall@5": 0.1781245323985418,
+      "recall@10": 0.29154318244414246,
+      "mrr@10": 0.9444444444444444,
+      "ndcg@5": 0.9482284509997285,
+      "ndcg@10": 0.9547015263276122,
+      "hit@10": 0.9666666666666667,
+      "mean_latency_s": 0.0959313154220581,
+      "median_latency_s": 0.09495425224304199
+    },
+    "ii_dense": {
+      "precision@5": 0.9066666666666666,
+      "precision@10": 0.87,
+      "recall@5": 0.17366471810006587,
+      "recall@10": 0.27903675327330246,
+      "mrr@10": 0.9111111111111111,
+      "ndcg@5": 0.9105216150826505,
+      "ndcg@10": 0.9068278082506197,
+      "hit@10": 0.9333333333333333,
+      "mean_latency_s": 0.08930232524871826,
+      "median_latency_s": 0.08683311939239502
+    },
+    "iii_hybrid": {
+      "precision@5": 0.92,
+      "precision@10": 0.8933333333333333,
+      "recall@5": 0.17455442511034353,
+      "recall@10": 0.28412549838938844,
+      "mrr@10": 0.9388888888888889,
+      "ndcg@5": 0.9289598307495887,
+      "ndcg@10": 0.9305752597994086,
+      "hit@10": 0.9666666666666667,
+      "mean_latency_s": 0.08857958316802979,
+      "median_latency_s": 0.0855100154876709
+    },
+    "iv_hybrid_tabicl": {
+      "precision@5": 0.92,
+      "precision@10": 0.86,
+      "recall@5": 0.17455442511034353,
+      "recall@10": 0.2771032185125777,
+      "mrr@10": 0.9333333333333333,
+      "ndcg@5": 0.9289598307495887,
+      "ndcg@10": 0.9075580604040534,
+      "hit@10": 0.9333333333333333,
+      "mean_latency_s": 0.22806646823883056,
+      "median_latency_s": 0.23250627517700195
+    },
+    "s_hybrid_nofilter": {
+      "precision@5": 0.47333333333333333,
+      "precision@10": 0.47333333333333333,
+      "recall@5": 0.050769547257009155,
+      "recall@10": 0.0961361657092695,
+      "mrr@10": 0.5430555555555555,
+      "ndcg@5": 0.4829953102462541,
+      "ndcg@10": 0.4806353376233625,
+      "hit@10": 0.7,
+      "mean_latency_s": 0.0864247719446818,
+      "median_latency_s": 0.08541560173034668
+    }
+  },
+  "ranking_subset_ids": [
+    "q31_dollar_rate_hedges",
+    "q32_law_of_england",
+    "q33_called_off",
+    "q34_credit_protection",
+    "q35_sterling_overnight",
+    "q36_jumbo_dollar_100m",
+    "q37_back_to_back",
+    "q38_positive_carry",
+    "q39_fat_finger",
+    "q40_credit_exposure",
+    "q41_usd_novated",
+    "q42_eur_compression"
+  ],
+  "tautology_subset_ids": [
+    "q01_usd_irs_2027_over50m",
+    "q02_eur_fixed_bond_over10m",
+    "q03_gbp_sonia",
+    "q04_sofr_index",
+    "q05_usd_cds",
+    "q06_english_law",
+    "q07_ny_law",
+    "q08_cancelled",
+    "q09_amended_usd",
+    "q10_jpy_over1bn",
+    "q11_options_2026",
+    "q12_10y_irs",
+    "q13_eur_basis_swap",
+    "q14_frn",
+    "q15_settled_gbp_over100m",
+    "q16_french_law",
+    "q17_chf_saron",
+    "q18_novation",
+    "q19_compression_netting",
+    "q20_dv01_within_limits",
+    "q21_counterparty_concord",
+    "q22_eur_irs",
+    "q23_japanese_law",
+    "q24_30y_tenor",
+    "q25_cds_2027",
+    "q26_euribor",
+    "q27_tona",
+    "q28_usd_over100m",
+    "q29_counterparty_granite",
+    "q30_unwind"
+  ],
+  "tabicl_overlap": {
+    "iv_hybrid_tabicl_vs_iii_hybrid": {
+      "mean_top10_overlap": 6.428571428571429,
+      "queries_reordered_or_changed": 42,
+      "n_queries": 42
+    }
+  },
+  "per_query": {
+    "i_fts": {
+      "q01_usd_irs_2027_over50m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.04807692307692308,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.09615384615384616,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.1133415699005127,
+        "n_ret": 10
+      },
+      "q02_eur_fixed_bond_over10m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.45454545454545453,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.9090909090909091,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09842586517333984,
+        "n_ret": 10
+      },
+      "q03_gbp_sonia": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.15151515151515152,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.30303030303030304,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.12574481964111328,
+        "n_ret": 10
+      },
+      "q04_sofr_index": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.06172839506172839,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.12345679012345678,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10278892517089844,
+        "n_ret": 10
+      },
+      "q05_usd_cds": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.058823529411764705,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.11764705882352941,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09301877021789551,
+        "n_ret": 10
+      },
+      "q06_english_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032679738562091505,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.06535947712418301,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.0997321605682373,
+        "n_ret": 10
+      },
+      "q07_ny_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032467532467532464,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.06493506493506493,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08651041984558105,
+        "n_ret": 10
+      },
+      "q08_cancelled": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03968253968253968,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.07936507936507936,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08955979347229004,
+        "n_ret": 10
+      },
+      "q09_amended_usd": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09433962264150944,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.18867924528301888,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08681869506835938,
+        "n_ret": 10
+      },
+      "q10_jpy_over1bn": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.01824817518248175,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.0364963503649635,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08495378494262695,
+        "n_ret": 10
+      },
+      "q11_options_2026": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.15625,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.3125,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07767128944396973,
+        "n_ret": 10
+      },
+      "q12_10y_irs": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.6666666666666666,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08268928527832031,
+        "n_ret": 10
+      },
+      "q13_eur_basis_swap": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.20833333333333334,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.4166666666666667,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08799624443054199,
+        "n_ret": 10
+      },
+      "q14_frn": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.14705882352941177,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.29411764705882354,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09558272361755371,
+        "n_ret": 10
+      },
+      "q15_settled_gbp_over100m": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07048225402832031,
+        "n_ret": 4
+      },
+      "q16_french_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.06493506493506493,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.12987012987012986,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09040546417236328,
+        "n_ret": 10
+      },
+      "q17_chf_saron": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.38461538461538464,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.7692307692307693,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08797883987426758,
+        "n_ret": 10
+      },
+      "q18_novation": {
+        "metrics": {
+          "precision@5": 0.6,
+          "recall@5": 0.08823529411764706,
+          "ndcg@5": 0.4468535299918563,
+          "hit@5": 1.0,
+          "precision@10": 0.8,
+          "recall@10": 0.23529411764705882,
+          "ndcg@10": 0.6410457898283652,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333333333333333
+        },
+        "latency_s": 0.11804842948913574,
+        "n_ret": 10
+      },
+      "q19_compression_netting": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09433962264150944,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.18867924528301888,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10604262351989746,
+        "n_ret": 10
+      },
+      "q20_dv01_within_limits": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.10416666666666667,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.20833333333333334,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08461713790893555,
+        "n_ret": 10
+      },
+      "q21_counterparty_concord": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03424657534246575,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.0684931506849315,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.11722016334533691,
+        "n_ret": 10
+      },
+      "q22_eur_irs": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.024875621890547265,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.04975124378109453,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09432578086853027,
+        "n_ret": 10
+      },
+      "q23_japanese_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.11904761904761904,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.23809523809523808,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.12008929252624512,
+        "n_ret": 10
+      },
+      "q24_30y_tenor": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.5,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08419108390808105,
+        "n_ret": 5
+      },
+      "q25_cds_2027": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.14285714285714285,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.2857142857142857,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10322356224060059,
+        "n_ret": 10
+      },
+      "q26_euribor": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09615384615384616,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.19230769230769232,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10284686088562012,
+        "n_ret": 10
+      },
+      "q27_tona": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.29411764705882354,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.5882352941176471,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07175064086914062,
+        "n_ret": 10
+      },
+      "q28_usd_over100m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.0228310502283105,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.045662100456621,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10021018981933594,
+        "n_ret": 10
+      },
+      "q29_counterparty_granite": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.036231884057971016,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.07246376811594203,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09792828559875488,
+        "n_ret": 10
+      },
+      "q30_unwind": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.1037445068359375,
+        "n_ret": 10
+      },
+      "q31_dollar_rate_hedges": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.10399508476257324,
+        "n_ret": 10
+      },
+      "q32_law_of_england": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.013071895424836602,
+          "ndcg@5": 0.3156484524795145,
+          "hit@5": 1.0,
+          "precision@10": 0.3,
+          "recall@10": 0.0196078431372549,
+          "ndcg@10": 0.2742654694553681,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333333333333333
+        },
+        "latency_s": 0.09434652328491211,
+        "n_ret": 10
+      },
+      "q33_called_off": {
+        "metrics": {
+          "precision@5": 0.2,
+          "recall@5": 0.007936507936507936,
+          "ndcg@5": 0.13120507751234178,
+          "hit@5": 1.0,
+          "precision@10": 0.1,
+          "recall@10": 0.007936507936507936,
+          "ndcg@10": 0.08514311764162098,
+          "hit@10": 1.0,
+          "mrr@10": 0.2
+        },
+        "latency_s": 0.08631563186645508,
+        "n_ret": 10
+      },
+      "q34_credit_protection": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08216214179992676,
+        "n_ret": 10
+      },
+      "q35_sterling_overnight": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.10182571411132812,
+        "n_ret": 10
+      },
+      "q36_jumbo_dollar_100m": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08420467376708984,
+        "n_ret": 10
+      },
+      "q37_back_to_back": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09259259259259259,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.18518518518518517,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.12885022163391113,
+        "n_ret": 10
+      },
+      "q38_positive_carry": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.08928571428571429,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.17857142857142858,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.1384587287902832,
+        "n_ret": 10
+      },
+      "q39_fat_finger": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.07462686567164178,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.14925373134328357,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10198807716369629,
+        "n_ret": 10
+      },
+      "q40_credit_exposure": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09090909090909091,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.18181818181818182,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08744525909423828,
+        "n_ret": 10
+      },
+      "q41_usd_novated": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.3125,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.625,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07959198951721191,
+        "n_ret": 10
+      },
+      "q42_eur_compression": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.625,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.8,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09871053695678711,
+        "n_ret": 10
+      }
+    },
+    "ii_dense": {
+      "q01_usd_irs_2027_over50m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.04807692307692308,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.09615384615384616,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08956384658813477,
+        "n_ret": 10
+      },
+      "q02_eur_fixed_bond_over10m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.45454545454545453,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.9090909090909091,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07166743278503418,
+        "n_ret": 10
+      },
+      "q03_gbp_sonia": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.15151515151515152,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.30303030303030304,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08971524238586426,
+        "n_ret": 10
+      },
+      "q04_sofr_index": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.06172839506172839,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.12345679012345678,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09649896621704102,
+        "n_ret": 10
+      },
+      "q05_usd_cds": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.058823529411764705,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.11764705882352941,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.12610673904418945,
+        "n_ret": 10
+      },
+      "q06_english_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032679738562091505,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.06535947712418301,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08750128746032715,
+        "n_ret": 10
+      },
+      "q07_ny_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032467532467532464,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.06493506493506493,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08098196983337402,
+        "n_ret": 10
+      },
+      "q08_cancelled": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03968253968253968,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.07936507936507936,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07402706146240234,
+        "n_ret": 10
+      },
+      "q09_amended_usd": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09433962264150944,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.18867924528301888,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08434104919433594,
+        "n_ret": 10
+      },
+      "q10_jpy_over1bn": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.01824817518248175,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.0364963503649635,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.11614418029785156,
+        "n_ret": 10
+      },
+      "q11_options_2026": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.15625,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.3125,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08616495132446289,
+        "n_ret": 10
+      },
+      "q12_10y_irs": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.6666666666666666,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08328032493591309,
+        "n_ret": 10
+      },
+      "q13_eur_basis_swap": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.20833333333333334,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.4166666666666667,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.0848081111907959,
+        "n_ret": 10
+      },
+      "q14_frn": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.14705882352941177,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.29411764705882354,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09157609939575195,
+        "n_ret": 10
+      },
+      "q15_settled_gbp_over100m": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07499861717224121,
+        "n_ret": 4
+      },
+      "q16_french_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.06493506493506493,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.12987012987012986,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10731220245361328,
+        "n_ret": 10
+      },
+      "q17_chf_saron": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.38461538461538464,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.7692307692307693,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08042454719543457,
+        "n_ret": 10
+      },
+      "q18_novation": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.09782767295837402,
+        "n_ret": 10
+      },
+      "q19_compression_netting": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08761835098266602,
+        "n_ret": 10
+      },
+      "q20_dv01_within_limits": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.10416666666666667,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.20833333333333334,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08868122100830078,
+        "n_ret": 10
+      },
+      "q21_counterparty_concord": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03424657534246575,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.0684931506849315,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10317873954772949,
+        "n_ret": 10
+      },
+      "q22_eur_irs": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.024875621890547265,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.04975124378109453,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.11369872093200684,
+        "n_ret": 10
+      },
+      "q23_japanese_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.11904761904761904,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.23809523809523808,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.12316727638244629,
+        "n_ret": 10
+      },
+      "q24_30y_tenor": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.5,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.06468892097473145,
+        "n_ret": 5
+      },
+      "q25_cds_2027": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.14285714285714285,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.2857142857142857,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08258581161499023,
+        "n_ret": 10
+      },
+      "q26_euribor": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09615384615384616,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.19230769230769232,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.0794825553894043,
+        "n_ret": 10
+      },
+      "q27_tona": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.29411764705882354,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.5882352941176471,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.06092119216918945,
+        "n_ret": 10
+      },
+      "q28_usd_over100m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.0228310502283105,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.045662100456621,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08316493034362793,
+        "n_ret": 10
+      },
+      "q29_counterparty_granite": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.036231884057971016,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.07246376811594203,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09114432334899902,
+        "n_ret": 10
+      },
+      "q30_unwind": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.04878048780487805,
+          "ndcg@5": 0.3156484524795145,
+          "hit@5": 1.0,
+          "precision@10": 0.2,
+          "recall@10": 0.04878048780487805,
+          "ndcg@10": 0.20483424751859086,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333333333333333
+        },
+        "latency_s": 0.07779741287231445,
+        "n_ret": 10
+      },
+      "q31_dollar_rate_hedges": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.006920415224913495,
+          "ndcg@5": 0.3156484524795145,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.01384083044982699,
+          "ndcg@10": 0.3476293915547282,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333333333333333
+        },
+        "latency_s": 0.07509088516235352,
+        "n_ret": 10
+      },
+      "q32_law_of_england": {
+        "metrics": {
+          "precision@5": 0.6,
+          "recall@5": 0.0196078431372549,
+          "ndcg@5": 0.7227265726449519,
+          "hit@5": 1.0,
+          "precision@10": 0.3,
+          "recall@10": 0.0196078431372549,
+          "ndcg@10": 0.4690000933206748,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10987567901611328,
+        "n_ret": 10
+      },
+      "q33_called_off": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03968253968253968,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.9,
+          "recall@10": 0.07142857142857142,
+          "ndcg@10": 0.9266360779006401,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09188318252563477,
+        "n_ret": 10
+      },
+      "q34_credit_protection": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.10867643356323242,
+        "n_ret": 10
+      },
+      "q35_sterling_overnight": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.1,
+          "recall@10": 0.030303030303030304,
+          "ndcg@10": 0.06625422345438903,
+          "hit@10": 1.0,
+          "mrr@10": 0.1111111111111111
+        },
+        "latency_s": 0.09717369079589844,
+        "n_ret": 10
+      },
+      "q36_jumbo_dollar_100m": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.11012101173400879,
+        "n_ret": 10
+      },
+      "q37_back_to_back": {
+        "metrics": {
+          "precision@5": 0.2,
+          "recall@5": 0.018518518518518517,
+          "ndcg@5": 0.14606834984270645,
+          "hit@5": 1.0,
+          "precision@10": 0.1,
+          "recall@10": 0.018518518518518517,
+          "ndcg@10": 0.09478836436955078,
+          "hit@10": 1.0,
+          "mrr@10": 0.25
+        },
+        "latency_s": 0.08892512321472168,
+        "n_ret": 10
+      },
+      "q38_positive_carry": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.08928571428571429,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.17857142857142858,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08399033546447754,
+        "n_ret": 10
+      },
+      "q39_fat_finger": {
+        "metrics": {
+          "precision@5": 0.6,
+          "recall@5": 0.04477611940298507,
+          "ndcg@5": 0.6992148198508501,
+          "hit@5": 1.0,
+          "precision@10": 0.6,
+          "recall@10": 0.08955223880597014,
+          "ndcg@10": 0.6627919420317119,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08585000038146973,
+        "n_ret": 10
+      },
+      "q40_credit_exposure": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.09702372550964355,
+        "n_ret": 10
+      },
+      "q41_usd_novated": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.1,
+          "recall@10": 0.0625,
+          "ndcg@10": 0.06625422345438903,
+          "hit@10": 1.0,
+          "mrr@10": 0.1111111111111111
+        },
+        "latency_s": 0.08169674873352051,
+        "n_ret": 10
+      },
+      "q42_eur_compression": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08008003234863281,
+        "n_ret": 10
+      }
+    },
+    "iii_hybrid": {
+      "q01_usd_irs_2027_over50m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.04807692307692308,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.09615384615384616,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.11298131942749023,
+        "n_ret": 10
+      },
+      "q02_eur_fixed_bond_over10m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.45454545454545453,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.9090909090909091,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07692670822143555,
+        "n_ret": 10
+      },
+      "q03_gbp_sonia": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.15151515151515152,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.30303030303030304,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07198143005371094,
+        "n_ret": 10
+      },
+      "q04_sofr_index": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.06172839506172839,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.12345679012345678,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08535337448120117,
+        "n_ret": 10
+      },
+      "q05_usd_cds": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.058823529411764705,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.11764705882352941,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08093476295471191,
+        "n_ret": 10
+      },
+      "q06_english_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032679738562091505,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.06535947712418301,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.14130330085754395,
+        "n_ret": 10
+      },
+      "q07_ny_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032467532467532464,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.06493506493506493,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09554553031921387,
+        "n_ret": 10
+      },
+      "q08_cancelled": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03968253968253968,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.07936507936507936,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09255290031433105,
+        "n_ret": 10
+      },
+      "q09_amended_usd": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09433962264150944,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.18867924528301888,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.0963125228881836,
+        "n_ret": 10
+      },
+      "q10_jpy_over1bn": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.01824817518248175,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.0364963503649635,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10567855834960938,
+        "n_ret": 10
+      },
+      "q11_options_2026": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.15625,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.3125,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.0729682445526123,
+        "n_ret": 10
+      },
+      "q12_10y_irs": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.6666666666666666,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.06891632080078125,
+        "n_ret": 10
+      },
+      "q13_eur_basis_swap": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.20833333333333334,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.4166666666666667,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.0688178539276123,
+        "n_ret": 10
+      },
+      "q14_frn": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.14705882352941177,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.29411764705882354,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07361555099487305,
+        "n_ret": 10
+      },
+      "q15_settled_gbp_over100m": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.06791973114013672,
+        "n_ret": 4
+      },
+      "q16_french_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.06493506493506493,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.12987012987012986,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08950686454772949,
+        "n_ret": 10
+      },
+      "q17_chf_saron": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.38461538461538464,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.7692307692307693,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07290077209472656,
+        "n_ret": 10
+      },
+      "q18_novation": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.3,
+          "recall@10": 0.08823529411764706,
+          "ndcg@10": 0.2114502791144043,
+          "hit@10": 1.0,
+          "mrr@10": 0.16666666666666666
+        },
+        "latency_s": 0.09507322311401367,
+        "n_ret": 10
+      },
+      "q19_compression_netting": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 0.07547169811320754,
+          "ndcg@5": 0.8687949224876582,
+          "hit@5": 1.0,
+          "precision@10": 0.6,
+          "recall@10": 0.11320754716981132,
+          "ndcg@10": 0.7058075148678526,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10979700088500977,
+        "n_ret": 10
+      },
+      "q20_dv01_within_limits": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.10416666666666667,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.20833333333333334,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.14020776748657227,
+        "n_ret": 10
+      },
+      "q21_counterparty_concord": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03424657534246575,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.0684931506849315,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09933614730834961,
+        "n_ret": 10
+      },
+      "q22_eur_irs": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.024875621890547265,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.04975124378109453,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08221173286437988,
+        "n_ret": 10
+      },
+      "q23_japanese_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.11904761904761904,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.23809523809523808,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08453011512756348,
+        "n_ret": 10
+      },
+      "q24_30y_tenor": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.5,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.059830665588378906,
+        "n_ret": 5
+      },
+      "q25_cds_2027": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.14285714285714285,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.2857142857142857,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08036112785339355,
+        "n_ret": 10
+      },
+      "q26_euribor": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09615384615384616,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.19230769230769232,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08566665649414062,
+        "n_ret": 10
+      },
+      "q27_tona": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.29411764705882354,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.5882352941176471,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07454156875610352,
+        "n_ret": 10
+      },
+      "q28_usd_over100m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.0228310502283105,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.045662100456621,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09050321578979492,
+        "n_ret": 10
+      },
+      "q29_counterparty_granite": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.036231884057971016,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.07246376811594203,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09157800674438477,
+        "n_ret": 10
+      },
+      "q30_unwind": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08953452110290527,
+        "n_ret": 10
+      },
+      "q31_dollar_rate_hedges": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.006920415224913495,
+          "ndcg@5": 0.5087403079104241,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.01384083044982699,
+          "ndcg@10": 0.467122359745432,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09144139289855957,
+        "n_ret": 10
+      },
+      "q32_law_of_england": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.013071895424836602,
+          "ndcg@5": 0.5531464700081437,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.026143790849673203,
+          "ndcg@10": 0.4959389204699464,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08614873886108398,
+        "n_ret": 10
+      },
+      "q33_called_off": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.015873015873015872,
+          "ndcg@5": 0.30078518014914984,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.031746031746031744,
+          "ndcg@10": 0.33480714634441017,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333333333333333
+        },
+        "latency_s": 0.0912926197052002,
+        "n_ret": 10
+      },
+      "q34_credit_protection": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.07926058769226074,
+        "n_ret": 10
+      },
+      "q35_sterling_overnight": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.1,
+          "recall@10": 0.030303030303030304,
+          "ndcg@10": 0.06362078819895171,
+          "hit@10": 1.0,
+          "mrr@10": 0.1
+        },
+        "latency_s": 0.09526228904724121,
+        "n_ret": 10
+      },
+      "q36_jumbo_dollar_100m": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08663034439086914,
+        "n_ret": 10
+      },
+      "q37_back_to_back": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09259259259259259,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.7,
+          "recall@10": 0.12962962962962962,
+          "ndcg@10": 0.7885497208855957,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09066152572631836,
+        "n_ret": 10
+      },
+      "q38_positive_carry": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.08928571428571429,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.17857142857142858,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.11896896362304688,
+        "n_ret": 10
+      },
+      "q39_fat_finger": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.07462686567164178,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.14925373134328357,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08741283416748047,
+        "n_ret": 10
+      },
+      "q40_credit_exposure": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09090909090909091,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.8,
+          "recall@10": 0.14545454545454545,
+          "ndcg@10": 0.866947989864271,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09433817863464355,
+        "n_ret": 10
+      },
+      "q41_usd_novated": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 0.25,
+          "ndcg@5": 0.8687949224876582,
+          "hit@5": 1.0,
+          "precision@10": 0.5,
+          "recall@10": 0.3125,
+          "ndcg@10": 0.6300426811446146,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08164024353027344,
+        "n_ret": 10
+      },
+      "q42_eur_compression": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08545374870300293,
+        "n_ret": 10
+      }
+    },
+    "iv_hybrid_tabicl": {
+      "q01_usd_irs_2027_over50m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.04807692307692308,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.09615384615384616,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.1779499053955078,
+        "n_ret": 10
+      },
+      "q02_eur_fixed_bond_over10m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.45454545454545453,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.9090909090909091,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.15779471397399902,
+        "n_ret": 10
+      },
+      "q03_gbp_sonia": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.15151515151515152,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.30303030303030304,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.22535920143127441,
+        "n_ret": 10
+      },
+      "q04_sofr_index": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.06172839506172839,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.12345679012345678,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.19182825088500977,
+        "n_ret": 10
+      },
+      "q05_usd_cds": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.058823529411764705,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.11764705882352941,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.20440220832824707,
+        "n_ret": 10
+      },
+      "q06_english_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032679738562091505,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.06535947712418301,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.19771504402160645,
+        "n_ret": 10
+      },
+      "q07_ny_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032467532467532464,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.06493506493506493,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.2931492328643799,
+        "n_ret": 10
+      },
+      "q08_cancelled": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03968253968253968,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.07936507936507936,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.24779582023620605,
+        "n_ret": 10
+      },
+      "q09_amended_usd": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09433962264150944,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.18867924528301888,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.2633240222930908,
+        "n_ret": 10
+      },
+      "q10_jpy_over1bn": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.01824817518248175,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.0364963503649635,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.285994291305542,
+        "n_ret": 10
+      },
+      "q11_options_2026": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.15625,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.9,
+          "recall@10": 0.28125,
+          "ndcg@10": 0.933745776545611,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.2511122226715088,
+        "n_ret": 10
+      },
+      "q12_10y_irs": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.3333333333333333,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.6666666666666666,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.2340106964111328,
+        "n_ret": 10
+      },
+      "q13_eur_basis_swap": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.20833333333333334,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.4166666666666667,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.27109599113464355,
+        "n_ret": 10
+      },
+      "q14_frn": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.14705882352941177,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.29411764705882354,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.2387988567352295,
+        "n_ret": 10
+      },
+      "q15_settled_gbp_over100m": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.19197463989257812,
+        "n_ret": 10
+      },
+      "q16_french_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.06493506493506493,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.12987012987012986,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.17253637313842773,
+        "n_ret": 10
+      },
+      "q17_chf_saron": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.38461538461538464,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.7692307692307693,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.1661853790283203,
+        "n_ret": 10
+      },
+      "q18_novation": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.28018951416015625,
+        "n_ret": 10
+      },
+      "q19_compression_netting": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 0.07547169811320754,
+          "ndcg@5": 0.8687949224876582,
+          "hit@5": 1.0,
+          "precision@10": 0.6,
+          "recall@10": 0.11320754716981132,
+          "ndcg@10": 0.6994739030813919,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.285167932510376,
+        "n_ret": 10
+      },
+      "q20_dv01_within_limits": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.10416666666666667,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.8,
+          "recall@10": 0.16666666666666666,
+          "ndcg@10": 0.8603818544462509,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.2860438823699951,
+        "n_ret": 10
+      },
+      "q21_counterparty_concord": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03424657534246575,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.8,
+          "recall@10": 0.0547945205479452,
+          "ndcg@10": 0.8603818544462509,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.2745335102081299,
+        "n_ret": 10
+      },
+      "q22_eur_irs": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.024875621890547265,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.04975124378109453,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.22627949714660645,
+        "n_ret": 10
+      },
+      "q23_japanese_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.11904761904761904,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.23809523809523808,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.2358095645904541,
+        "n_ret": 10
+      },
+      "q24_30y_tenor": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 1.0,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.5,
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.17252278327941895,
+        "n_ret": 10
+      },
+      "q25_cds_2027": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.14285714285714285,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.9,
+          "recall@10": 0.2571428571428571,
+          "ndcg@10": 0.9363792118010483,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.24683284759521484,
+        "n_ret": 10
+      },
+      "q26_euribor": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09615384615384616,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.19230769230769232,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.23644661903381348,
+        "n_ret": 10
+      },
+      "q27_tona": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.29411764705882354,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.5882352941176471,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.20661377906799316,
+        "n_ret": 10
+      },
+      "q28_usd_over100m": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.0228310502283105,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.045662100456621,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.22829008102416992,
+        "n_ret": 10
+      },
+      "q29_counterparty_granite": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.036231884057971016,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.9,
+          "recall@10": 0.06521739130434782,
+          "ndcg@10": 0.9363792118010483,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.2310018539428711,
+        "n_ret": 10
+      },
+      "q30_unwind": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.16123533248901367,
+        "n_ret": 10
+      },
+      "q31_dollar_rate_hedges": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.006920415224913495,
+          "ndcg@5": 0.48522855511632257,
+          "hit@5": 1.0,
+          "precision@10": 0.3,
+          "recall@10": 0.010380622837370242,
+          "ndcg@10": 0.37850091886658266,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.22603797912597656,
+        "n_ret": 10
+      },
+      "q32_law_of_england": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.013071895424836602,
+          "ndcg@5": 0.5531464700081437,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.026143790849673203,
+          "ndcg@10": 0.4920062203073637,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.19502997398376465,
+        "n_ret": 10
+      },
+      "q33_called_off": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.015873015873015872,
+          "ndcg@5": 0.27727342735504823,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.031746031746031744,
+          "ndcg@10": 0.31691619230948354,
+          "hit@10": 1.0,
+          "mrr@10": 0.25
+        },
+        "latency_s": 0.26504087448120117,
+        "n_ret": 10
+      },
+      "q34_credit_protection": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.1526029109954834,
+        "n_ret": 10
+      },
+      "q35_sterling_overnight": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.3031461238861084,
+        "n_ret": 10
+      },
+      "q36_jumbo_dollar_100m": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.24802470207214355,
+        "n_ret": 10
+      },
+      "q37_back_to_back": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09259259259259259,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.9,
+          "recall@10": 0.16666666666666666,
+          "ndcg@10": 0.9305687780632227,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.27789926528930664,
+        "n_ret": 10
+      },
+      "q38_positive_carry": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.08928571428571429,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.9,
+          "recall@10": 0.16071428571428573,
+          "ndcg@10": 0.9363792118010483,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.28728771209716797,
+        "n_ret": 10
+      },
+      "q39_fat_finger": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.07462686567164178,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.7,
+          "recall@10": 0.1044776119402985,
+          "ndcg@10": 0.7846170207230129,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.24318289756774902,
+        "n_ret": 10
+      },
+      "q40_credit_exposure": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09090909090909091,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.8,
+          "recall@10": 0.14545454545454545,
+          "ndcg@10": 0.866947989864271,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.255267858505249,
+        "n_ret": 10
+      },
+      "q41_usd_novated": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 0.25,
+          "ndcg@5": 0.8687949224876582,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.25,
+          "ndcg@10": 0.5637884576902256,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.24559736251831055,
+        "n_ret": 10
+      },
+      "q42_eur_compression": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.2,
+          "recall@10": 0.25,
+          "ndcg@10": 0.15291137700635812,
+          "hit@10": 1.0,
+          "mrr@10": 0.125
+        },
+        "latency_s": 0.21702194213867188,
+        "n_ret": 10
+      }
+    },
+    "s_hybrid_nofilter": {
+      "q01_usd_irs_2027_over50m": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08405542373657227,
+        "n_ret": 10
+      },
+      "q02_eur_fixed_bond_over10m": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.18181818181818182,
+          "ndcg@5": 0.5531464700081437,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.36363636363636365,
+          "ndcg@10": 0.4985723557253838,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08219742774963379,
+        "n_ret": 10
+      },
+      "q03_gbp_sonia": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.0757300853729248,
+        "n_ret": 10
+      },
+      "q04_sofr_index": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.06172839506172839,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.12345679012345678,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08637237548828125,
+        "n_ret": 10
+      },
+      "q05_usd_cds": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.3,
+          "recall@10": 0.03529411764705882,
+          "ndcg@10": 0.2114502791144043,
+          "hit@10": 1.0,
+          "mrr@10": 0.16666666666666666
+        },
+        "latency_s": 0.08665823936462402,
+        "n_ret": 10
+      },
+      "q06_english_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032679738562091505,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.06535947712418301,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07900786399841309,
+        "n_ret": 10
+      },
+      "q07_ny_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.032467532467532464,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.9,
+          "recall@10": 0.05844155844155844,
+          "ndcg@10": 0.9363792118010483,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07919645309448242,
+        "n_ret": 10
+      },
+      "q08_cancelled": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03968253968253968,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.07936507936507936,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09339642524719238,
+        "n_ret": 10
+      },
+      "q09_amended_usd": {
+        "metrics": {
+          "precision@5": 0.2,
+          "recall@5": 0.018867924528301886,
+          "ndcg@5": 0.21398626473452756,
+          "hit@5": 1.0,
+          "precision@10": 0.3,
+          "recall@10": 0.05660377358490566,
+          "ndcg@10": 0.27191445400928355,
+          "hit@10": 1.0,
+          "mrr@10": 0.5
+        },
+        "latency_s": 0.1088254451751709,
+        "n_ret": 10
+      },
+      "q10_jpy_over1bn": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.01824817518248175,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.8,
+          "recall@10": 0.029197080291970802,
+          "ndcg@10": 0.8701249883466593,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08632254600524902,
+        "n_ret": 10
+      },
+      "q11_options_2026": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.15625,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.7,
+          "recall@10": 0.21875,
+          "ndcg@10": 0.7967610662472993,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.0903780460357666,
+        "n_ret": 10
+      },
+      "q12_10y_irs": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08881068229675293,
+        "n_ret": 10
+      },
+      "q13_eur_basis_swap": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.20833333333333334,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.9,
+          "recall@10": 0.375,
+          "ndcg@10": 0.9363792118010483,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07691502571105957,
+        "n_ret": 10
+      },
+      "q14_frn": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.2,
+          "recall@10": 0.058823529411764705,
+          "ndcg@10": 0.13305201013572898,
+          "hit@10": 1.0,
+          "mrr@10": 0.125
+        },
+        "latency_s": 0.08659029006958008,
+        "n_ret": 10
+      },
+      "q15_settled_gbp_over100m": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08207154273986816,
+        "n_ret": 10
+      },
+      "q16_french_law": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.3,
+          "recall@10": 0.03896103896103896,
+          "ndcg@10": 0.2114502791144043,
+          "hit@10": 1.0,
+          "mrr@10": 0.16666666666666666
+        },
+        "latency_s": 0.08596444129943848,
+        "n_ret": 10
+      },
+      "q17_chf_saron": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 0.3076923076923077,
+          "ndcg@5": 0.8539316501572937,
+          "hit@5": 1.0,
+          "precision@10": 0.6,
+          "recall@10": 0.46153846153846156,
+          "ndcg@10": 0.6871952210980248,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08264613151550293,
+        "n_ret": 10
+      },
+      "q18_novation": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.3,
+          "recall@10": 0.08823529411764706,
+          "ndcg@10": 0.2114502791144043,
+          "hit@10": 1.0,
+          "mrr@10": 0.16666666666666666
+        },
+        "latency_s": 0.08436059951782227,
+        "n_ret": 10
+      },
+      "q19_compression_netting": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 0.07547169811320754,
+          "ndcg@5": 0.8687949224876582,
+          "hit@5": 1.0,
+          "precision@10": 0.6,
+          "recall@10": 0.11320754716981132,
+          "ndcg@10": 0.7058075148678526,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08305120468139648,
+        "n_ret": 10
+      },
+      "q20_dv01_within_limits": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.10416666666666667,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.20833333333333334,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09941244125366211,
+        "n_ret": 10
+      },
+      "q21_counterparty_concord": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.03424657534246575,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.0684931506849315,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08724427223205566,
+        "n_ret": 10
+      },
+      "q22_eur_irs": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.2,
+          "recall@10": 0.009950248756218905,
+          "ndcg@10": 0.1478294909154526,
+          "hit@10": 1.0,
+          "mrr@10": 0.16666666666666666
+        },
+        "latency_s": 0.10860753059387207,
+        "n_ret": 10
+      },
+      "q23_japanese_law": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.11904761904761904,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.7,
+          "recall@10": 0.16666666666666666,
+          "ndcg@10": 0.800693766409882,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08596515655517578,
+        "n_ret": 10
+      },
+      "q24_30y_tenor": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08100104331970215,
+        "n_ret": 10
+      },
+      "q25_cds_2027": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08448648452758789,
+        "n_ret": 10
+      },
+      "q26_euribor": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09615384615384616,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.19230769230769232,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.0850973129272461,
+        "n_ret": 10
+      },
+      "q27_tona": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08243370056152344,
+        "n_ret": 10
+      },
+      "q28_usd_over100m": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08573389053344727,
+        "n_ret": 10
+      },
+      "q29_counterparty_granite": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.036231884057971016,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.07246376811594203,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.0906820297241211,
+        "n_ret": 10
+      },
+      "q30_unwind": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.0795290470123291,
+        "n_ret": 10
+      },
+      "q31_dollar_rate_hedges": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.006920415224913495,
+          "ndcg@5": 0.5087403079104241,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.01384083044982699,
+          "ndcg@10": 0.467122359745432,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08185076713562012,
+        "n_ret": 10
+      },
+      "q32_law_of_england": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.013071895424836602,
+          "ndcg@5": 0.5531464700081437,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.026143790849673203,
+          "ndcg@10": 0.4959389204699464,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08622193336486816,
+        "n_ret": 10
+      },
+      "q33_called_off": {
+        "metrics": {
+          "precision@5": 0.4,
+          "recall@5": 0.015873015873015872,
+          "ndcg@5": 0.30078518014914984,
+          "hit@5": 1.0,
+          "precision@10": 0.4,
+          "recall@10": 0.031746031746031744,
+          "ndcg@10": 0.33480714634441017,
+          "hit@10": 1.0,
+          "mrr@10": 0.3333333333333333
+        },
+        "latency_s": 0.10671424865722656,
+        "n_ret": 10
+      },
+      "q34_credit_protection": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.10842347145080566,
+        "n_ret": 10
+      },
+      "q35_sterling_overnight": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.1,
+          "recall@10": 0.030303030303030304,
+          "ndcg@10": 0.06362078819895171,
+          "hit@10": 1.0,
+          "mrr@10": 0.1
+        },
+        "latency_s": 0.12417984008789062,
+        "n_ret": 10
+      },
+      "q36_jumbo_dollar_100m": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "hit@10": 0.0,
+          "mrr@10": 0.0
+        },
+        "latency_s": 0.08150315284729004,
+        "n_ret": 10
+      },
+      "q37_back_to_back": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09259259259259259,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.7,
+          "recall@10": 0.12962962962962962,
+          "ndcg@10": 0.7885497208855957,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.07942509651184082,
+        "n_ret": 10
+      },
+      "q38_positive_carry": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.08928571428571429,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.17857142857142858,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.10480546951293945,
+        "n_ret": 10
+      },
+      "q39_fat_finger": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.07462686567164178,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 1.0,
+          "recall@10": 0.14925373134328357,
+          "ndcg@10": 1.0,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09040474891662598,
+        "n_ret": 10
+      },
+      "q40_credit_exposure": {
+        "metrics": {
+          "precision@5": 1.0,
+          "recall@5": 0.09090909090909091,
+          "ndcg@5": 1.0,
+          "hit@5": 1.0,
+          "precision@10": 0.8,
+          "recall@10": 0.14545454545454545,
+          "ndcg@10": 0.866947989864271,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.08130049705505371,
+        "n_ret": 10
+      },
+      "q41_usd_novated": {
+        "metrics": {
+          "precision@5": 0.8,
+          "recall@5": 0.25,
+          "ndcg@5": 0.8687949224876582,
+          "hit@5": 1.0,
+          "precision@10": 0.5,
+          "recall@10": 0.3125,
+          "ndcg@10": 0.6332196796270029,
+          "hit@10": 1.0,
+          "mrr@10": 1.0
+        },
+        "latency_s": 0.09760713577270508,
+        "n_ret": 10
+      },
+      "q42_eur_compression": {
+        "metrics": {
+          "precision@5": 0.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "hit@5": 0.0,
+          "precision@10": 0.2,
+          "recall@10": 0.25,
+          "ndcg@10": 0.1604575749732692,
+          "hit@10": 1.0,
+          "mrr@10": 0.14285714285714285
+        },
+        "latency_s": 0.09473156929016113,
+        "n_ret": 10
+      }
+    }
+  }
+}

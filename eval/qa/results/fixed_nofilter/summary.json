@@ -1,0 +1,148 @@
+{
+  "n": 150,
+  "weights": {
+    "answer": 0.6,
+    "source_f1": 0.4
+  },
+  "mean_combined_reward": 0.6813587301587302,
+  "combined_reward_ci95": [
+    0.620222222222222,
+    0.7394031746031745
+  ],
+  "mean_answer_score": 0.7106772486772487,
+  "mean_source_precision": 0.8977777777777777,
+  "mean_source_recall": 0.6516666666666666,
+  "mean_source_f1": 0.6373809523809524,
+  "grounded_correct_rate": 0.54,
+  "answer_correct_rate": 0.64,
+  "insufficient_context_rate": 0.25333333333333335,
+  "by_answer_type": {
+    "bool": {
+      "n": 12,
+      "mean_answer_score": 0.9166666666666666,
+      "answer_correct_rate": 0.9166666666666666,
+      "mean_source_f1": 0.3888888888888889,
+      "mean_combined_reward": 0.7055555555555556,
+      "grounded_correct_rate": 0.4166666666666667
+    },
+    "date": {
+      "n": 19,
+      "mean_answer_score": 0.8421052631578947,
+      "answer_correct_rate": 0.8421052631578947,
+      "mean_source_f1": 0.7403508771929824,
+      "mean_combined_reward": 0.8014035087719298,
+      "grounded_correct_rate": 0.8421052631578947
+    },
+    "list": {
+      "n": 24,
+      "mean_answer_score": 0.8371031746031745,
+      "answer_correct_rate": 0.4166666666666667,
+      "mean_source_f1": 0.7364087301587302,
+      "mean_combined_reward": 0.7968253968253968,
+      "grounded_correct_rate": 0.4166666666666667
+    },
+    "number": {
+      "n": 41,
+      "mean_answer_score": 0.7317073170731707,
+      "answer_correct_rate": 0.7317073170731707,
+      "mean_source_f1": 0.6439024390243903,
+      "mean_combined_reward": 0.6965853658536585,
+      "grounded_correct_rate": 0.5853658536585366
+    },
+    "table": {
+      "n": 12,
+      "mean_answer_score": 0.0,
+      "answer_correct_rate": 0.0,
+      "mean_source_f1": 0.15,
+      "mean_combined_reward": 0.060000000000000005,
+      "grounded_correct_rate": 0.0
+    },
+    "text": {
+      "n": 42,
+      "mean_answer_score": 0.7026455026455027,
+      "answer_correct_rate": 0.6904761904761905,
+      "mean_source_f1": 0.7380952380952381,
+      "mean_combined_reward": 0.7168253968253968,
+      "grounded_correct_rate": 0.6190476190476191
+    }
+  },
+  "by_family": {
+    "blotter": {
+      "n": 28,
+      "mean_answer_score": 0.7380952380952381,
+      "answer_correct_rate": 0.7142857142857143,
+      "mean_source_f1": 0.7738095238095238,
+      "mean_combined_reward": 0.7523809523809524,
+      "grounded_correct_rate": 0.7142857142857143
+    },
+    "counterparty": {
+      "n": 38,
+      "mean_answer_score": 0.908187134502924,
+      "answer_correct_rate": 0.8947368421052632,
+      "mean_source_f1": 0.7017543859649124,
+      "mean_combined_reward": 0.8256140350877194,
+      "grounded_correct_rate": 0.631578947368421
+    },
+    "instrument": {
+      "n": 33,
+      "mean_answer_score": 0.5560606060606061,
+      "answer_correct_rate": 0.36363636363636365,
+      "mean_source_f1": 0.5616161616161617,
+      "mean_combined_reward": 0.5582828282828283,
+      "grounded_correct_rate": 0.3333333333333333
+    },
+    "positions": {
+      "n": 16,
+      "mean_answer_score": 0.4375,
+      "answer_correct_rate": 0.4375,
+      "mean_source_f1": 0.5625,
+      "mean_combined_reward": 0.4875,
+      "grounded_correct_rate": 0.4375
+    },
+    "term_sheet": {
+      "n": 35,
+      "mean_answer_score": 0.7449659863945578,
+      "answer_correct_rate": 0.6571428571428571,
+      "mean_source_f1": 0.5640136054421768,
+      "mean_combined_reward": 0.6725850340136055,
+      "grounded_correct_rate": 0.5428571428571428
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "n": 34,
+      "mean_answer_score": 0.776470588235294,
+      "answer_correct_rate": 0.7647058823529411,
+      "mean_source_f1": 0.719607843137255,
+      "mean_combined_reward": 0.7537254901960784,
+      "grounded_correct_rate": 0.7352941176470589
+    },
+    "hard": {
+      "n": 35,
+      "mean_answer_score": 0.5038548752834467,
+      "answer_correct_rate": 0.45714285714285713,
+      "mean_source_f1": 0.5806802721088435,
+      "mean_combined_reward": 0.5345850340136055,
+      "grounded_correct_rate": 0.42857142857142855
+    },
+    "medium": {
+      "n": 81,
+      "mean_answer_score": 0.7724279835390946,
+      "answer_correct_rate": 0.6666666666666666,
+      "mean_source_f1": 0.627366255144033,
+      "mean_combined_reward": 0.71440329218107,
+      "grounded_correct_rate": 0.5061728395061729
+    }
+  },
+  "config": {
+    "model": "llama3:latest",
+    "device": "cuda",
+    "k": 8,
+    "use_reranker": true,
+    "use_tabicl": false,
+    "dataset": "eval/qa/dataset.jsonl",
+    "corpus_hash": "85e1250b97c4b0b6",
+    "backend": "http",
+    "mitigation": "none"
+  }
+}

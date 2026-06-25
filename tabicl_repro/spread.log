@@ -1,0 +1,880 @@
+[run_spread] 2026-06-23 01:11:33Z start on NVIDIA GeForce RTX 4090
+=== spread benchmark: 36 datasets x 2 models x 3 seeds = 216 runs ===
+
+##### MODEL: released #####
+  [kr-vs-kp                 C=2  seed0] roc_auc=0.9973 acc=0.990 min-recall=0.9885 (1.15s)
+[tracking] MLflow run 'released--kr-vs-kp--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=00ce57ad2e864cb5ba82c3e9c7f739d3)
+🏃 View run released--kr-vs-kp--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/00ce57ad2e864cb5ba82c3e9c7f739d3
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kr-vs-kp                 C=2  seed1] roc_auc=0.9997 acc=0.991 min-recall=0.9904 (0.88s)
+[tracking] MLflow run 'released--kr-vs-kp--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3cbf9860d0a34877a0752cde24671e45)
+🏃 View run released--kr-vs-kp--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/3cbf9860d0a34877a0752cde24671e45
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kr-vs-kp                 C=2  seed2] roc_auc=0.9994 acc=0.988 min-recall=0.9791 (0.93s)
+[tracking] MLflow run 'released--kr-vs-kp--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c047d5aa07c8482b8b42b9546544e4a6)
+🏃 View run released--kr-vs-kp--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/c047d5aa07c8482b8b42b9546544e4a6
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [credit-g                 C=2  seed0] roc_auc=0.7905 acc=0.760 min-recall=0.3867 (0.46s)
+[tracking] MLflow run 'released--credit-g--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=610a81a47011400bb692404cdf7efe44)
+🏃 View run released--credit-g--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/610a81a47011400bb692404cdf7efe44
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [credit-g                 C=2  seed1] roc_auc=0.7834 acc=0.750 min-recall=0.3467 (0.46s)
+[tracking] MLflow run 'released--credit-g--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=1375f0af6bec4c62be4de807d97ef234)
+🏃 View run released--credit-g--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/1375f0af6bec4c62be4de807d97ef234
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [credit-g                 C=2  seed2] roc_auc=0.7963 acc=0.770 min-recall=0.4733 (0.46s)
+[tracking] MLflow run 'released--credit-g--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=9a78dd3a3ad24238baf8f76e976719ee)
+🏃 View run released--credit-g--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/9a78dd3a3ad24238baf8f76e976719ee
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [diabetes                 C=2  seed0] roc_auc=0.8547 acc=0.766 min-recall=0.5522 (0.31s)
+[tracking] MLflow run 'released--diabetes--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=47490263b0f743658a604c96b4b3f073)
+🏃 View run released--diabetes--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/47490263b0f743658a604c96b4b3f073
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [diabetes                 C=2  seed1] roc_auc=0.8065 acc=0.747 min-recall=0.5821 (0.31s)
+[tracking] MLflow run 'released--diabetes--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=50c927127a6e4dda8c030ef1ba724ff9)
+🏃 View run released--diabetes--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/50c927127a6e4dda8c030ef1ba724ff9
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [diabetes                 C=2  seed2] roc_auc=0.8441 acc=0.773 min-recall=0.5522 (0.32s)
+[tracking] MLflow run 'released--diabetes--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=d3f37dc7ee964de2a5862d7e4b2344b8)
+🏃 View run released--diabetes--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/d3f37dc7ee964de2a5862d7e4b2344b8
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [spambase                 C=2  seed0] roc_auc=0.9892 acc=0.946 min-recall=0.9264 (1.07s)
+[tracking] MLflow run 'released--spambase--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a4c0d4533cf942b1b8cacb4ec7016532)
+🏃 View run released--spambase--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/a4c0d4533cf942b1b8cacb4ec7016532
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [spambase                 C=2  seed1] roc_auc=0.9866 acc=0.942 min-recall=0.9086 (1.08s)
+[tracking] MLflow run 'released--spambase--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a85830d72b6043e589f223238f4f03e9)
+🏃 View run released--spambase--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/a85830d72b6043e589f223238f4f03e9
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [spambase                 C=2  seed2] roc_auc=0.9900 acc=0.946 min-recall=0.9188 (1.07s)
+[tracking] MLflow run 'released--spambase--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=f1b246799b704f1eb14bdf5e41552648)
+🏃 View run released--spambase--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/f1b246799b704f1eb14bdf5e41552648
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [electricity              C=2  seed0] roc_auc=0.8662 acc=0.795 min-recall=0.717 (0.52s)
+[tracking] MLflow run 'released--electricity--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=ed3233174a8848e78a3f8a51d8570839)
+🏃 View run released--electricity--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/ed3233174a8848e78a3f8a51d8570839
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [electricity              C=2  seed1] roc_auc=0.8651 acc=0.785 min-recall=0.7176 (0.52s)
+[tracking] MLflow run 'released--electricity--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=94310fc49dc64cc2a9ddac039d01b510)
+🏃 View run released--electricity--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/94310fc49dc64cc2a9ddac039d01b510
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [electricity              C=2  seed2] roc_auc=0.8739 acc=0.795 min-recall=0.7099 (0.52s)
+[tracking] MLflow run 'released--electricity--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=91588ba322454c09a3d5d5c1ddbcaca7)
+🏃 View run released--electricity--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/91588ba322454c09a3d5d5c1ddbcaca7
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [jm1                      C=2  seed0] roc_auc=0.7466 acc=0.807 min-recall=0.114 (0.71s)
+[tracking] MLflow run 'released--jm1--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=86fd7916a0124a9781ee215ac8b5330f)
+🏃 View run released--jm1--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/86fd7916a0124a9781ee215ac8b5330f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [jm1                      C=2  seed1] roc_auc=0.7360 acc=0.806 min-recall=0.1753 (0.72s)
+[tracking] MLflow run 'released--jm1--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=d8f62422b36d4a20af0dcc475a2493fe)
+🏃 View run released--jm1--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/d8f62422b36d4a20af0dcc475a2493fe
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [jm1                      C=2  seed2] roc_auc=0.7417 acc=0.806 min-recall=0.1088 (0.76s)
+[tracking] MLflow run 'released--jm1--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=7dcb544192d148db9a7107fb766bddc2)
+🏃 View run released--jm1--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/7dcb544192d148db9a7107fb766bddc2
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kc1                      C=2  seed0] roc_auc=0.8365 acc=0.859 min-recall=0.1688 (0.70s)
+[tracking] MLflow run 'released--kc1--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=f69a2f7b083146eaba3f887398736f1e)
+🏃 View run released--kc1--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/f69a2f7b083146eaba3f887398736f1e
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kc1                      C=2  seed1] roc_auc=0.8207 acc=0.854 min-recall=0.271 (0.71s)
+[tracking] MLflow run 'released--kc1--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=f0bab8f8a9554ea087efc710a95c295b)
+🏃 View run released--kc1--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/f0bab8f8a9554ea087efc710a95c295b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kc1                      C=2  seed2] roc_auc=0.8406 acc=0.857 min-recall=0.2468 (0.72s)
+[tracking] MLflow run 'released--kc1--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=6c906ba238f94555815213ac9819e423)
+🏃 View run released--kc1--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/6c906ba238f94555815213ac9819e423
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pc1                      C=2  seed0] roc_auc=0.8708 acc=0.933 min-recall=0.2564 (0.51s)
+[tracking] MLflow run 'released--pc1--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=59828c3e531d499ca96dd46553d1fa8b)
+🏃 View run released--pc1--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/59828c3e531d499ca96dd46553d1fa8b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pc1                      C=2  seed1] roc_auc=0.8666 acc=0.942 min-recall=0.2821 (0.53s)
+[tracking] MLflow run 'released--pc1--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=8a281aef94d643fda9cdb7819a9ddb86)
+🏃 View run released--pc1--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/8a281aef94d643fda9cdb7819a9ddb86
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pc1                      C=2  seed2] roc_auc=0.8850 acc=0.942 min-recall=0.2308 (0.52s)
+[tracking] MLflow run 'released--pc1--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=7bec8e793a8b4678883385d62d6dce39)
+🏃 View run released--pc1--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/7bec8e793a8b4678883385d62d6dce39
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [bank-marketing           C=2  seed0] roc_auc=0.9187 acc=0.904 min-recall=0.4103 (0.63s)
+[tracking] MLflow run 'released--bank-marketing--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=5c51531662d542ee86158469378666c1)
+🏃 View run released--bank-marketing--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/5c51531662d542ee86158469378666c1
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [bank-marketing           C=2  seed1] roc_auc=0.9213 acc=0.910 min-recall=0.4444 (0.65s)
+[tracking] MLflow run 'released--bank-marketing--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a19227f8e2a0487d930e577fa1d669ac)
+🏃 View run released--bank-marketing--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/a19227f8e2a0487d930e577fa1d669ac
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [bank-marketing           C=2  seed2] roc_auc=0.9174 acc=0.895 min-recall=0.4017 (0.63s)
+[tracking] MLflow run 'released--bank-marketing--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=fec2b926488a4fa8b56e84e3c5156b6a)
+🏃 View run released--bank-marketing--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/fec2b926488a4fa8b56e84e3c5156b6a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [blood-transfusion-service-center C=2  seed0] roc_auc=0.7405 acc=0.786 min-recall=0.2697 (0.28s)
+[tracking] MLflow run 'released--blood-transfusion-service-center--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=547cf9c421b14259b646bf1e7b232f3e)
+🏃 View run released--blood-transfusion-service-center--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/547cf9c421b14259b646bf1e7b232f3e
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [blood-transfusion-service-center C=2  seed1] roc_auc=0.7371 acc=0.797 min-recall=0.3258 (0.28s)
+[tracking] MLflow run 'released--blood-transfusion-service-center--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=9073c41e9bac4239a34ea4da5ff3fc0f)
+🏃 View run released--blood-transfusion-service-center--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/9073c41e9bac4239a34ea4da5ff3fc0f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [blood-transfusion-service-center C=2  seed2] roc_auc=0.7685 acc=0.802 min-recall=0.3146 (0.29s)
+[tracking] MLflow run 'released--blood-transfusion-service-center--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=4bde51253fc5430a9281f0a17eeb6b85)
+🏃 View run released--blood-transfusion-service-center--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/4bde51253fc5430a9281f0a17eeb6b85
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [phoneme                  C=2  seed0] roc_auc=0.9289 acc=0.868 min-recall=0.7304 (0.47s)
+[tracking] MLflow run 'released--phoneme--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=5a56bc49a4cb4631acbbac19c0c22b5e)
+🏃 View run released--phoneme--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/5a56bc49a4cb4631acbbac19c0c22b5e
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [phoneme                  C=2  seed1] roc_auc=0.9521 acc=0.873 min-recall=0.7211 (0.47s)
+[tracking] MLflow run 'released--phoneme--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c7df0236ee084fd1a4253364dd393a61)
+🏃 View run released--phoneme--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/c7df0236ee084fd1a4253364dd393a61
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [phoneme                  C=2  seed2] roc_auc=0.9509 acc=0.896 min-recall=0.802 (0.54s)
+[tracking] MLflow run 'released--phoneme--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=22ffac0438b449e7810d846e6d4fce07)
+🏃 View run released--phoneme--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/22ffac0438b449e7810d846e6d4fce07
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [qsar-biodeg              C=2  seed0] roc_auc=0.9285 acc=0.866 min-recall=0.7584 (0.68s)
+[tracking] MLflow run 'released--qsar-biodeg--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=976c1978ac3347d6b23356dfaba2f07a)
+🏃 View run released--qsar-biodeg--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/976c1978ac3347d6b23356dfaba2f07a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [qsar-biodeg              C=2  seed1] roc_auc=0.9346 acc=0.879 min-recall=0.7809 (0.69s)
+[tracking] MLflow run 'released--qsar-biodeg--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=cf7d184e902b4cb2a95f8390f051265d)
+🏃 View run released--qsar-biodeg--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/cf7d184e902b4cb2a95f8390f051265d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [qsar-biodeg              C=2  seed2] roc_auc=0.9220 acc=0.864 min-recall=0.736 (0.70s)
+[tracking] MLflow run 'released--qsar-biodeg--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=68edeb49ef934a3eb272f08b25a83776)
+🏃 View run released--qsar-biodeg--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/68edeb49ef934a3eb272f08b25a83776
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wdbc                     C=2  seed0] roc_auc=0.9954 acc=0.975 min-recall=0.9528 (0.44s)
+[tracking] MLflow run 'released--wdbc--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=bf2a81328a6f42bab182bbf0291d7b1b)
+🏃 View run released--wdbc--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/bf2a81328a6f42bab182bbf0291d7b1b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wdbc                     C=2  seed1] roc_auc=0.9956 acc=0.975 min-recall=0.9717 (0.44s)
+[tracking] MLflow run 'released--wdbc--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=67b3a3f1cd04474fa5adb6c6a321d2ca)
+🏃 View run released--wdbc--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/67b3a3f1cd04474fa5adb6c6a321d2ca
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wdbc                     C=2  seed2] roc_auc=0.9951 acc=0.965 min-recall=0.9528 (0.43s)
+[tracking] MLflow run 'released--wdbc--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e62add9acb6342e0a657c75067e711d5)
+🏃 View run released--wdbc--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/e62add9acb6342e0a657c75067e711d5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [adult                    C=2  seed0] roc_auc=0.9023 acc=0.853 min-recall=0.5858 (0.61s)
+[tracking] MLflow run 'released--adult--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=5794e10cc80e4735b1ccab9926547cda)
+🏃 View run released--adult--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/5794e10cc80e4735b1ccab9926547cda
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [adult                    C=2  seed1] roc_auc=0.9102 acc=0.854 min-recall=0.6375 (0.61s)
+[tracking] MLflow run 'released--adult--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=5e95701c6e6d40a583e574e390c037aa)
+🏃 View run released--adult--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/5e95701c6e6d40a583e574e390c037aa
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [adult                    C=2  seed2] roc_auc=0.8929 acc=0.840 min-recall=0.5523 (0.61s)
+[tracking] MLflow run 'released--adult--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=1ae6aff3b7fd4cce8345aa19d9d2af54)
+🏃 View run released--adult--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/1ae6aff3b7fd4cce8345aa19d9d2af54
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [churn                    C=2  seed0] roc_auc=0.8826 acc=0.937 min-recall=0.5957 (0.66s)
+[tracking] MLflow run 'released--churn--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=ba30c65367ab4816ad0cb745506a38e5)
+🏃 View run released--churn--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/ba30c65367ab4816ad0cb745506a38e5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [churn                    C=2  seed1] roc_auc=0.8878 acc=0.938 min-recall=0.669 (0.66s)
+[tracking] MLflow run 'released--churn--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=d862dd52cba54dfd847ab71edfac4de6)
+🏃 View run released--churn--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/d862dd52cba54dfd847ab71edfac4de6
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [churn                    C=2  seed2] roc_auc=0.8964 acc=0.938 min-recall=0.7163 (0.66s)
+[tracking] MLflow run 'released--churn--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=6afb3c80030840d4924fea9918a7d523)
+🏃 View run released--churn--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/6afb3c80030840d4924fea9918a7d523
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wilt                     C=2  seed0] roc_auc=0.9977 acc=0.985 min-recall=0.9074 (0.46s)
+[tracking] MLflow run 'released--wilt--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3677626564b04f5091aedfc274b070e7)
+🏃 View run released--wilt--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/3677626564b04f5091aedfc274b070e7
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wilt                     C=2  seed1] roc_auc=0.9962 acc=0.989 min-recall=0.8704 (0.46s)
+[tracking] MLflow run 'released--wilt--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=30368e7ea26e454f88dcaaf1d1895f14)
+🏃 View run released--wilt--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/30368e7ea26e454f88dcaaf1d1895f14
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wilt                     C=2  seed2] roc_auc=0.9978 acc=0.987 min-recall=0.8704 (0.53s)
+[tracking] MLflow run 'released--wilt--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=4bcbd229cf2a42719ae389cff874b1e2)
+🏃 View run released--wilt--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/4bcbd229cf2a42719ae389cff874b1e2
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [climate-model-simulation-crashes C=2  seed0] roc_auc=0.9622 acc=0.956 min-recall=0.7391 (0.34s)
+[tracking] MLflow run 'released--climate-model-simulation-crashes--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=1622f2820dd7453198c7c58b3dddef03)
+🏃 View run released--climate-model-simulation-crashes--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/1622f2820dd7453198c7c58b3dddef03
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [climate-model-simulation-crashes C=2  seed1] roc_auc=0.9819 acc=0.948 min-recall=0.6957 (0.34s)
+[tracking] MLflow run 'released--climate-model-simulation-crashes--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=2b113dfb1de64b61a22371a56c863e02)
+🏃 View run released--climate-model-simulation-crashes--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/2b113dfb1de64b61a22371a56c863e02
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [climate-model-simulation-crashes C=2  seed2] roc_auc=0.9349 acc=0.937 min-recall=0.6522 (0.36s)
+[tracking] MLflow run 'released--climate-model-simulation-crashes--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c56a4695ff5c4c74847b9a5722f17ddc)
+🏃 View run released--climate-model-simulation-crashes--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/c56a4695ff5c4c74847b9a5722f17ddc
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [balance-scale            C=3  seed0] balanced_accuracy=0.9548 acc=0.968 min-recall=0.92 (0.26s)
+[tracking] MLflow run 'released--balance-scale--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=6c7dbf378341444887cd7f8bd781729d)
+🏃 View run released--balance-scale--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/6c7dbf378341444887cd7f8bd781729d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [balance-scale            C=3  seed1] balanced_accuracy=0.9594 acc=0.974 min-recall=0.92 (0.26s)
+[tracking] MLflow run 'released--balance-scale--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=70a7a2cae8fd453e9df1824aae515638)
+🏃 View run released--balance-scale--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/70a7a2cae8fd453e9df1824aae515638
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [balance-scale            C=3  seed2] balanced_accuracy=0.9838 acc=0.978 min-recall=0.9653 (0.27s)
+[tracking] MLflow run 'released--balance-scale--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=0bf3b5a3346a42498629d498bab1b02b)
+🏃 View run released--balance-scale--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/0bf3b5a3346a42498629d498bab1b02b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [cmc                      C=3  seed0] balanced_accuracy=0.5231 acc=0.555 min-recall=0.3253 (0.45s)
+[tracking] MLflow run 'released--cmc--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=2e9ee22ac4df4f269301a06a458cb9e4)
+🏃 View run released--cmc--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/2e9ee22ac4df4f269301a06a458cb9e4
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [cmc                      C=3  seed1] balanced_accuracy=0.5285 acc=0.550 min-recall=0.4036 (0.45s)
+[tracking] MLflow run 'released--cmc--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3920725e0b774e6d9be191f00a17dbd3)
+🏃 View run released--cmc--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/3920725e0b774e6d9be191f00a17dbd3
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [cmc                      C=3  seed2] balanced_accuracy=0.5005 acc=0.524 min-recall=0.3675 (0.45s)
+[tracking] MLflow run 'released--cmc--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=64bc0e76ef724a28b1ec75bb6c2b4d06)
+🏃 View run released--cmc--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/64bc0e76ef724a28b1ec75bb6c2b4d06
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [splice                   C=3  seed0] balanced_accuracy=0.9601 acc=0.961 min-recall=0.95 (0.92s)
+[tracking] MLflow run 'released--splice--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=9f3337dfbbeb4d8f9064814e42c9b793)
+🏃 View run released--splice--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/9f3337dfbbeb4d8f9064814e42c9b793
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [splice                   C=3  seed1] balanced_accuracy=0.9585 acc=0.962 min-recall=0.9502 (0.85s)
+[tracking] MLflow run 'released--splice--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=1052b78e463b488e806e58080198fc47)
+🏃 View run released--splice--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/1052b78e463b488e806e58080198fc47
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [splice                   C=3  seed2] balanced_accuracy=0.9613 acc=0.963 min-recall=0.95 (0.83s)
+[tracking] MLflow run 'released--splice--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=d631328eff634ba89064ccb265b14d8d)
+🏃 View run released--splice--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/d631328eff634ba89064ccb265b14d8d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [connect-4                C=3  seed0] balanced_accuracy=0.4969 acc=0.743 min-recall=0.0 (0.94s)
+[tracking] MLflow run 'released--connect-4--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=61f6003352b846a8b19562717c870ab5)
+🏃 View run released--connect-4--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/61f6003352b846a8b19562717c870ab5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [connect-4                C=3  seed1] balanced_accuracy=0.4874 acc=0.742 min-recall=0.0 (0.92s)
+[tracking] MLflow run 'released--connect-4--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=f4e74532783b4571aa8c1154a7641ce3)
+🏃 View run released--connect-4--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/f4e74532783b4571aa8c1154a7641ce3
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [connect-4                C=3  seed2] balanced_accuracy=0.4982 acc=0.759 min-recall=0.0 (1.02s)
+[tracking] MLflow run 'released--connect-4--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3f60fd42b4ae440fa312e576a9695d0c)
+🏃 View run released--connect-4--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/3f60fd42b4ae440fa312e576a9695d0c
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vehicle                  C=4  seed0] balanced_accuracy=0.8838 acc=0.882 min-recall=0.7523 (0.44s)
+[tracking] MLflow run 'released--vehicle--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=7ff9861356d945b583c0b42ca370b8d5)
+🏃 View run released--vehicle--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/7ff9861356d945b583c0b42ca370b8d5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vehicle                  C=4  seed1] balanced_accuracy=0.8782 acc=0.877 min-recall=0.7736 (0.41s)
+[tracking] MLflow run 'released--vehicle--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=0de792dc517b4faf83851481bc385d5b)
+🏃 View run released--vehicle--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/0de792dc517b4faf83851481bc385d5b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vehicle                  C=4  seed2] balanced_accuracy=0.8489 acc=0.846 min-recall=0.6697 (0.41s)
+[tracking] MLflow run 'released--vehicle--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=b812b5896bdc4b5bbc5722c8ff405edd)
+🏃 View run released--vehicle--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/b812b5896bdc4b5bbc5722c8ff405edd
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wall-robot-navigation    C=4  seed0] balanced_accuracy=0.9789 acc=0.986 min-recall=0.9667 (0.73s)
+[tracking] MLflow run 'released--wall-robot-navigation--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=956c767e333f438498fe81a9bd5a141b)
+🏃 View run released--wall-robot-navigation--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/956c767e333f438498fe81a9bd5a141b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wall-robot-navigation    C=4  seed1] balanced_accuracy=0.9519 acc=0.975 min-recall=0.9 (0.74s)
+[tracking] MLflow run 'released--wall-robot-navigation--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=6008409a0eeb48629723e25352545dcc)
+🏃 View run released--wall-robot-navigation--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/6008409a0eeb48629723e25352545dcc
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wall-robot-navigation    C=4  seed2] balanced_accuracy=0.9546 acc=0.973 min-recall=0.9 (0.75s)
+[tracking] MLflow run 'released--wall-robot-navigation--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=37ec6a7dc3d54d80846908f39c25fb1b)
+🏃 View run released--wall-robot-navigation--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/37ec6a7dc3d54d80846908f39c25fb1b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [car                      C=4  seed0] balanced_accuracy=0.9679 acc=0.980 min-recall=0.9375 (0.44s)
+[tracking] MLflow run 'released--car--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a186c44c3e22483ab8c3833fba89c802)
+🏃 View run released--car--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/a186c44c3e22483ab8c3833fba89c802
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [car                      C=4  seed1] balanced_accuracy=0.9523 acc=0.986 min-recall=0.8529 (0.44s)
+[tracking] MLflow run 'released--car--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=10d0a2356f144382a2334e3b5b9e25e5)
+🏃 View run released--car--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/10d0a2356f144382a2334e3b5b9e25e5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [car                      C=4  seed2] balanced_accuracy=0.9588 acc=0.977 min-recall=0.9143 (0.45s)
+[tracking] MLflow run 'released--car--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c3e9ceed20c54e0ebbdf4f3556c772a0)
+🏃 View run released--car--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/c3e9ceed20c54e0ebbdf4f3556c772a0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [eucalyptus               C=5  seed0] balanced_accuracy=0.6887 acc=0.715 min-recall=0.5472 (0.40s)
+[tracking] MLflow run 'released--eucalyptus--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=65f724d59ae0421985900322a44610c0)
+🏃 View run released--eucalyptus--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/65f724d59ae0421985900322a44610c0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [eucalyptus               C=5  seed1] balanced_accuracy=0.6477 acc=0.682 min-recall=0.4808 (0.47s)
+[tracking] MLflow run 'released--eucalyptus--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=5d510b41ed754dc388fca3fba23b0a2b)
+🏃 View run released--eucalyptus--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/5d510b41ed754dc388fca3fba23b0a2b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [eucalyptus               C=5  seed2] balanced_accuracy=0.6741 acc=0.704 min-recall=0.566 (0.40s)
+[tracking] MLflow run 'released--eucalyptus--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=feaed05b010d469b8e375fc27b6eee55)
+🏃 View run released--eucalyptus--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/feaed05b010d469b8e375fc27b6eee55
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [satimage                 C=6  seed0] balanced_accuracy=0.8866 acc=0.911 min-recall=0.5876 (0.85s)
+[tracking] MLflow run 'released--satimage--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=45c8e73fa2a14723ae5f832d29408d3e)
+🏃 View run released--satimage--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/45c8e73fa2a14723ae5f832d29408d3e
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [satimage                 C=6  seed1] balanced_accuracy=0.8835 acc=0.906 min-recall=0.6082 (0.92s)
+[tracking] MLflow run 'released--satimage--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=2bd4e33cb59343cca59c42b9d6b6f95f)
+🏃 View run released--satimage--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/2bd4e33cb59343cca59c42b9d6b6f95f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [satimage                 C=6  seed2] balanced_accuracy=0.8882 acc=0.915 min-recall=0.5979 (0.86s)
+[tracking] MLflow run 'released--satimage--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=19550c17017f4cee8a128298bf958e26)
+🏃 View run released--satimage--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/19550c17017f4cee8a128298bf958e26
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [analcatdata_dmft         C=6  seed0] balanced_accuracy=0.2243 acc=0.216 min-recall=0.0385 (0.29s)
+[tracking] MLflow run 'released--analcatdata_dmft--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=f05f36cf4da541a69c7ee96dc75132bd)
+🏃 View run released--analcatdata_dmft--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/f05f36cf4da541a69c7ee96dc75132bd
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [analcatdata_dmft         C=6  seed1] balanced_accuracy=0.2153 acc=0.206 min-recall=0.0128 (0.30s)
+[tracking] MLflow run 'released--analcatdata_dmft--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=7d96f40e9f7e40cc99d8edd019b0e417)
+🏃 View run released--analcatdata_dmft--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/7d96f40e9f7e40cc99d8edd019b0e417
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [analcatdata_dmft         C=6  seed2] balanced_accuracy=0.2317 acc=0.226 min-recall=0.1026 (0.30s)
+[tracking] MLflow run 'released--analcatdata_dmft--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a1e6a7c674314b32b907f3719b030a2f)
+🏃 View run released--analcatdata_dmft--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/a1e6a7c674314b32b907f3719b030a2f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [steel-plates-fault       C=7  seed0] balanced_accuracy=0.8440 acc=0.815 min-recall=0.6076 (0.73s)
+[tracking] MLflow run 'released--steel-plates-fault--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a463a0acb41246009f3047d03a14fcf8)
+🏃 View run released--steel-plates-fault--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/a463a0acb41246009f3047d03a14fcf8
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [steel-plates-fault       C=7  seed1] balanced_accuracy=0.8374 acc=0.811 min-recall=0.557 (0.73s)
+[tracking] MLflow run 'released--steel-plates-fault--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e9d225b425ec43c197efcd5b74e3c744)
+🏃 View run released--steel-plates-fault--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/e9d225b425ec43c197efcd5b74e3c744
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [steel-plates-fault       C=7  seed2] balanced_accuracy=0.8277 acc=0.804 min-recall=0.6329 (0.73s)
+[tracking] MLflow run 'released--steel-plates-fault--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=001603ca42e943cea4d0e23dcc351883)
+🏃 View run released--steel-plates-fault--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/001603ca42e943cea4d0e23dcc351883
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [segment                  C=7  seed0] balanced_accuracy=0.9710 acc=0.971 min-recall=0.9091 (0.64s)
+[tracking] MLflow run 'released--segment--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=ffd9b27dbe814521ace92237036bcb9f)
+🏃 View run released--segment--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/ffd9b27dbe814521ace92237036bcb9f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [segment                  C=7  seed1] balanced_accuracy=0.9760 acc=0.976 min-recall=0.9301 (0.65s)
+[tracking] MLflow run 'released--segment--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=8064c720ad2540ada2a4a5fb877e35b9)
+🏃 View run released--segment--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/8064c720ad2540ada2a4a5fb877e35b9
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [segment                  C=7  seed2] balanced_accuracy=0.9820 acc=0.982 min-recall=0.951 (0.65s)
+[tracking] MLflow run 'released--segment--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=71c027c9ce4448fd8cf713d9b0f675d7)
+🏃 View run released--segment--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/71c027c9ce4448fd8cf713d9b0f675d7
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [MiceProtein              C=8  seed0] balanced_accuracy=0.9982 acc=0.998 min-recall=0.9853 (0.76s)
+[tracking] MLflow run 'released--MiceProtein--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=652364519c734a508f68b8cea039da89)
+🏃 View run released--MiceProtein--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/652364519c734a508f68b8cea039da89
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [MiceProtein              C=8  seed1] balanced_accuracy=0.9983 acc=0.998 min-recall=0.9867 (0.76s)
+[tracking] MLflow run 'released--MiceProtein--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=d2c1658b17bb4389ae767dc63672ec11)
+🏃 View run released--MiceProtein--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/d2c1658b17bb4389ae767dc63672ec11
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [MiceProtein              C=8  seed2] balanced_accuracy=1.0000 acc=1.000 min-recall=1.0 (0.76s)
+[tracking] MLflow run 'released--MiceProtein--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=addd9dcc613f4ca99558936355841e45)
+🏃 View run released--MiceProtein--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/addd9dcc613f4ca99558936355841e45
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [optdigits                C=10 seed0] balanced_accuracy=0.9899 acc=0.990 min-recall=0.9694 (0.85s)
+[tracking] MLflow run 'released--optdigits--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=9caa4acc682840ce918c8550a5fb999f)
+🏃 View run released--optdigits--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/9caa4acc682840ce918c8550a5fb999f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [optdigits                C=10 seed1] balanced_accuracy=0.9910 acc=0.991 min-recall=0.9697 (0.93s)
+[tracking] MLflow run 'released--optdigits--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=727021b1642346269532cfdb3b3a9374)
+🏃 View run released--optdigits--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/727021b1642346269532cfdb3b3a9374
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [optdigits                C=10 seed2] balanced_accuracy=0.9890 acc=0.989 min-recall=0.9596 (0.84s)
+[tracking] MLflow run 'released--optdigits--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=6155f226908d40119cb5d444ac47df98)
+🏃 View run released--optdigits--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/6155f226908d40119cb5d444ac47df98
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pendigits                C=10 seed0] balanced_accuracy=0.9950 acc=0.995 min-recall=0.9792 (0.63s)
+[tracking] MLflow run 'released--pendigits--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=ddd8cbaefac04646848c128dffed05a1)
+🏃 View run released--pendigits--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/ddd8cbaefac04646848c128dffed05a1
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pendigits                C=10 seed1] balanced_accuracy=0.9898 acc=0.990 min-recall=0.9583 (0.63s)
+[tracking] MLflow run 'released--pendigits--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=26cf29dc2f544b22b2db0c27fc3acc78)
+🏃 View run released--pendigits--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/26cf29dc2f544b22b2db0c27fc3acc78
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pendigits                C=10 seed2] balanced_accuracy=0.9950 acc=0.995 min-recall=0.9896 (0.63s)
+[tracking] MLflow run 'released--pendigits--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c1131bf321314d379e31f4882f258f56)
+🏃 View run released--pendigits--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/c1131bf321314d379e31f4882f258f56
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [mfeat-fourier            C=10 seed0] balanced_accuracy=0.8960 acc=0.896 min-recall=0.69 (0.99s)
+[tracking] MLflow run 'released--mfeat-fourier--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=90a5cba0c7f44e3f8a56a3ae8b4576d2)
+🏃 View run released--mfeat-fourier--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/90a5cba0c7f44e3f8a56a3ae8b4576d2
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [mfeat-fourier            C=10 seed1] balanced_accuracy=0.8910 acc=0.891 min-recall=0.58 (0.99s)
+[tracking] MLflow run 'released--mfeat-fourier--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=b0861cac0a8146f988fb8367b697d1f6)
+🏃 View run released--mfeat-fourier--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/b0861cac0a8146f988fb8367b697d1f6
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [mfeat-fourier            C=10 seed2] balanced_accuracy=0.8890 acc=0.889 min-recall=0.65 (0.99s)
+[tracking] MLflow run 'released--mfeat-fourier--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=fc22688ebbc2437090b4bf92f39a6f5f)
+🏃 View run released--mfeat-fourier--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/fc22688ebbc2437090b4bf92f39a6f5f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vowel                    C=11 seed0] balanced_accuracy=0.9737 acc=0.974 min-recall=0.8667 (0.63s)
+[tracking] MLflow run 'released--vowel--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=f519d216da3a4e65916bf2eac1029cd0)
+🏃 View run released--vowel--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/f519d216da3a4e65916bf2eac1029cd0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vowel                    C=11 seed1] balanced_accuracy=0.9535 acc=0.954 min-recall=0.7778 (0.62s)
+[tracking] MLflow run 'released--vowel--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3c56f72b9a6c4dfdb3feb765892e5eef)
+🏃 View run released--vowel--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/3c56f72b9a6c4dfdb3feb765892e5eef
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vowel                    C=11 seed2] balanced_accuracy=0.9960 acc=0.996 min-recall=0.9778 (0.60s)
+[tracking] MLflow run 'released--vowel--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=b284cf53ae4c4c108c8a8a2494ffd065)
+🏃 View run released--vowel--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/b284cf53ae4c4c108c8a8a2494ffd065
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [texture                  C=11 seed0] balanced_accuracy=1.0000 acc=1.000 min-recall=1.0 (1.34s)
+[tracking] MLflow run 'released--texture--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=0dafaee82d5644019d9efb48214e10f9)
+🏃 View run released--texture--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/0dafaee82d5644019d9efb48214e10f9
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [texture                  C=11 seed1] balanced_accuracy=0.9990 acc=0.999 min-recall=0.9889 (1.37s)
+[tracking] MLflow run 'released--texture--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=b8969057c17c4723b33ed9feac1cf96f)
+🏃 View run released--texture--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/b8969057c17c4723b33ed9feac1cf96f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [texture                  C=11 seed2] balanced_accuracy=0.9990 acc=0.999 min-recall=0.989 (1.37s)
+[tracking] MLflow run 'released--texture--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=293f3dfc1bea460d965417a377f13b3a)
+🏃 View run released--texture--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/293f3dfc1bea460d965417a377f13b3a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [letter                   C=26 seed0] balanced_accuracy=0.9049 acc=0.905 min-recall=0.8158 (1.11s)
+[tracking] MLflow run 'released--letter--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=7eabebd2135d44d4b9091fde74626e49)
+🏃 View run released--letter--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/7eabebd2135d44d4b9091fde74626e49
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [letter                   C=26 seed1] balanced_accuracy=0.8871 acc=0.887 min-recall=0.7632 (1.06s)
+[tracking] MLflow run 'released--letter--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=1ff40452e5b144ba88d7e65b8a77509d)
+🏃 View run released--letter--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/1ff40452e5b144ba88d7e65b8a77509d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [letter                   C=26 seed2] balanced_accuracy=0.8842 acc=0.884 min-recall=0.7 (1.05s)
+[tracking] MLflow run 'released--letter--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=fe2fd9fe253a44d0a341afdfcd64a369)
+🏃 View run released--letter--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/fe2fd9fe253a44d0a341afdfcd64a369
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+
+##### MODEL: step-3000 #####
+  [kr-vs-kp                 C=2  seed0] roc_auc=0.9453 acc=0.869 min-recall=0.8257 (0.31s)
+[tracking] MLflow run 'step-3000--kr-vs-kp--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=cecb5927c159458db5b3d76e4b151262)
+🏃 View run step-3000--kr-vs-kp--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/cecb5927c159458db5b3d76e4b151262
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kr-vs-kp                 C=2  seed1] roc_auc=0.9481 acc=0.872 min-recall=0.8682 (0.31s)
+[tracking] MLflow run 'step-3000--kr-vs-kp--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=5a901cbb801642e8b257cabde68db9f0)
+🏃 View run step-3000--kr-vs-kp--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/5a901cbb801642e8b257cabde68db9f0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kr-vs-kp                 C=2  seed2] roc_auc=0.9195 acc=0.825 min-recall=0.8238 (0.31s)
+[tracking] MLflow run 'step-3000--kr-vs-kp--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=7bcadc5d80bc465390c7bca286e71282)
+🏃 View run step-3000--kr-vs-kp--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/7bcadc5d80bc465390c7bca286e71282
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [credit-g                 C=2  seed0] roc_auc=0.7493 acc=0.710 min-recall=0.4667 (0.15s)
+[tracking] MLflow run 'step-3000--credit-g--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=abd7fb63f62340fc8065b33d7ec8e6b7)
+🏃 View run step-3000--credit-g--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/abd7fb63f62340fc8065b33d7ec8e6b7
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [credit-g                 C=2  seed1] roc_auc=0.7460 acc=0.708 min-recall=0.3867 (0.15s)
+[tracking] MLflow run 'step-3000--credit-g--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=1cfd963452a34515948420adce736e9d)
+🏃 View run step-3000--credit-g--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/1cfd963452a34515948420adce736e9d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [credit-g                 C=2  seed2] roc_auc=0.7439 acc=0.712 min-recall=0.4933 (0.15s)
+[tracking] MLflow run 'step-3000--credit-g--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=450f6b0f722b42a9b24afd46f3daa9b5)
+🏃 View run step-3000--credit-g--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/450f6b0f722b42a9b24afd46f3daa9b5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [diabetes                 C=2  seed0] roc_auc=0.8436 acc=0.768 min-recall=0.6269 (0.10s)
+[tracking] MLflow run 'step-3000--diabetes--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=bad19b8e42444a49a1765944f794c28d)
+🏃 View run step-3000--diabetes--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/bad19b8e42444a49a1765944f794c28d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [diabetes                 C=2  seed1] roc_auc=0.7991 acc=0.708 min-recall=0.6866 (0.10s)
+[tracking] MLflow run 'step-3000--diabetes--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a91fd90e0a424c6c877038b5134adb4c)
+🏃 View run step-3000--diabetes--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/a91fd90e0a424c6c877038b5134adb4c
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [diabetes                 C=2  seed2] roc_auc=0.8523 acc=0.784 min-recall=0.6119 (0.10s)
+[tracking] MLflow run 'step-3000--diabetes--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c48cf9745b60421cb3d6b413e8117195)
+🏃 View run step-3000--diabetes--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/c48cf9745b60421cb3d6b413e8117195
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [spambase                 C=2  seed0] roc_auc=0.9694 acc=0.922 min-recall=0.9162 (0.42s)
+[tracking] MLflow run 'step-3000--spambase--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e18ed7abffe346b4834690bd77701484)
+🏃 View run step-3000--spambase--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/e18ed7abffe346b4834690bd77701484
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [spambase                 C=2  seed1] roc_auc=0.9647 acc=0.912 min-recall=0.8883 (0.43s)
+[tracking] MLflow run 'step-3000--spambase--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=b1cfa7210d6b462b82a27f1821d08ec1)
+🏃 View run step-3000--spambase--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/b1cfa7210d6b462b82a27f1821d08ec1
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [spambase                 C=2  seed2] roc_auc=0.9686 acc=0.920 min-recall=0.8706 (0.43s)
+[tracking] MLflow run 'step-3000--spambase--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=1a9e1f250afa4366ae91fa1010a5dbcd)
+🏃 View run step-3000--spambase--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/1a9e1f250afa4366ae91fa1010a5dbcd
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [electricity              C=2  seed0] roc_auc=0.7738 acc=0.736 min-recall=0.6557 (0.13s)
+[tracking] MLflow run 'step-3000--electricity--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=6545dd080c8546d8810a3caa1848bb1a)
+🏃 View run step-3000--electricity--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/6545dd080c8546d8810a3caa1848bb1a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [electricity              C=2  seed1] roc_auc=0.7791 acc=0.733 min-recall=0.6729 (0.13s)
+[tracking] MLflow run 'step-3000--electricity--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e3a56bd6da5341c0b4e195bd1279e926)
+🏃 View run step-3000--electricity--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/e3a56bd6da5341c0b4e195bd1279e926
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [electricity              C=2  seed2] roc_auc=0.7915 acc=0.768 min-recall=0.6722 (0.15s)
+[tracking] MLflow run 'step-3000--electricity--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e5f611c83a974a2585bf63efd9f6363a)
+🏃 View run step-3000--electricity--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/e5f611c83a974a2585bf63efd9f6363a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [jm1                      C=2  seed0] roc_auc=0.7383 acc=0.807 min-recall=0.1088 (0.22s)
+[tracking] MLflow run 'step-3000--jm1--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=9bd9f152d82841979b4cd11487ff5dfd)
+🏃 View run step-3000--jm1--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/9bd9f152d82841979b4cd11487ff5dfd
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [jm1                      C=2  seed1] roc_auc=0.7224 acc=0.799 min-recall=0.201 (0.23s)
+[tracking] MLflow run 'step-3000--jm1--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=403b0942caf04a51838fc63cc21e81a6)
+🏃 View run step-3000--jm1--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/403b0942caf04a51838fc63cc21e81a6
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [jm1                      C=2  seed2] roc_auc=0.7046 acc=0.798 min-recall=0.1606 (0.23s)
+[tracking] MLflow run 'step-3000--jm1--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=82480a24d5ab433e8cc644437b12fcf8)
+🏃 View run step-3000--jm1--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/82480a24d5ab433e8cc644437b12fcf8
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kc1                      C=2  seed0] roc_auc=0.7934 acc=0.840 min-recall=0.2273 (0.22s)
+[tracking] MLflow run 'step-3000--kc1--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=608962dada114846ad00230233178fa2)
+🏃 View run step-3000--kc1--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/608962dada114846ad00230233178fa2
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kc1                      C=2  seed1] roc_auc=0.7725 acc=0.830 min-recall=0.271 (0.23s)
+[tracking] MLflow run 'step-3000--kc1--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c3d21c31d6144207b3a07976dfb05cd3)
+🏃 View run step-3000--kc1--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/c3d21c31d6144207b3a07976dfb05cd3
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [kc1                      C=2  seed2] roc_auc=0.7995 acc=0.833 min-recall=0.2727 (0.23s)
+[tracking] MLflow run 'step-3000--kc1--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3d9684f889ba409ebcc302cf5f86a328)
+🏃 View run step-3000--kc1--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/3d9684f889ba409ebcc302cf5f86a328
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pc1                      C=2  seed0] roc_auc=0.7568 acc=0.930 min-recall=0.0 (0.18s)
+[tracking] MLflow run 'step-3000--pc1--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=9f9d2beb24f0427fb0fe89da215d72f6)
+🏃 View run step-3000--pc1--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/9f9d2beb24f0427fb0fe89da215d72f6
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pc1                      C=2  seed1] roc_auc=0.7659 acc=0.930 min-recall=0.0 (0.18s)
+[tracking] MLflow run 'step-3000--pc1--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=efffd3d67d574d608db7ecda1fe0b010)
+🏃 View run step-3000--pc1--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/efffd3d67d574d608db7ecda1fe0b010
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pc1                      C=2  seed2] roc_auc=0.7118 acc=0.930 min-recall=0.0 (0.18s)
+[tracking] MLflow run 'step-3000--pc1--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=9f967f83d1cb4185b279e193541a7d48)
+🏃 View run step-3000--pc1--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/9f967f83d1cb4185b279e193541a7d48
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [bank-marketing           C=2  seed0] roc_auc=0.8395 acc=0.884 min-recall=0.2821 (0.19s)
+[tracking] MLflow run 'step-3000--bank-marketing--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=80058ba5d80e4172ad33c6626f22a4aa)
+🏃 View run step-3000--bank-marketing--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/80058ba5d80e4172ad33c6626f22a4aa
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [bank-marketing           C=2  seed1] roc_auc=0.8774 acc=0.892 min-recall=0.2821 (0.19s)
+[tracking] MLflow run 'step-3000--bank-marketing--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e1c242fe0e484d599bb030da214beac6)
+🏃 View run step-3000--bank-marketing--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/e1c242fe0e484d599bb030da214beac6
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [bank-marketing           C=2  seed2] roc_auc=0.8273 acc=0.888 min-recall=0.3248 (0.21s)
+[tracking] MLflow run 'step-3000--bank-marketing--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=2956dd623f8e4383b3a35a647b809e28)
+🏃 View run step-3000--bank-marketing--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/2956dd623f8e4383b3a35a647b809e28
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [blood-transfusion-service-center C=2  seed0] roc_auc=0.7102 acc=0.765 min-recall=0.0899 (0.09s)
+[tracking] MLflow run 'step-3000--blood-transfusion-service-center--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=99c38d6d52974bddb3c81629421b738a)
+🏃 View run step-3000--blood-transfusion-service-center--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/99c38d6d52974bddb3c81629421b738a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [blood-transfusion-service-center C=2  seed1] roc_auc=0.7226 acc=0.765 min-recall=0.0112 (0.09s)
+[tracking] MLflow run 'step-3000--blood-transfusion-service-center--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=f7fe090fc54d4be89fc616028fd95ff7)
+🏃 View run step-3000--blood-transfusion-service-center--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/f7fe090fc54d4be89fc616028fd95ff7
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [blood-transfusion-service-center C=2  seed2] roc_auc=0.7508 acc=0.762 min-recall=0.0225 (0.10s)
+[tracking] MLflow run 'step-3000--blood-transfusion-service-center--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=aaed6a619d5d47babce744e14da17197)
+🏃 View run step-3000--blood-transfusion-service-center--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/aaed6a619d5d47babce744e14da17197
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [phoneme                  C=2  seed0] roc_auc=0.8434 acc=0.790 min-recall=0.6382 (0.13s)
+[tracking] MLflow run 'step-3000--phoneme--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=939af834d34c472fb0fbb1e53d6245a7)
+🏃 View run step-3000--phoneme--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/939af834d34c472fb0fbb1e53d6245a7
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [phoneme                  C=2  seed1] roc_auc=0.8589 acc=0.814 min-recall=0.7041 (0.13s)
+[tracking] MLflow run 'step-3000--phoneme--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=bbfea7c7cf824a1ba47d8ba7e493a5bb)
+🏃 View run step-3000--phoneme--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/bbfea7c7cf824a1ba47d8ba7e493a5bb
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [phoneme                  C=2  seed2] roc_auc=0.8661 acc=0.795 min-recall=0.6519 (0.12s)
+[tracking] MLflow run 'step-3000--phoneme--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=90d4f12360bc45fea9e218d103c9b2cb)
+🏃 View run step-3000--phoneme--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/90d4f12360bc45fea9e218d103c9b2cb
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [qsar-biodeg              C=2  seed0] roc_auc=0.9032 acc=0.841 min-recall=0.6742 (0.26s)
+[tracking] MLflow run 'step-3000--qsar-biodeg--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=cf9479b8a0a346c2a2c1bb7dab82661b)
+🏃 View run step-3000--qsar-biodeg--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/cf9479b8a0a346c2a2c1bb7dab82661b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [qsar-biodeg              C=2  seed1] roc_auc=0.8934 acc=0.837 min-recall=0.7022 (0.27s)
+[tracking] MLflow run 'step-3000--qsar-biodeg--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=534785866cca448c833bc5950771a514)
+🏃 View run step-3000--qsar-biodeg--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/534785866cca448c833bc5950771a514
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [qsar-biodeg              C=2  seed2] roc_auc=0.8776 acc=0.814 min-recall=0.6348 (0.27s)
+[tracking] MLflow run 'step-3000--qsar-biodeg--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=caafc67c20124f28b7fc3c44561ce577)
+🏃 View run step-3000--qsar-biodeg--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/caafc67c20124f28b7fc3c44561ce577
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wdbc                     C=2  seed0] roc_auc=0.9794 acc=0.909 min-recall=0.8883 (0.18s)
+[tracking] MLflow run 'step-3000--wdbc--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=db8d89d9787a485d8b5b7a85b348333a)
+🏃 View run step-3000--wdbc--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/db8d89d9787a485d8b5b7a85b348333a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wdbc                     C=2  seed1] roc_auc=0.9842 acc=0.937 min-recall=0.933 (0.18s)
+[tracking] MLflow run 'step-3000--wdbc--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=88793057a9a444fe80ec439958fc8c8e)
+🏃 View run step-3000--wdbc--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/88793057a9a444fe80ec439958fc8c8e
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wdbc                     C=2  seed2] roc_auc=0.9845 acc=0.937 min-recall=0.9057 (0.18s)
+[tracking] MLflow run 'step-3000--wdbc--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=5f11816ef3834ce6b862e14f1c850623)
+🏃 View run step-3000--wdbc--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/5f11816ef3834ce6b862e14f1c850623
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [adult                    C=2  seed0] roc_auc=0.8744 acc=0.821 min-recall=0.5397 (0.17s)
+[tracking] MLflow run 'step-3000--adult--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a00793e7018d4a9189462c6be70c32f3)
+🏃 View run step-3000--adult--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/a00793e7018d4a9189462c6be70c32f3
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [adult                    C=2  seed1] roc_auc=0.8774 acc=0.827 min-recall=0.5958 (0.17s)
+[tracking] MLflow run 'step-3000--adult--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3be472326f814d5f949d433c295dfc12)
+🏃 View run step-3000--adult--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/3be472326f814d5f949d433c295dfc12
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [adult                    C=2  seed2] roc_auc=0.8362 acc=0.793 min-recall=0.4728 (0.17s)
+[tracking] MLflow run 'step-3000--adult--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=bc8f9cd375db4bbe8247a8746413797e)
+🏃 View run step-3000--adult--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/bc8f9cd375db4bbe8247a8746413797e
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [churn                    C=2  seed0] roc_auc=0.8313 acc=0.874 min-recall=0.3121 (0.27s)
+[tracking] MLflow run 'step-3000--churn--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=51d1056b78f9461aa16be2fc71b39cfd)
+🏃 View run step-3000--churn--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/51d1056b78f9461aa16be2fc71b39cfd
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [churn                    C=2  seed1] roc_auc=0.8104 acc=0.869 min-recall=0.3099 (0.20s)
+[tracking] MLflow run 'step-3000--churn--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=16d5db68cc1f44a2bec1f2b6e4cc662c)
+🏃 View run step-3000--churn--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/16d5db68cc1f44a2bec1f2b6e4cc662c
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [churn                    C=2  seed2] roc_auc=0.8295 acc=0.865 min-recall=0.4468 (0.20s)
+[tracking] MLflow run 'step-3000--churn--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=525f8e7ae0ce4cbbad0a19c6e3a0e017)
+🏃 View run step-3000--churn--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/525f8e7ae0ce4cbbad0a19c6e3a0e017
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wilt                     C=2  seed0] roc_auc=0.9322 acc=0.956 min-recall=0.1852 (0.12s)
+[tracking] MLflow run 'step-3000--wilt--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e8481546314a4f229117ac9a85f4822c)
+🏃 View run step-3000--wilt--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/e8481546314a4f229117ac9a85f4822c
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wilt                     C=2  seed1] roc_auc=0.9399 acc=0.959 min-recall=0.2778 (0.12s)
+[tracking] MLflow run 'step-3000--wilt--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e22085034e894f2cb3cb84420d07f870)
+🏃 View run step-3000--wilt--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/e22085034e894f2cb3cb84420d07f870
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wilt                     C=2  seed2] roc_auc=0.9643 acc=0.960 min-recall=0.3148 (0.12s)
+[tracking] MLflow run 'step-3000--wilt--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e15cd293ea1940e487b07aeeed14f460)
+🏃 View run step-3000--wilt--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/e15cd293ea1940e487b07aeeed14f460
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [climate-model-simulation-crashes C=2  seed0] roc_auc=0.9659 acc=0.952 min-recall=0.7391 (0.11s)
+[tracking] MLflow run 'step-3000--climate-model-simulation-crashes--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=ca3843c5c91c457ba11486d383431d46)
+🏃 View run step-3000--climate-model-simulation-crashes--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/ca3843c5c91c457ba11486d383431d46
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [climate-model-simulation-crashes C=2  seed1] roc_auc=0.9782 acc=0.959 min-recall=0.6957 (0.12s)
+[tracking] MLflow run 'step-3000--climate-model-simulation-crashes--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=f2ba1e4a059641c4bc111d22f4dcd809)
+🏃 View run step-3000--climate-model-simulation-crashes--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/f2ba1e4a059641c4bc111d22f4dcd809
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [climate-model-simulation-crashes C=2  seed2] roc_auc=0.9391 acc=0.933 min-recall=0.6957 (0.11s)
+[tracking] MLflow run 'step-3000--climate-model-simulation-crashes--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=377226f51d1a4140b18340ad285b97d0)
+🏃 View run step-3000--climate-model-simulation-crashes--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/377226f51d1a4140b18340ad285b97d0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [balance-scale            C=3  seed0] balanced_accuracy=0.6481 acc=0.895 min-recall=0.0 (0.08s)
+[tracking] MLflow run 'step-3000--balance-scale--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3efb057897f64df993921cfa6cb08a1f)
+🏃 View run step-3000--balance-scale--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/3efb057897f64df993921cfa6cb08a1f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [balance-scale            C=3  seed1] balanced_accuracy=0.6505 acc=0.898 min-recall=0.0 (0.08s)
+[tracking] MLflow run 'step-3000--balance-scale--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c99d9996849c4e34848806339e576835)
+🏃 View run step-3000--balance-scale--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/c99d9996849c4e34848806339e576835
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [balance-scale            C=3  seed2] balanced_accuracy=0.6481 acc=0.895 min-recall=0.0 (0.09s)
+[tracking] MLflow run 'step-3000--balance-scale--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=378dbd19fa65459fbf30fe1c916eb886)
+🏃 View run step-3000--balance-scale--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/378dbd19fa65459fbf30fe1c916eb886
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [cmc                      C=3  seed0] balanced_accuracy=0.4090 acc=0.459 min-recall=0.0 (0.12s)
+[tracking] MLflow run 'step-3000--cmc--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=0df81be366b4464ba403367f4c9feb32)
+🏃 View run step-3000--cmc--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/0df81be366b4464ba403367f4c9feb32
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [cmc                      C=3  seed1] balanced_accuracy=0.4016 acc=0.456 min-recall=0.0078 (0.13s)
+[tracking] MLflow run 'step-3000--cmc--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=01cda4351c0346748fdb6a128b7ea269)
+🏃 View run step-3000--cmc--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/01cda4351c0346748fdb6a128b7ea269
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [cmc                      C=3  seed2] balanced_accuracy=0.4163 acc=0.464 min-recall=0.0039 (0.13s)
+[tracking] MLflow run 'step-3000--cmc--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=6f0241cf0b65447991c63d1afa5b1331)
+🏃 View run step-3000--cmc--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/6f0241cf0b65447991c63d1afa5b1331
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [splice                   C=3  seed0] balanced_accuracy=0.6418 acc=0.721 min-recall=0.1292 (0.36s)
+[tracking] MLflow run 'step-3000--splice--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e301b40425fc4ca2b8b7547f8830fc46)
+🏃 View run step-3000--splice--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/e301b40425fc4ca2b8b7547f8830fc46
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [splice                   C=3  seed1] balanced_accuracy=0.6391 acc=0.706 min-recall=0.1577 (0.35s)
+[tracking] MLflow run 'step-3000--splice--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=dfa8a2cd00cb4d0abdedb4222d8d2e19)
+🏃 View run step-3000--splice--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/dfa8a2cd00cb4d0abdedb4222d8d2e19
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [splice                   C=3  seed2] balanced_accuracy=0.6029 acc=0.700 min-recall=0.0042 (0.36s)
+[tracking] MLflow run 'step-3000--splice--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=234d707dbe864e9e8a8f961f36fe9100)
+🏃 View run step-3000--splice--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/234d707dbe864e9e8a8f961f36fe9100
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [connect-4                C=3  seed0] balanced_accuracy=0.3567 acc=0.612 min-recall=0.0 (0.34s)
+[tracking] MLflow run 'step-3000--connect-4--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=4a93ea9d65634d678a0314db9f449162)
+🏃 View run step-3000--connect-4--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/4a93ea9d65634d678a0314db9f449162
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [connect-4                C=3  seed1] balanced_accuracy=0.3532 acc=0.668 min-recall=0.0 (0.32s)
+[tracking] MLflow run 'step-3000--connect-4--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=2c5b08e8017542b680df81675cdbc017)
+🏃 View run step-3000--connect-4--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/2c5b08e8017542b680df81675cdbc017
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [connect-4                C=3  seed2] balanced_accuracy=0.3410 acc=0.663 min-recall=0.0 (0.37s)
+[tracking] MLflow run 'step-3000--connect-4--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3a9e2cd333084f3a8a24faf1e7185640)
+🏃 View run step-3000--connect-4--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/3a9e2cd333084f3a8a24faf1e7185640
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vehicle                  C=4  seed0] balanced_accuracy=0.5427 acc=0.544 min-recall=0.3578 (0.14s)
+[tracking] MLflow run 'step-3000--vehicle--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=941dad082c6e4c9db584c5b7cca438db)
+🏃 View run step-3000--vehicle--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/941dad082c6e4c9db584c5b7cca438db
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vehicle                  C=4  seed1] balanced_accuracy=0.5479 acc=0.541 min-recall=0.1468 (0.22s)
+[tracking] MLflow run 'step-3000--vehicle--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=bf4cf7ef9c224ccea155d6131b4c0868)
+🏃 View run step-3000--vehicle--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/bf4cf7ef9c224ccea155d6131b4c0868
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vehicle                  C=4  seed2] balanced_accuracy=0.5348 acc=0.537 min-recall=0.2736 (0.17s)
+[tracking] MLflow run 'step-3000--vehicle--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=469fad251d9345789f3fc92d398b47b5)
+🏃 View run step-3000--vehicle--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/469fad251d9345789f3fc92d398b47b5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wall-robot-navigation    C=4  seed0] balanced_accuracy=0.4316 acc=0.661 min-recall=0.0 (0.24s)
+[tracking] MLflow run 'step-3000--wall-robot-navigation--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=8f62ed05e6e94c7da181401ccee08e9d)
+🏃 View run step-3000--wall-robot-navigation--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/8f62ed05e6e94c7da181401ccee08e9d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wall-robot-navigation    C=4  seed1] balanced_accuracy=0.4766 acc=0.693 min-recall=0.0 (0.25s)
+[tracking] MLflow run 'step-3000--wall-robot-navigation--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3d49ddb35fce4becaaf5eacf209757f2)
+🏃 View run step-3000--wall-robot-navigation--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/3d49ddb35fce4becaaf5eacf209757f2
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [wall-robot-navigation    C=4  seed2] balanced_accuracy=0.4474 acc=0.686 min-recall=0.0 (0.26s)
+[tracking] MLflow run 'step-3000--wall-robot-navigation--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a8cbbe16360e4217abd7512e62db72d0)
+🏃 View run step-3000--wall-robot-navigation--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/a8cbbe16360e4217abd7512e62db72d0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [car                      C=4  seed0] balanced_accuracy=0.3633 acc=0.766 min-recall=0.0 (0.11s)
+[tracking] MLflow run 'step-3000--car--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=b2922ced4b47477daa29817d6ebefb95)
+🏃 View run step-3000--car--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/b2922ced4b47477daa29817d6ebefb95
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [car                      C=4  seed1] balanced_accuracy=0.4052 acc=0.773 min-recall=0.0 (0.11s)
+[tracking] MLflow run 'step-3000--car--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a2e42041b0644c31b77994092f31f466)
+🏃 View run step-3000--car--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/a2e42041b0644c31b77994092f31f466
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [car                      C=4  seed2] balanced_accuracy=0.4173 acc=0.770 min-recall=0.0 (0.11s)
+[tracking] MLflow run 'step-3000--car--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=af0371b2e0694848ad220e0918a49931)
+🏃 View run step-3000--car--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/af0371b2e0694848ad220e0918a49931
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [eucalyptus               C=5  seed0] balanced_accuracy=0.3951 acc=0.399 min-recall=0.0 (0.14s)
+[tracking] MLflow run 'step-3000--eucalyptus--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=1b7a2348c28d4e25b671b84e16c0e001)
+🏃 View run step-3000--eucalyptus--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/1b7a2348c28d4e25b671b84e16c0e001
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [eucalyptus               C=5  seed1] balanced_accuracy=0.3927 acc=0.397 min-recall=0.0192 (0.14s)
+[tracking] MLflow run 'step-3000--eucalyptus--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3febbba13dd541a9bf91e0d02ae63cf1)
+🏃 View run step-3000--eucalyptus--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/3febbba13dd541a9bf91e0d02ae63cf1
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [eucalyptus               C=5  seed2] balanced_accuracy=0.3850 acc=0.399 min-recall=0.0 (0.14s)
+[tracking] MLflow run 'step-3000--eucalyptus--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e3af58893d214fda85f42cfe4e1837ef)
+🏃 View run step-3000--eucalyptus--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/e3af58893d214fda85f42cfe4e1837ef
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [satimage                 C=6  seed0] balanced_accuracy=0.6234 acc=0.738 min-recall=0.0 (0.29s)
+[tracking] MLflow run 'step-3000--satimage--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=ec773e61d6574c58bd35200f361cf35e)
+🏃 View run step-3000--satimage--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/ec773e61d6574c58bd35200f361cf35e
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [satimage                 C=6  seed1] balanced_accuracy=0.6309 acc=0.741 min-recall=0.0103 (0.31s)
+[tracking] MLflow run 'step-3000--satimage--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=b27067d3aac94990a2be305b6d204828)
+🏃 View run step-3000--satimage--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/b27067d3aac94990a2be305b6d204828
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [satimage                 C=6  seed2] balanced_accuracy=0.6226 acc=0.734 min-recall=0.0364 (0.30s)
+[tracking] MLflow run 'step-3000--satimage--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=aa811017065748c08713d28c1e7c35c0)
+🏃 View run step-3000--satimage--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/aa811017065748c08713d28c1e7c35c0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [analcatdata_dmft         C=6  seed0] balanced_accuracy=0.1728 acc=0.165 min-recall=0.0 (0.08s)
+[tracking] MLflow run 'step-3000--analcatdata_dmft--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3f4783b226cb40478af81cf27a68d811)
+🏃 View run step-3000--analcatdata_dmft--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/3f4783b226cb40478af81cf27a68d811
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [analcatdata_dmft         C=6  seed1] balanced_accuracy=0.2026 acc=0.193 min-recall=0.0 (0.10s)
+[tracking] MLflow run 'step-3000--analcatdata_dmft--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=b162dadbe9a94862a61827a76b9041ed)
+🏃 View run step-3000--analcatdata_dmft--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/b162dadbe9a94862a61827a76b9041ed
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [analcatdata_dmft         C=6  seed2] balanced_accuracy=0.1999 acc=0.190 min-recall=0.0 (0.10s)
+[tracking] MLflow run 'step-3000--analcatdata_dmft--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=fddd1917b45b42ff98daa843688ac2ef)
+🏃 View run step-3000--analcatdata_dmft--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/fddd1917b45b42ff98daa843688ac2ef
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [steel-plates-fault       C=7  seed0] balanced_accuracy=0.3066 acc=0.447 min-recall=0.0 (0.24s)
+[tracking] MLflow run 'step-3000--steel-plates-fault--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=9c84cd5cb6d243f4af0e9ebaa052e54a)
+🏃 View run step-3000--steel-plates-fault--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/9c84cd5cb6d243f4af0e9ebaa052e54a
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [steel-plates-fault       C=7  seed1] balanced_accuracy=0.3119 acc=0.439 min-recall=0.0 (0.25s)
+[tracking] MLflow run 'step-3000--steel-plates-fault--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=66d88049e5424faba5e3f769f8dcfa29)
+🏃 View run step-3000--steel-plates-fault--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/66d88049e5424faba5e3f769f8dcfa29
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [steel-plates-fault       C=7  seed2] balanced_accuracy=0.3100 acc=0.450 min-recall=0.0 (0.26s)
+[tracking] MLflow run 'step-3000--steel-plates-fault--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=25770bfbdb9a499bad393460e52ad11d)
+🏃 View run step-3000--steel-plates-fault--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/25770bfbdb9a499bad393460e52ad11d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [segment                  C=7  seed0] balanced_accuracy=0.7493 acc=0.749 min-recall=0.4825 (0.19s)
+[tracking] MLflow run 'step-3000--segment--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=50f42448ec5a47d383c4aaffeb16b912)
+🏃 View run step-3000--segment--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/50f42448ec5a47d383c4aaffeb16b912
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [segment                  C=7  seed1] balanced_accuracy=0.7550 acc=0.755 min-recall=0.4336 (0.20s)
+[tracking] MLflow run 'step-3000--segment--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=1834f49dd9f34dfbb515df6a38f5cbe9)
+🏃 View run step-3000--segment--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/1834f49dd9f34dfbb515df6a38f5cbe9
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [segment                  C=7  seed2] balanced_accuracy=0.7283 acc=0.728 min-recall=0.5035 (0.21s)
+[tracking] MLflow run 'step-3000--segment--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=adf5651c4cea491da150adc512b28fdc)
+🏃 View run step-3000--segment--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/adf5651c4cea491da150adc512b28fdc
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [MiceProtein              C=8  seed0] balanced_accuracy=0.3328 acc=0.343 min-recall=0.0 (0.36s)
+[tracking] MLflow run 'step-3000--MiceProtein--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a62f5cd4e41d48858cd500e0081f744d)
+🏃 View run step-3000--MiceProtein--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/a62f5cd4e41d48858cd500e0081f744d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [MiceProtein              C=8  seed1] balanced_accuracy=0.3770 acc=0.385 min-recall=0.0 (0.37s)
+[tracking] MLflow run 'step-3000--MiceProtein--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=6cda815398cf450694c96cbc6c05bbe5)
+🏃 View run step-3000--MiceProtein--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/6cda815398cf450694c96cbc6c05bbe5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [MiceProtein              C=8  seed2] balanced_accuracy=0.3727 acc=0.381 min-recall=0.0 (0.36s)
+[tracking] MLflow run 'step-3000--MiceProtein--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=dc07285834e4428f834569389fe0f9da)
+🏃 View run step-3000--MiceProtein--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/dc07285834e4428f834569389fe0f9da
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [optdigits                C=10 seed0] balanced_accuracy=0.3170 acc=0.318 min-recall=0.0 (0.39s)
+[tracking] MLflow run 'step-3000--optdigits--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=0fa0b36f2926480e890c08dcdab61979)
+🏃 View run step-3000--optdigits--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/0fa0b36f2926480e890c08dcdab61979
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [optdigits                C=10 seed1] balanced_accuracy=0.3158 acc=0.316 min-recall=0.0 (0.40s)
+[tracking] MLflow run 'step-3000--optdigits--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=270a0e3210f148828cb8861115a28552)
+🏃 View run step-3000--optdigits--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/270a0e3210f148828cb8861115a28552
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [optdigits                C=10 seed2] balanced_accuracy=0.4224 acc=0.421 min-recall=0.0 (0.38s)
+[tracking] MLflow run 'step-3000--optdigits--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3fde0addf5bf4e9b8831166fd0798793)
+🏃 View run step-3000--optdigits--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/3fde0addf5bf4e9b8831166fd0798793
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pendigits                C=10 seed0] balanced_accuracy=0.4558 acc=0.457 min-recall=0.0 (0.19s)
+[tracking] MLflow run 'step-3000--pendigits--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=4a4edba9814a4709a5036bd465ebca59)
+🏃 View run step-3000--pendigits--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/4a4edba9814a4709a5036bd465ebca59
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pendigits                C=10 seed1] balanced_accuracy=0.4592 acc=0.460 min-recall=0.0 (0.20s)
+[tracking] MLflow run 'step-3000--pendigits--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c94039d9f5654d4994e141269a70b62c)
+🏃 View run step-3000--pendigits--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/c94039d9f5654d4994e141269a70b62c
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [pendigits                C=10 seed2] balanced_accuracy=0.4636 acc=0.465 min-recall=0.0 (0.20s)
+[tracking] MLflow run 'step-3000--pendigits--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=4fb5bf8ba8244f7dabd6d49dc522e625)
+🏃 View run step-3000--pendigits--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/4fb5bf8ba8244f7dabd6d49dc522e625
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [mfeat-fourier            C=10 seed0] balanced_accuracy=0.4070 acc=0.407 min-recall=0.0 (0.47s)
+[tracking] MLflow run 'step-3000--mfeat-fourier--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=a81751d412dc4c5f8e2d979854b1e85d)
+🏃 View run step-3000--mfeat-fourier--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/a81751d412dc4c5f8e2d979854b1e85d
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [mfeat-fourier            C=10 seed1] balanced_accuracy=0.3870 acc=0.387 min-recall=0.0 (0.47s)
+[tracking] MLflow run 'step-3000--mfeat-fourier--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=77d8c05a52ce4a50891ae9b1cf311976)
+🏃 View run step-3000--mfeat-fourier--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/77d8c05a52ce4a50891ae9b1cf311976
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [mfeat-fourier            C=10 seed2] balanced_accuracy=0.4080 acc=0.408 min-recall=0.0 (0.46s)
+[tracking] MLflow run 'step-3000--mfeat-fourier--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=84452ab2987b4d6b8ef86546e167bbc2)
+🏃 View run step-3000--mfeat-fourier--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/84452ab2987b4d6b8ef86546e167bbc2
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vowel                    C=11 seed0] balanced_accuracy=0.3475 acc=0.347 min-recall=0.0 (0.22s)
+[tracking] MLflow run 'step-3000--vowel--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=ed51fd5802734746826e00cee9685802)
+🏃 View run step-3000--vowel--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/ed51fd5802734746826e00cee9685802
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vowel                    C=11 seed1] balanced_accuracy=0.3051 acc=0.305 min-recall=0.0 (0.22s)
+[tracking] MLflow run 'step-3000--vowel--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=f16c0e323b9948bbb9807a6188bbec27)
+🏃 View run step-3000--vowel--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/f16c0e323b9948bbb9807a6188bbec27
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [vowel                    C=11 seed2] balanced_accuracy=0.2768 acc=0.277 min-recall=0.0 (0.22s)
+[tracking] MLflow run 'step-3000--vowel--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=e4089ef039444532846442fc64987fec)
+🏃 View run step-3000--vowel--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/e4089ef039444532846442fc64987fec
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [texture                  C=11 seed0] balanced_accuracy=0.3807 acc=0.381 min-recall=0.0 (0.48s)
+[tracking] MLflow run 'step-3000--texture--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3797219aea7340459da2b15f768f51bb)
+🏃 View run step-3000--texture--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/3797219aea7340459da2b15f768f51bb
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [texture                  C=11 seed1] balanced_accuracy=0.3536 acc=0.354 min-recall=0.0 (0.50s)
+[tracking] MLflow run 'step-3000--texture--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=67229c5564b54a75858c00e33f7b1292)
+🏃 View run step-3000--texture--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/67229c5564b54a75858c00e33f7b1292
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [texture                  C=11 seed2] balanced_accuracy=0.3647 acc=0.365 min-recall=0.0 (0.50s)
+[tracking] MLflow run 'step-3000--texture--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=3cc213cee5a84291bfa9920e6d0779f5)
+🏃 View run step-3000--texture--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/3cc213cee5a84291bfa9920e6d0779f5
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [letter                   C=26 seed0] balanced_accuracy=0.2079 acc=0.208 min-recall=0.0 (0.35s)
+[tracking] MLflow run 'step-3000--letter--seed0' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=c429dccb6e0e43f7a35c72f0a9c30c7e)
+🏃 View run step-3000--letter--seed0 at: http://127.0.0.1:5000/#/experiments/2/runs/c429dccb6e0e43f7a35c72f0a9c30c7e
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [letter                   C=26 seed1] balanced_accuracy=0.1922 acc=0.193 min-recall=0.0 (0.35s)
+[tracking] MLflow run 'step-3000--letter--seed1' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=423c37a537284e47be7541407333dca6)
+🏃 View run step-3000--letter--seed1 at: http://127.0.0.1:5000/#/experiments/2/runs/423c37a537284e47be7541407333dca6
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+  [letter                   C=26 seed2] balanced_accuracy=0.1873 acc=0.188 min-recall=0.0 (0.36s)
+[tracking] MLflow run 'step-3000--letter--seed2' -> http://127.0.0.1:5000 (experiment='tabcl-spread-bench', run_id=b664531647444d299b2b9697c0d419f9)
+🏃 View run step-3000--letter--seed2 at: http://127.0.0.1:5000/#/experiments/2/runs/b664531647444d299b2b9697c0d419f9
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/2
+[plot] wrote /home/maxbrain/TabCL/tabicl_repro/results/spread_benchmark.png
+
+=== SPREAD SUMMARY (primary metric across datasets) ===
+  released     mean=0.869 std=0.164 min=0.224 IQR=0.139 worst=analcatdata_dmft(0.224)
+  step-3000    mean=0.626 std=0.242 min=0.192 IQR=0.442 worst=analcatdata_dmft(0.192)
+
+weights_unchanged on all runs: True
+Total runtime: 162 s ; runs ok: 216/216
+Wrote /home/maxbrain/TabCL/tabicl_repro/results/spread_benchmark.{json,md,png}
+[run_spread] 2026-06-23 01:14:17Z DONE

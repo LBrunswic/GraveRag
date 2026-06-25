@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# Project-local model + data caches (warmed once, not committed)
+.hfcache/
+.make/
+rag/index/*.lance/
+rag/index/tabcl_lancedb/
+**/checkpoints/
+**/checkpoints_*/
+ckpts_small/
+tabicl_train/checkpoints/
+tabicl_repro/results/*.json
+
+# Large data (generated/downloaded); keep the folders + a small sample tracked manually
+data/synthetic/*.xlsx
+data/real_sample/*.zip
+data/real_sample/*.csv
+
+# External repo clones (reference only)
+external/
+
+# MLflow tracking server (backend DB + artifact store + server/tunnel runtime state)
+mlflow.db
+mlflow.db-*
+mlruns/
+.mlflow/
+
+# node1 serving: SSH tunnel runtime state (server log + pidfile live on node1)
+.serve/
+serve.log
+
+# OS / editor
+.DS_Store
+*.swp
