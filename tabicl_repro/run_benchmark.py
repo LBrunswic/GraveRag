@@ -402,12 +402,26 @@ def main():
     ap.add_argument("--only", default=None,
                     help="comma-separated dataset names to restrict to")
     ap.add_argument("--output-dir", default=str(Path(__file__).parent / "results"))
+    ap.add_argument("--download-only", action="store_true",
+                    help="fetch + cache the OpenML benchmark datasets and exit "
+                         "(offline preparation; downloads nothing else)")
     args = ap.parse_args()
 
     datasets = DATASETS
     if args.only:
         keep = {s.strip() for s in args.only.split(",")}
         datasets = [d for d in DATASETS if d[0] in keep]
+
+    # Offline-prep path: just warm the OpenML cache, then stop (no models loaded).
+    if args.download_only:
+        from sklearn.datasets import fetch_openml
+        for name, data_id, task in datasets:
+            print(f"[download] {name} (openml id {data_id}) …", flush=True)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                fetch_openml(data_id=data_id, as_frame=True, parser="auto")
+        print(f"[download] cached {len(datasets)} OpenML benchmark datasets.")
+        return
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

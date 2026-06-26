@@ -19,7 +19,7 @@
 #   index / serve / eval / reproduce / train   OFFLINE (run under $(OFFLINE)).
 # Chain (default goal): setup -> warmup -> data -> index -> serve.
 #
-# Granular targets: setup warmup data index serve reproduce train eval lock clean
+# Granular targets: setup warmup data datasets index serve chat reproduce train eval lock clean
 # Override knobs:   make serve PORT=8001 / make train TRAIN_ARGS="--max_steps 8000"
 # =============================================================================
 
@@ -36,6 +36,11 @@ HOST          ?= 127.0.0.1
 PORT          ?= 8000
 OLLAMA_MODEL  ?= llama3.2:3b
 
+# `make chat DATA=/my/folder` indexes THAT folder into its own isolated index
+# (never the demo corpus, never generating synthetic data) and opens a grounded
+# chat REPL over it. With no DATA override it reuses the default demo index $(DB).
+CHAT_DB       ?= $(if $(filter $(DATA),$(PROJECT)/data),$(DB),$(PROJECT)/rag/index/chat_$(notdir $(patsubst %/,%,$(DATA))))
+
 # Offline bundle home (env + model caches for an air-gapped node1 rebuild). Kept
 # OUTSIDE the repo (multi-GB, not git-friendly). Holds wheelhouse/ + hfcache/ +
 # ollama/ — see `make lock` and the env-parity notes.
@@ -51,9 +56,11 @@ OFFLINE       := HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 # Optional pass-through args
 BENCH_ARGS    ?=
 TRAIN_ARGS    ?=
+INDEX_ARGS    ?=          # extra flags for `rag.build_index` (e.g. INDEX_ARGS="--device cpu")
+CHAT_ARGS     ?=          # extra flags for `rag.chat_cli` (e.g. CHAT_ARGS="--tabicl -k 12")
 
 .DEFAULT_GOAL := serve
-.PHONY: all serve setup warmup data index reproduce train eval lock clean distclean help \
+.PHONY: all serve chat setup warmup data datasets index reproduce train eval lock clean distclean help \
         mlflow mlflow-stop mlflow-status \
         serve-node1 serve-node1-stop serve-node1-status serve-node1-provision
 
@@ -74,6 +81,10 @@ export DO_NOT_TRACK := true
 SERVE_PORT    ?= 8000
 SERVE_URI     := http://127.0.0.1:$(SERVE_PORT)
 CHAT_MODEL    ?= llama3:latest
+# node1 uvicorn bind address. Default 127.0.0.1 keeps the locked localhost-only
+# posture (reach via the SSH tunnel). `make serve-node1 SERVE_HOST=0.0.0.0`
+# exposes it on node1's LAN IP directly (no auth — LAN-trusted use only).
+SERVE_HOST    ?= 127.0.0.1
 
 all: serve
 
@@ -127,6 +138,16 @@ $(STAMP)/data: $(STAMP)/setup | $(STAMP)
 	@touch $@
 
 # --------------------------------------------------------------------------- #
+# datasets — [NETWORK] one-step download of EVERY dataset a fresh machine needs,
+#   so you can go offline afterwards: the RAG corpus (synthetic + EDGAR, via the
+#   `data` target) AND the OpenML benchmark datasets used by `make reproduce`.
+# --------------------------------------------------------------------------- #
+datasets: data
+	@echo "[datasets] pre-fetching the OpenML benchmark datasets (cached for offline runs)"
+	$(RUN) python tabicl_repro/run_benchmark.py --download-only
+	@echo "[datasets] all corpus + benchmark data present."
+
+# --------------------------------------------------------------------------- #
 # 4. index — [OFFLINE] build the LanceDB hybrid index (skips if already built).
 # --------------------------------------------------------------------------- #
 index: $(STAMP)/index
@@ -149,6 +170,29 @@ serve: $(STAMP)/index
 	  || echo "[serve] WARNING: Ollama daemon not reachable on :11434 — query parsing falls back to regex. Start with 'ollama serve &'."
 	@echo "[serve] open  http://$(HOST):$(PORT)  in your browser (Ctrl-C to stop)"
 	$(OFFLINE) $(RUN) python -m uvicorn serve.model_server:app --host $(HOST) --port $(PORT)
+
+# --------------------------------------------------------------------------- #
+# 6. chat — [OFFLINE] grounded chatbot over a folder of YOUR spreadsheets.
+#    Indexes the folder ONCE into its own index ($(CHAT_DB)) — never touching the
+#    demo corpus and never generating synthetic data — then opens a terminal REPL
+#    with citable answers (rag/chat_cli.py over the same engine as POST /chat).
+#      make chat DATA=/path/to/your/spreadsheets   # chat over your data
+#      make chat                                    # chat over the bundled demo corpus
+#      make chat REBUILD=1 DATA=/path/...           # force a re-index
+#      make chat CHAT_ARGS="--tabicl -k 12"         # pass flags to the REPL
+#    Needs Ollama running + the chat model pulled ('ollama pull $(CHAT_MODEL)').
+# --------------------------------------------------------------------------- #
+chat: $(STAMP)/warmup $(if $(filter $(DATA),$(PROJECT)/data),$(STAMP)/data)
+	@[ -n "$(REBUILD)" ] && { echo "[chat] REBUILD=1 -> removing $(CHAT_DB)"; rm -rf "$(CHAT_DB)"; } || true
+	@if [ -f "$(CHAT_DB)/build_stats.json" ]; then \
+	  echo "[chat] using existing index $(CHAT_DB)  (REBUILD=1 to rebuild)"; \
+	else \
+	  echo "[chat] indexing $(DATA) -> $(CHAT_DB)"; \
+	  $(OFFLINE) $(RUN) python -m rag.build_index --data "$(DATA)" --db "$(CHAT_DB)" $(INDEX_ARGS); \
+	fi
+	@curl -sf http://localhost:11434/api/version >/dev/null 2>&1 \
+	  || echo "[chat] WARNING: Ollama not reachable on :11434 — answers will say 'insufficient context'. Run 'ollama serve &' and 'ollama pull $(CHAT_MODEL)'."
+	$(OFFLINE) $(RUN) python -m rag.chat_cli --db "$(CHAT_DB)" --model "$(CHAT_MODEL)" $(CHAT_ARGS)
 
 # --------------------------------------------------------------------------- #
 # Auxiliary targets
@@ -184,9 +228,12 @@ serve-node1-provision:
 # Bring up serving on node1 (idempotent) + open the SSH tunnel; browse the UI at
 # $(SERVE_URI). node1's server reaches its own Ollama on localhost — no 2nd tunnel.
 serve-node1:
-	NODE1=$(NODE1) SERVE_PORT=$(SERVE_PORT) TABCL_CHAT_MODEL=$(CHAT_MODEL) \
+	NODE1=$(NODE1) SERVE_PORT=$(SERVE_PORT) TABCL_CHAT_MODEL=$(CHAT_MODEL) SERVE_HOST=$(SERVE_HOST) \
 	  bash mlops/serve_ctl.sh up
 	@echo "[serve-node1] browse: $(SERVE_URI)   (Ctrl-C not needed — runs on $(NODE1); 'make serve-node1-stop' to tear down)"
+	@if [ "$(SERVE_HOST)" = "0.0.0.0" ]; then \
+	  echo "[serve-node1] LAN-exposed (SERVE_HOST=0.0.0.0): also reachable at http://$$(ssh $(NODE1) hostname -I 2>/dev/null | awk '{print $$1}'):$(SERVE_PORT)"; \
+	fi
 
 # Tear down the tunnel + the node1 server (port-scoped, safe).
 serve-node1-stop:
@@ -238,8 +285,10 @@ help:
 	@echo "  make setup      verify/create the '$(ENV)' conda env + deps"
 	@echo "  make warmup     [NETWORK] download HF models -> .hfcache + 'ollama pull $(OLLAMA_MODEL)' (one-time)"
 	@echo "  make data       generate synthetic corpus + fetch real EDGAR sample (if data/ empty)"
+	@echo "  make datasets   [NETWORK] download EVERYTHING (corpus + OpenML benchmark sets) for offline use"
 	@echo "  make index      build the LanceDB hybrid index (if missing)"
 	@echo "  make serve      launch FastAPI + web UI (offline)"
+	@echo "  make chat       grounded chatbot REPL; 'make chat DATA=/my/folder' chats over YOUR spreadsheets"
 	@echo "  make lock       refresh requirements.lock.txt from the env (env-parity)"
 	@echo "  make reproduce  TabICLv2 benchmark subset    | make train   small from-scratch model"
 	@echo "  make eval       RAG mini-ablation (TabICL on/off)"
